@@ -256,6 +256,14 @@ button {
     width: 100%;
 }
 
+.ib-lista[start="2"] { counter-reset: ib-counter 1; }
+.ib-lista[start="3"] { counter-reset: ib-counter 2; }
+.ib-lista[start="4"] { counter-reset: ib-counter 3; }
+.ib-lista[start="5"] { counter-reset: ib-counter 4; }
+.ib-lista[start="6"] { counter-reset: ib-counter 5; }
+.ib-lista[start="7"] { counter-reset: ib-counter 6; }
+.ib-lista[start="8"] { counter-reset: ib-counter 7; }
+
 /* ITEM DE NIVEL 1 */
 .ib-lista>li {
     display: flex;
