@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Exámenes | Portal de Acceso</title>
+    <script>
+        // Redirección inmediata si se especifican parámetros o hash (?p=1, ?p=2, #p1, #p2)
+        const params = new URLSearchParams(window.location.search);
+        const hash = window.location.hash.toLowerCase();
+        if (params.get('p') === '1' || params.has('p1') || hash === '#p1') {
+            window.location.replace('./P1/index.html');
+        } else if (params.get('p') === '2' || params.has('p2') || hash === '#p2') {
+            window.location.replace('./P2/index.html');
+        }
+    </script>
+    <style>
+        :root {
+            --primary-color: #004a87;
+            --primary-hover: #003366;
+            --accent-color: #0284c7;
+            --bg-gray: #f4f4f9;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(0, 74, 135, 0.1), 0 8px 10px -6px rgba(0, 74, 135, 0.1);
+            --shadow-hover: 0 20px 25px -5px rgba(0, 74, 135, 0.18), 0 8px 10px -6px rgba(0, 74, 135, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-gray);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 820px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 2.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.075em;
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        p.subtitle {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 580px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            padding: 2.25rem 1.75rem;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--primary-color);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: #cbd5e1;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .icon-wrapper {
+            width: 70px;
+            height: 70px;
+            background: #eff6ff;
+            color: var(--primary-color);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            transition: transform 0.25s ease;
+        }
+
+        .card:hover .icon-wrapper {
+            transform: scale(1.08);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .icon-wrapper svg {
+            width: 36px;
+            height: 36px;
+            fill: currentColor;
+        }
+
+        .card-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.85rem;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 1.75rem;
+            flex-grow: 1;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.8rem 1.25rem;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .card:hover .btn {
+            background-color: var(--primary-hover);
+        }
+
+        .shortcut-hint {
+            margin-top: 0.6rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .key {
+            display: inline-block;
+            padding: 0.15rem 0.4rem;
+            font-size: 0.7rem;
+            font-family: inherit;
+            background-color: #f3f4f6;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        footer strong {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <header class="header">
+            <span class="badge">Banco de Reactivos</span>
+            <h1>Generador de Exámenes</h1>
+            <p class="subtitle">
+                Selecciona la prueba que deseas preparar para acceder al generador e imprimir las evaluaciones.
+            </p>
+        </header>
+
+        <div class="cards-grid">
+            <!-- Tarjeta P1 -->
+            <a href="./P1/index.html" class="card" id="card-p1" title="Ir a Prueba 1">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Prueba 1 (P1)</h2>
+                <span class="card-tag">Reactivos Cortos</span>
+                <p class="card-desc">
+                    Examen de respuestas concisas, procedimientos directos y fundamentos analíticos.
+                </p>
+                <button class="btn" tabindex="-1">
+                    Abrir P1
+                    <svg style="width:16px;height:16px;fill:currentColor" viewBox="0 0 24 24">
+                        <path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42L16.86 11H5v2z"/>
+                    </svg>
+                </button>
+                <span class="shortcut-hint">Presiona <span class="key">1</span> para entrar</span>
+            </a>
+
+            <!-- Tarjeta P2 -->
+            <a href="./P2/index.html" class="card" id="card-p2" title="Ir a Prueba 2">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Prueba 2 (P2)</h2>
+                <span class="card-tag">Problemas de Desarrollo</span>
+                <p class="card-desc">
+                    Examen con problemas extensos, modelado matemático, contextos aplicados y gráficos.
+                </p>
+                <button class="btn" tabindex="-1">
+                    Abrir P2
+                    <svg style="width:16px;height:16px;fill:currentColor" viewBox="0 0 24 24">
+                        <path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42L16.86 11H5v2z"/>
+                    </svg>
+                </button>
+                <span class="shortcut-hint">Presiona <span class="key">2</span> para entrar</span>
+            </a>
+        </div>
+
+        <footer>
+            <p><strong>FIME</strong> &bull; Matemáticas NM: Aplicaciones e Interpretaciones</p>
+        </footer>
+    </main>
+
+    <script>
+        // Atajos de teclado para navegación rápida
+        window.addEventListener('keydown', (e) => {
+            // Evitar si el usuario está escribiendo en algún input
+            if (['input', 'textarea'].includes(e.target.tagName.toLowerCase())) return;
+
+            if (e.key === '1') {
+                window.location.href = './P1/index.html';
+            } else if (e.key === '2') {
+                window.location.href = './P2/index.html';
+            }
+        });
+    </script>
+</body>
+</html>

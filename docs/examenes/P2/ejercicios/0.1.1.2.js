@@ -1,117 +1,125 @@
 /**
- * Convocatoria: May 2021
+ * Convocatoria: November 2021
  * Examen: Mathematics Applications and Interpretation SL - Paper 2 (Español)
  * Pregunta original: 2
- * Archivo fuente: Mathematics_applications_and_interpretation_SL/2021 May Examination Session/Mathematics_applications_and_interpretation_paper_2__SL_Spanish.pdf
- * Código curricular asignado: 3.2.3 (Reglas del seno, coseno y área de triángulos)
+ * Archivo fuente: Mathematics_applications_and_interpretation_SL/2021 November Examination Session/Mathematics_applications_and_interpretation_paper_2__SL_Spanish.pdf
+ * Código curricular asignado: 1.2.3 (Aplicaciones de crecimiento y decrecimiento)
  */
 import * as tlacu from 'https://robemorin.github.io/tlacuache/src/tlacuache-modulo.mjs';
 import 'https://robemorin.github.io/tlacuache/src/tlacuache-elements.js';
 
 export const metadata = {
     tema: "Temporal",
-    subtema: "Examen Mayo 2021 P2",
+    subtema: "Examen en curso",
     seccion: "Revisión",
-    titulo: "Trigonometría no rectangular, leyes del seno, coseno y áreas (Terreno agrícola y autopista)",
-    tipo: 1,
-    puntos: 15
+    titulo: "Modelización de solicitudes universitarias y plazas disponibles mediante progresiones",
+    tipo: 2,
+    puntos: 16
 };
 
 export async function generar(i) {
     const html = `
         <div class="problema-ib">
-            <p><strong>${i}.</strong> [Puntuación máxima: 15]</p>
-            <p>Un agricultor posee un terreno con la forma de un triángulo $ABC$ tal que $AB = 650\\text{ m}$, $AC = 1005\\text{ m}$ y $BC = 1225\\text{ m}$.</p>
+            <p><strong>${i}.</strong> [Puntuación máxima: 16]</p>
+            <p>En el equipo de admisiones de una nueva universidad están tratando de predecir el número de solicitudes de alumnos que recibirán cada año.</p>
+            <p>Sea $n$ el número de años que lleva funcionando la universidad. El equipo de admisiones obtiene los siguientes datos correspondientes a los dos primeros años.</p>
             
-            <div style="text-align: center; margin: 15px 0;">
-                <p style="font-size: 0.85em; color: #666; font-style: italic; margin-bottom: 5px;">la figura no está dibujada a escala</p>
-                <svg viewBox="0 0 350 170" width="320" height="155" style="display: inline-block; max-width: 100%; font-family: 'Times New Roman', serif;">
-                    <!-- Triángulo ABC con proporciones exactas del examen oficial -->
-                    <polygon points="35,135 315,135 260,30" fill="#fdfdfd" stroke="#000" stroke-width="1.6" />
-                    
-                    <!-- Vértices -->
-                    <text x="20" y="140" font-size="14" font-weight="bold">C</text>
-                    <text x="325" y="140" font-size="14" font-weight="bold">B</text>
-                    <text x="260" y="20" font-size="14" font-weight="bold" text-anchor="middle">A</text>
-                    
-                    <!-- Medidas -->
-                    <text x="135" y="75" font-size="13">1005</text>
-                    <text x="295" y="80" font-size="13">650</text>
-                    <text x="175" y="152" font-size="13" text-anchor="middle">1225</text>
-                </svg>
+            <div style="margin: 15px auto; max-width: 480px; overflow-x: auto;">
+                <table class="ib-tabla" style="width: 100%; text-align: center; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #f2f2f2;">
+                            <th style="border: 1px solid #444; padding: 6px;">Año ($n$)</th>
+                            <th style="border: 1px solid #444; padding: 6px;">Número de solicitudes recibidas el año $n$</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid #444; padding: 6px;">$1$</td>
+                            <td style="border: 1px solid #444; padding: 6px;">$12\,300$</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #444; padding: 6px;">$2$</td>
+                            <td style="border: 1px solid #444; padding: 6px;">$12\,669$</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
 
             <ol class="ib-lista" type="a">
-                <li>
-                    <span class="ib-texto">Halle el tamaño de $A\\hat{C}B$.</span>
-                    <span class="ib-mark">[3]</span>
-                </li>
+                <li><span class="ib-texto">Calcule el aumento porcentual de las solicitudes entre el primer año y el segundo. <span class="ib-puntos">[2]</span></span></li>
             </ol>
 
-            <p>El ayuntamiento del pueblo tiene previsto construir una autopista que cruzará los bordes del terreno en los puntos $D$ y $E$, donde $DC = 210\\text{ m}$ y $C\\hat{E}D = 100^\\circ$, tal y como se muestra en la siguiente figura.</p>
-
-            <div style="text-align: center; margin: 15px 0;">
-                <p style="font-size: 0.85em; color: #666; font-style: italic; margin-bottom: 5px;">la figura no está dibujada a escala</p>
-                <svg viewBox="0 0 370 180" width="340" height="165" style="display: inline-block; max-width: 100%; font-family: 'Times New Roman', serif;">
-                    <!-- Triángulo ABC idéntico al examen -->
-                    <polygon points="35,140 315,140 260,35" fill="#fdfdfd" stroke="#000" stroke-width="1.6" />
-                    
-                    <!-- Recta de la autopista: pasa colinealmente por E(125, 140), D(139, 92) y F(147, 65) -->
-                    <!-- Prolongación hacia abajo hasta y=160 y hacia arriba hasta y=45 -->
-                    <line x1="119" y1="160" x2="153" y2="45" stroke="#0066cc" stroke-width="2" stroke-dasharray="5,3" />
-                    
-                    <!-- Línea recta AF que cierra el triángulo ADF -->
-                    <line x1="260" y1="35" x2="147" y2="65" stroke="#000" stroke-width="1.5" />
-                    
-                    <!-- Vértices del triángulo principal -->
-                    <text x="20" y="145" font-size="14" font-weight="bold">C</text>
-                    <text x="325" y="145" font-size="14" font-weight="bold">B</text>
-                    <text x="265" y="30" font-size="14" font-weight="bold">A</text>
-                    
-                    <!-- Punto E en BC -->
-                    <circle cx="125" cy="140" r="3.5" fill="#000" />
-                    <text x="122" y="158" font-size="13" font-weight="bold">E</text>
-                    <!-- Arco de 100° en E -->
-                    <text x="96" y="132" font-size="11">100°</text>
-                    
-                    <!-- Punto D en AC (DC = 210) -->
-                    <circle cx="139" cy="92" r="3.5" fill="#000" />
-                    <text x="148" y="96" font-size="13" font-weight="bold">D</text>
-                    <text x="75" y="120" font-size="12">210</text>
-                    
-                    <!-- Punto F colineal en la autopista -->
-                    <circle cx="147" cy="65" r="3.5" fill="#000" />
-                    <text x="135" y="60" font-size="13" font-weight="bold">F</text>
-                    
-                    <text x="295" y="85" font-size="13">650</text>
-                    <text x="156" y="48" font-size="12" font-style="italic" fill="#0066cc">autopista</text>
-                </svg>
-            </div>
+            <p>Se supone que el número de alumnos que solicitan plaza en esta universidad cada año sigue una progresión geométrica $u_n$.</p>
 
             <ol class="ib-lista" type="a" start="2">
                 <li>
-                    <span class="ib-texto">Halle $DE$.</span>
-                    <span class="ib-mark">[3]</span>
+                    <span class="ib-texto"></span>
+                    <ol class="ib-lista-sub" style="list-style-type: lower-roman;">
+                        <li><span class="ib-texto">Escriba la razón común de la progresión.</span></li>
+                        <li><span class="ib-texto">Halle una expresión para $u_n$.</span></li>
+                        <li><span class="ib-texto">Halle el número de solicitudes de alumnos que la universidad espera recibir cuando $n = 11$. Exprese la respuesta redondeando al número entero más próximo. <span class="ib-puntos">[4]</span></span></li>
+                    </ol>
                 </li>
             </ol>
 
-            <p>El ayuntamiento quiere construir allí un aparcamiento. Le piden al agricultor que les ceda la parte del terreno representada por el triángulo $DCE$. A cambio, el agricultor recibiría un triángulo de igual área $ADF$, donde $F$ está en la misma recta que $D$ y que $E$, tal y como se muestra en la figura anterior.</p>
+            <p>El primer año, esta universidad tenía $10\,380$ plazas disponibles para solicitantes. El equipo de admisiones anunció que, cada año, aumentaría en $600$ el número de plazas disponibles.<br>
+            Sea $v_n$ el número de plazas que hay disponibles en esta universidad el año $n$.</p>
 
             <ol class="ib-lista" type="a" start="3">
+                <li><span class="ib-texto">Escriba una expresión para $v_n$. <span class="ib-puntos">[2]</span></span></li>
+            </ol>
+
+            <p>Durante los 10 primeros años de funcionamiento de la universidad, se han cubierto todas las plazas. Los alumnos que consiguen plaza pagan $\\text{USD } 80$ cada uno en concepto de cuota de admisión.</p>
+
+            <ol class="ib-lista" type="a" start="4">
+                <li><span class="ib-texto">Calcule la cantidad total que se ha pagado a la universidad en concepto de cuotas de admisión durante los 10 primeros años. <span class="ib-puntos">[3]</span></span></li>
+            </ol>
+
+            <p>Cuando $n = k$, el número de plazas disponibles superará, por vez primera, el número de alumnos que solicitan plaza.</p>
+
+            <ol class="ib-lista" type="a" start="5">
+                <li><span class="ib-texto">Halle $k$. <span class="ib-puntos">[3]</span></span></li>
+                <li><span class="ib-texto">Indique si, para todo $n > k$, la universidad tendrá plazas disponibles para todos los solicitantes. Justifique su respuesta. <span class="ib-puntos">[2]</span></span></li>
+            </ol>
+        </div>
+    `;
+
+    const respuesta = `
+        <div class="respuesta-ib">
+            <p><strong>Respuesta de la Pregunta ${i}</strong></p>
+            <ol class="ib-lista" type="a">
                 <li>
-                    <span class="ib-texto">Halle el área del triángulo $DCE$.</span>
-                    <span class="ib-mark">[5]</span>
+                    $$\\text{Aumento porcentual} = \\dfrac{12\\,669 - 12\\,300}{12\\,300} \\times 100\\,\\% = \\dfrac{369}{12\\,300} \\times 100\\,\\% = 3\\,\\%$$
                 </li>
                 <li>
-                    <span class="ib-texto">Estime $DF$. Puede suponer que la anchura de la autopista es igual a cero.</span>
-                    <span class="ib-mark">[4]</span>
+                    <ol class="ib-lista-sub" style="list-style-type: lower-roman;">
+                        <li>$r = 1{,}03$</li>
+                        <li>$u_n = 12\\,300 \\times (1{,}03)^{n-1}$</li>
+                        <li>$u_{11} = 12\\,300 \\times (1{,}03)^{10} \\approx 16\\,530{,}17... \\approx 16\\,530$ solicitudes</li>
+                    </ol>
+                </li>
+                <li>
+                    $v_n = 10\\,380 + 600(n - 1) = 600n + 9780$
+                </li>
+                <li>
+                    El total de plazas cubiertas en los 10 primeros años es la suma de una progresión aritmética $S_{10}$:<br>
+                    $$S_{10} = \\dfrac{10}{2}(2(10\\,380) + 9(600)) = 5(20\\,760 + 5\\,400) = 5(26\\,160) = 130\\,800 \\text{ alumnos}$$
+                    $$\\text{Total pagado} = 130\\,800 \\times 80 = 10\\,464\\,000 \\text{ USD}$$
+                </li>
+                <li>
+                    Buscamos el menor entero $k$ tal que $v_k > u_k$:<br>
+                    Para $n = 12$: $u_{12} \\approx 17\\,026$ y $v_{12} = 16\\,980$ ($v < u$)<br>
+                    Para $n = 13$: $u_{13} \\approx 17\\,537$ y $v_{13} = 17\\,580$ ($v > u$)<br>
+                    Por lo tanto, $k = 13$.
+                </li>
+                <li>
+                    **No.**<br>
+                    Como $u_n$ es un modelo de crecimiento geométrico (exponencial con base $1{,}03 > 1$) y $v_n$ es un modelo lineal (aritmético), la tasa de crecimiento exponencial eventualmente superará a la tasa de crecimiento lineal.<br>
+                    *(De hecho, a partir de $n = 24$, $u_{24} \\approx 24\\,275 > v_{24} = 24\\,180$, por lo que volverá a haber más solicitantes que plazas).*
                 </li>
             </ol>
         </div>
     `;
 
-    return {
-        html: html,
-        respuesta: "(a) Regla del coseno en triángulo ABC: cos(C) = (1005^2 + 1225^2 - 650^2) / (2 * 1005 * 1225) = (1010025 + 1500625 - 422500) / (2462250) = 2088150 / 2462250 ≈ 0.848066... => Ĉ = arccos(0.848066) ≈ 32.000...° ≈ 32.0° (o 0.559 rad). (b) En triángulo CDE: ángulo C = 32.0°, ángulo E = 100°, luego ángulo CDE = 180° - (100° + 32.0°) = 48.0°. Por regla del seno: DE / sin(32.0°) = 210 / sin(100°) => DE = 210 * sin(32.0°) / sin(100°) ≈ 113.00... m ≈ 113 m. (c) Área(DCE) = 0.5 * CD * CE * sin(32.0°). Primero CE por regla del seno: CE / sin(48.0°) = 210 / sin(100°) => CE = 210 * sin(48.0°) / sin(100°) ≈ 158.48... m. Área(DCE) = 0.5 * 210 * 158.48... * sin(32.0°) ≈ 8818.5... m² ≈ 8820 m² (o 8810 m² según redondeos intermedios). (d) Área(ADF) = Área(DCE) = 8818.5 m². AD = AC - CD = 1005 - 210 = 795 m. Ángulo ADF es adyacente sobre la línea recta a CDE: ángulo CDE = 48.0° => ángulo ADF = 180° - 48.0° = 132.0°. Área(ADF) = 0.5 * AD * DF * sin(132.0°) => 8818.5 = 0.5 * 795 * DF * sin(132.0°) => 8818.5 = 397.5 * 0.74314... * DF => DF ≈ 8818.5 / 295.4 ≈ 29.85... m ≈ 29.9 m."
-    };
+    return { html, respuesta };
 }

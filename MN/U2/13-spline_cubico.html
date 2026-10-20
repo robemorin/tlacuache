@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métodos Numéricos - Spline Cúbico Natural</title>
+    <!-- Chart.js para graficar los datos generados y la curva de referencia -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Configuración y carga de MathJax 3 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        header img {
+            height: 100px;
+        }
+        h1, h2, h3 {
+            margin: 0;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        h2 {
+            color: #666;
+            margin-top: 10px;
+        }
+        h3 {
+            color: #888;
+            margin-top: 5px;
+        }
+        main {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .code-container {
+            position: relative;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        pre.code-block {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px 80px 15px 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            word-break: break-all;
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+        .btn-copy {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #4a4a4a;
+            color: #ffffff;
+            border: 1px solid #666;
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-copy:hover {
+            background-color: #606060;
+        }
+        .btn-copy.copied {
+            background-color: #27ae60;
+            border-color: #2ecc71;
+            color: white;
+        }
+        .chart-container {
+            position: relative;
+            max-width: 800px;
+            margin: 25px auto;
+        }
+        .controls {
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        .btn-reload {
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-reload:hover {
+            background-color: #1f6391;
+        }
+        .note {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+    </style>
+    <script>
+        let splineChart = null;
+        let currentPythonCode = '';
+
+        // Algoritmo para resolver Spline Cúbico Natural (S''(x_0)=0, S''(x_n)=0) y generar curva de referencia
+        function computeNaturalCubicSpline(x, y) {
+            const n = x.length - 1;
+            const h = [];
+            for (let i = 0; i < n; ++i) {
+                h.push(x[i + 1] - x[i]);
+            }
+
+            const alpha = [0];
+            for (let i = 1; i < n; ++i) {
+                alpha.push((3 / h[i]) * (y[i + 1] - y[i]) - (3 / h[i - 1]) * (y[i] - y[i - 1]));
+            }
+
+            const l = new Array(n + 1).fill(0);
+            const mu = new Array(n + 1).fill(0);
+            const z = new Array(n + 1).fill(0);
+
+            l[0] = 1;
+            mu[0] = 0;
+            z[0] = 0;
+
+            for (let i = 1; i < n; ++i) {
+                l[i] = 2 * (x[i + 1] - x[i - 1]) - h[i - 1] * mu[i - 1];
+                mu[i] = h[i] / l[i];
+                z[i] = (alpha[i] - h[i - 1] * z[i - 1]) / l[i];
+            }
+
+            l[n] = 1;
+            z[n] = 0;
+
+            const c = new Array(n + 1).fill(0);
+            const b = new Array(n).fill(0);
+            const d = new Array(n).fill(0);
+            const a = [...y];
+
+            c[n] = 0;
+
+            for (let j = n - 1; j >= 0; --j) {
+                c[j] = z[j] - mu[j] * c[j + 1];
+                b[j] = (a[j + 1] - a[j]) / h[j] - (h[j] * (c[j + 1] + 2 * c[j])) / 3;
+                d[j] = (c[j + 1] - c[j]) / (3 * h[j]);
+            }
+
+            const curvePoints = [];
+            const stepsPerSegment = 25;
+
+            for (let i = 0; i < n; ++i) {
+                for (let s = 0; s < stepsPerSegment; ++s) {
+                    const xi = x[i] + (s / stepsPerSegment) * h[i];
+                    const dx = xi - x[i];
+                    const yi = a[i] + b[i] * dx + c[i] * Math.pow(dx, 2) + d[i] * Math.pow(dx, 3);
+                    curvePoints.push({ x: Number(xi.toFixed(3)), y: Number(yi.toFixed(3)) });
+                }
+            }
+            curvePoints.push({ x: Number(x[n].toFixed(3)), y: Number(y[n].toFixed(3)) });
+
+            return curvePoints;
+        }
+
+        function main() {
+            const numNodes = 7;
+            const xCoords = [];
+            const yCoords = [];
+            const rawPoints = [];
+            let currentX = Number((Math.random() * 2).toFixed(2));
+
+            for (let i = 0; i < numNodes; ++i) {
+                if (i > 0) {
+                    currentX += Number((Math.random() * 2.0 + 1.2).toFixed(2));
+                }
+                const currentY = Number(((Math.random() * 12) - 6).toFixed(2));
+                const xRounded = Number(currentX.toFixed(2));
+                xCoords.push(xRounded);
+                yCoords.push(currentY);
+                rawPoints.push({ x: xRounded, y: currentY });
+            }
+
+            let P = rawPoints.map(p => `[${p.x}, ${p.y}]`).join(', ');
+            currentPythonCode = `P = np.array([${P}])`;
+            document.getElementById('python').innerHTML = `<code>${currentPythonCode}</code>`;
+
+            const copyBtn = document.getElementById('copyBtn');
+            if (copyBtn) {
+                copyBtn.innerHTML = '📋 Copiar Puntos';
+                copyBtn.classList.remove('copied');
+            }
+
+            const splineCurve = computeNaturalCubicSpline(xCoords, yCoords);
+            renderChart(rawPoints, splineCurve);
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise();
+            }
+        }
+
+        function copyDataCode() {
+            const btn = document.getElementById('copyBtn');
+            navigator.clipboard.writeText(currentPythonCode).then(() => {
+                btn.innerHTML = '✓ ¡Copiado!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = '📋 Copiar Puntos';
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+            });
+        }
+
+        function renderChart(nodes, curve) {
+            const ctx = document.getElementById('splineChart').getContext('2d');
+            
+            if (splineChart) {
+                splineChart.destroy();
+            }
+
+            splineChart = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Nodos de interpolación (Puntos dados)',
+                            data: nodes,
+                            backgroundColor: '#e74c3c',
+                            borderColor: '#c0392b',
+                            pointRadius: 7,
+                            pointHoverRadius: 9,
+                            showLine: false,
+                            order: 1
+                        },
+                        {
+                            label: 'Curva de Referencia: Spline Cúbico Natural S(x)',
+                            data: curve,
+                            borderColor: '#2980b9',
+                            backgroundColor: 'transparent',
+                            borderWidth: 2.5,
+                            pointRadius: 0,
+                            showLine: true,
+                            tension: 0,
+                            order: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            position: 'bottom',
+                            title: {
+                                display: true,
+                                text: 'Eje X (Nodos ordenados)'
+                            },
+                            grid: {
+                                color: '#e0e0e0'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Eje Y'
+                            },
+                            grid: {
+                                color: '#e0e0e0'
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: (${context.parsed.x}, ${context.parsed.y})`;
+                                }
+                            }
+                        },
+                        legend: {
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</head>
+<body onload="main()">
+    <header>
+        <img src="http://www.uadec.mx/wp-content/uploads/2019/01/EscudoUAdeC-C.png" alt="Escudo UAdeC">
+        <div>
+            <h1>Métodos Numéricos</h1>
+            <h2>Universidad Autónoma de Coahuila</h2>
+            <h2>FIME Monclova</h2>
+            <h3>Docente: MC. Roberto Morin</h3>
+        </div>
+        <img src="http://www.fimemonclova.uadec.mx//wp-content/uploads/2021/02/El_logologologo_intermedio_small-1.png" alt="Logo FIME">
+    </header>
+    <main>
+        <h2>Interpolación por Spline Cúbico Natural</h2>
+        <p>Dado el siguiente conjunto de puntos ordenados en el eje \(x\), determine desde cero los polinomios cúbicos a trozos \(S_i(x) = a_i + b_i(x - x_i) + c_i(x - x_i)^2 + d_i(x - x_i)^3\) para cada intervalo \([x_i, x_{i+1}]\), aplicando la condición de frontera natural (\(S''(x_0) = 0\) y \(S''(x_n) = 0\)).</p>
+        
+        <div class="chart-container">
+            <canvas id="splineChart"></canvas>
+        </div>
+
+        <div class="controls">
+            <button class="btn-reload" onclick="main()">🔄 Regenerar datos</button>
+        </div>
+
+        <h3>Arreglo de Puntos para Python (Nodos ordenados)</h3>
+        <div class="code-container">
+            <button id="copyBtn" class="btn-copy" onclick="copyDataCode()" title="Copiar al portapapeles">📋 Copiar Puntos</button>
+            <pre id="python" class="code-block"></pre>
+        </div>
+
+        <div class="note">
+            <strong>Nota:</strong> Los nodos están ordenados de menor a mayor en el eje \(x\) (\(x_0 < x_1 < \dots < x_n\)). La gráfica muestra los puntos dados y la curva de referencia resultante para que pueda cotejar los polinomios obtenidos por su algoritmo implementado desde cero.
+        </div>
+    </main>
+</body>
+</html>

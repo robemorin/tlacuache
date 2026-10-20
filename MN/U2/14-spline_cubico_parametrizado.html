@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métodos Numéricos - Spline Cúbico Parametrizado</title>
+    <!-- Chart.js para graficar los puntos y la curva de referencia -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Configuración y carga de MathJax 3 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        header img {
+            height: 100px;
+        }
+        h1, h2, h3 {
+            margin: 0;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        h2 {
+            color: #666;
+            margin-top: 10px;
+        }
+        h3 {
+            color: #888;
+            margin-top: 5px;
+        }
+        main {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .instructions-box {
+            background-color: #eef6fb;
+            border-left: 5px solid #3498db;
+            padding: 18px 22px;
+            margin: 20px 0;
+            border-radius: 6px;
+            line-height: 1.6;
+        }
+        .instructions-box ol {
+            margin: 10px 0 0 20px;
+            padding: 0;
+        }
+        .instructions-box li {
+            margin-bottom: 8px;
+        }
+        .code-container {
+            position: relative;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        pre.code-block {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px 80px 15px 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            word-break: break-all;
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+        .btn-copy {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #4a4a4a;
+            color: #ffffff;
+            border: 1px solid #666;
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-copy:hover {
+            background-color: #606060;
+        }
+        .btn-copy.copied {
+            background-color: #27ae60;
+            border-color: #2ecc71;
+            color: white;
+        }
+        .chart-container {
+            position: relative;
+            width: 580px;
+            height: 580px;
+            max-width: 90vw;
+            max-height: 90vw;
+            margin: 25px auto;
+        }
+        .controls {
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        .btn-reload {
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-reload:hover {
+            background-color: #1f6391;
+        }
+        .note {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 14px;
+            border-radius: 6px;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+    </style>
+    <script>
+        let paramSplineChart = null;
+        let currentPythonCode = '';
+
+        // Resuelve un spline cúbico natural clásico para un conjunto 1D ordenado por t
+        function solveNaturalCubicSpline(t, values) {
+            const n = t.length - 1;
+            const h = [];
+            for (let i = 0; i < n; ++i) {
+                h.push(t[i + 1] - t[i]);
+            }
+
+            const alpha = [0];
+            for (let i = 1; i < n; ++i) {
+                alpha.push((3 / h[i]) * (values[i + 1] - values[i]) - (3 / h[i - 1]) * (values[i] - values[i - 1]));
+            }
+
+            const l = new Array(n + 1).fill(0);
+            const mu = new Array(n + 1).fill(0);
+            const z = new Array(n + 1).fill(0);
+
+            l[0] = 1;
+            mu[0] = 0;
+            z[0] = 0;
+
+            for (let i = 1; i < n; ++i) {
+                l[i] = 2 * (t[i + 1] - t[i - 1]) - h[i - 1] * mu[i - 1];
+                mu[i] = h[i] / l[i];
+                z[i] = (alpha[i] - h[i - 1] * z[i - 1]) / l[i];
+            }
+
+            l[n] = 1;
+            z[n] = 0;
+
+            const c = new Array(n + 1).fill(0);
+            const b = new Array(n).fill(0);
+            const d = new Array(n).fill(0);
+            const a = [...values];
+
+            c[n] = 0;
+
+            for (let j = n - 1; j >= 0; --j) {
+                c[j] = z[j] - mu[j] * c[j + 1];
+                b[j] = (a[j + 1] - a[j]) / h[j] - (h[j] * (c[j + 1] + 2 * c[j])) / 3;
+                d[j] = (c[j + 1] - c[j]) / (3 * h[j]);
+            }
+
+            return { a, b, c, d, t, h };
+        }
+
+        // Evalúa el spline en un valor t arbitrario
+        function evalSpline(model, tVal) {
+            const { a, b, c, d, t } = model;
+            const n = t.length - 1;
+            let i = 0;
+            for (let k = 0; k < n - 1; ++k) {
+                if (tVal >= t[k] && tVal <= t[k + 1]) {
+                    i = k;
+                    break;
+                }
+                if (tVal > t[n - 1]) {
+                    i = n - 1;
+                }
+            }
+            const dt = tVal - t[i];
+            return a[i] + b[i] * dt + c[i] * Math.pow(dt, 2) + d[i] * Math.pow(dt, 3);
+        }
+
+        function main() {
+            // Puntos de control base que representan un trazo caligráfico / letra cursiva (ej. una "L" o "e" cursiva que se entrecruza)
+            // Nótese que los valores en X no son monótonos (avanzan, retroceden en el lazo y vuelven a avanzar)
+            const basePoints = [
+                [0.5, 0.5],
+                [1.8, 1.2],
+                [2.8, 3.2],
+                [2.9, 5.0],
+                [2.2, 5.8],
+                [1.4, 4.9],
+                [1.5, 3.2],
+                [2.6, 1.6],
+                [4.2, 0.8],
+                [5.5, 1.0]
+            ];
+
+            // Aplicamos una ligera variación o perturbación suave para mantener interactividad
+            const randomOffsetX = (Math.random() - 0.5) * 0.4;
+            const randomOffsetY = (Math.random() - 0.5) * 0.4;
+            const controlPoints = basePoints.map((pt, idx) => {
+                const jitterX = idx === 0 || idx === basePoints.length - 1 ? 0 : (Math.random() - 0.5) * 0.2;
+                const jitterY = idx === 0 || idx === basePoints.length - 1 ? 0 : (Math.random() - 0.5) * 0.2;
+                return {
+                    x: Number((pt[0] + randomOffsetX + jitterX).toFixed(2)),
+                    y: Number((pt[1] + randomOffsetY + jitterY).toFixed(2))
+                };
+            });
+
+            // Parámetro t acumulado por longitud de cuerda euclidiana
+            const t = [0];
+            for (let i = 1; i < controlPoints.length; ++i) {
+                const dist = Math.hypot(controlPoints[i].x - controlPoints[i - 1].x, controlPoints[i].y - controlPoints[i - 1].y);
+                t.push(t[i - 1] + dist);
+            }
+
+            const xCoords = controlPoints.map(p => p.x);
+            const yCoords = controlPoints.map(p => p.y);
+
+            // Dos splines independientes respecto al parámetro t: x(t) e y(t)
+            const splineX = solveNaturalCubicSpline(t, xCoords);
+            const splineY = solveNaturalCubicSpline(t, yCoords);
+
+            // Curva paramétrica densa (x(t), y(t))
+            const curvePoints = [];
+            const totalSteps = 250;
+            const tTotal = t[t.length - 1];
+
+            for (let s = 0; s <= totalSteps; ++s) {
+                const tCurrent = (s / totalSteps) * tTotal;
+                const xVal = evalSpline(splineX, tCurrent);
+                const yVal = evalSpline(splineY, tCurrent);
+                curvePoints.push({ x: Number(xVal.toFixed(3)), y: Number(yVal.toFixed(3)) });
+            }
+
+            const P = controlPoints.map(p => `[${p.x}, ${p.y}]`).join(', ');
+            currentPythonCode = `P = np.array([${P}])`;
+            document.getElementById('python').innerHTML = `<code>${currentPythonCode}</code>`;
+
+            const copyBtn = document.getElementById('copyBtn');
+            if (copyBtn) {
+                copyBtn.innerHTML = '📋 Copiar Puntos';
+                copyBtn.classList.remove('copied');
+            }
+
+            renderChart(controlPoints, curvePoints);
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise();
+            }
+        }
+
+        function copyDataCode() {
+            const btn = document.getElementById('copyBtn');
+            navigator.clipboard.writeText(currentPythonCode).then(() => {
+                btn.innerHTML = '✓ ¡Copiado!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = '📋 Copiar Puntos';
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+            });
+        }
+
+        function renderChart(nodes, curve) {
+            const ctx = document.getElementById('paramSplineChart').getContext('2d');
+            
+            if (paramSplineChart) {
+                paramSplineChart.destroy();
+            }
+
+            const allX = nodes.map(p => p.x);
+            const allY = nodes.map(p => p.y);
+            const xMin = Math.min(...allX);
+            const xMax = Math.max(...allX);
+            const yMin = Math.min(...allY);
+            const yMax = Math.max(...allY);
+
+            const xMid = (xMin + xMax) / 2;
+            const yMid = (yMin + yMax) / 2;
+            const maxSpan = Math.max(xMax - xMin, yMax - yMin) * 1.25;
+            const halfSpan = Math.max(maxSpan / 2, 2);
+
+            const axisMinX = Number((xMid - halfSpan).toFixed(1));
+            const axisMaxX = Number((xMid + halfSpan).toFixed(1));
+            const axisMinY = Number((yMid - halfSpan).toFixed(1));
+            const axisMaxY = Number((yMid + halfSpan).toFixed(1));
+
+            paramSplineChart = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Puntos de control (Nodos ordenados temporalmente)',
+                            data: nodes,
+                            backgroundColor: '#e74c3c',
+                            borderColor: '#c0392b',
+                            pointRadius: 6,
+                            pointHoverRadius: 8,
+                            showLine: false,
+                            order: 1
+                        },
+                        {
+                            label: 'Curva resultante (Spline Cúbico Parametrizado)',
+                            data: curve,
+                            borderColor: '#2980b9',
+                            backgroundColor: 'transparent',
+                            borderWidth: 2.5,
+                            pointRadius: 0,
+                            showLine: true,
+                            tension: 0,
+                            order: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            position: 'bottom',
+                            min: axisMinX,
+                            max: axisMaxX,
+                            title: {
+                                display: true,
+                                text: 'Coordenada X'
+                            },
+                            grid: {
+                                color: '#e0e0e0'
+                            }
+                        },
+                        y: {
+                            type: 'linear',
+                            min: axisMinY,
+                            max: axisMaxY,
+                            title: {
+                                display: true,
+                                text: 'Coordenada Y'
+                            },
+                            grid: {
+                                color: '#e0e0e0'
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: (${context.parsed.x}, ${context.parsed.y})`;
+                                }
+                            }
+                        },
+                        legend: {
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</head>
+<body onload="main()">
+    <header>
+        <img src="http://www.uadec.mx/wp-content/uploads/2019/01/EscudoUAdeC-C.png" alt="Escudo UAdeC">
+        <div>
+            <h1>Métodos Numéricos</h1>
+            <h2>Universidad Autónoma de Coahuila</h2>
+            <h2>FIME Monclova</h2>
+            <h3>Docente: MC. Roberto Morin</h3>
+        </div>
+        <img src="http://www.fimemonclova.uadec.mx//wp-content/uploads/2021/02/El_logologologo_intermedio_small-1.png" alt="Logo FIME">
+    </header>
+    <main>
+        <h2>Actividad: Spline Cúbico Parametrizado (Trazo de Firma / Nombre Manuscrito)</h2>
+
+        <div class="instructions-box">
+            <strong>Instrucciones de la Actividad:</strong>
+            <p>Cuando una curva se cruza a sí misma, tiene lazos o curvas verticales (como al escribir a mano alzada), la coordenada \(x\) no es monótona creciente y no puede representarse mediante una función simple \(y = f(x)\). Para solucionarlo, se emplea la <strong>parametrización</strong> en función de una variable auxiliar \(t\) (que representa el tiempo o la longitud de cuerda acumulada):</p>
+            
+            $$\mathbf{r}(t) = \big(x(t),\, y(t)\big)$$
+            
+            <ol>
+                <li><strong>Escriba su primer nombre o firma en letra cursiva / manuscrita</strong> en una hoja cuadriculada o software gráfico.</li>
+                <li>Identifique una secuencia ordenada en el tiempo de puntos de control \((x_i, y_i)\) a lo largo del trazo continuo de su nombre.</li>
+                <li>Asigne un parámetro \(t_i\) a cada punto (por ejemplo, índices enteros \(t_i = 0, 1, 2, \dots\) o la distancia euclidiana acumulada entre puntos consecutivos).</li>
+                <li><strong>Implemente desde cero</strong> el algoritmo de Spline Cúbico Natural para resolver dos splines independientes:
+                    <ul>
+                        <li>Uno para la coordenada horizontal: \(x(t)\) respecto a \(t\).</li>
+                        <li>Otro para la coordenada vertical: \(y(t)\) respecto a \(t\).</li>
+                    </ul>
+                </li>
+                <li>Grafique la curva resultante \(\big(x(t), y(t)\big)\) evaluando densamente el parámetro \(t\) para reconstruir su nombre de manera continua y suave.</li>
+            </ol>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="paramSplineChart"></canvas>
+        </div>
+
+        <div class="controls">
+            <button class="btn-reload" onclick="main()">🔄 Regenerar datos de ejemplo</button>
+        </div>
+
+        <h3>Puntos de control de muestra (Trazo caligráfico con lazos)</h3>
+        <p>A continuación se proporciona un conjunto de puntos de prueba donde \(x\) avanza, retrocede formando un bucle y continúa, sirviendo de referencia inicial antes de ingresar los puntos de su propio nombre:</p>
+        <div class="code-container">
+            <button id="copyBtn" class="btn-copy" onclick="copyDataCode()" title="Copiar al portapapeles">📋 Copiar Puntos</button>
+            <pre id="python" class="code-block"></pre>
+        </div>
+
+        <div class="note">
+            <strong>Nota importante:</strong> Debe construir su propia solución algorítmica desde cero (ensamble del sistema tridiagonal de ecuaciones y resolución de los coeficientes de ambos splines). La gráfica superior ilustra el resultado esperado para los puntos de prueba manteniendo proporciones <code>axis('equal')</code>.
+        </div>
+    </main>
+</body>
+</html>

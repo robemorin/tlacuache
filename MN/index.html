@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métodos Numéricos - FIME UAdeC</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 30px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            margin-bottom: 30px;
+        }
+        header img {
+            height: 90px;
+        }
+        .header-title {
+            text-align: center;
+        }
+        .header-title h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: #2c3e50;
+        }
+        .header-title h2 {
+            margin: 6px 0 0 0;
+            font-size: 1.1rem;
+            color: #555;
+            font-weight: 500;
+        }
+        .header-title h3 {
+            margin: 4px 0 0 0;
+            font-size: 0.95rem;
+            color: #7f8c8d;
+            font-weight: normal;
+        }
+        .unit-card {
+            background-color: white;
+            padding: 24px 28px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+        .unit-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.35rem;
+            color: #2980b9;
+            margin: 0 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        .unit-badge {
+            background-color: #2980b9;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-right: 12px;
+            font-weight: bold;
+        }
+        .unit-badge.u2 {
+            background-color: #27ae60;
+        }
+        .unit-title.u2 {
+            color: #27ae60;
+        }
+        .activity-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 12px;
+        }
+        .activity-item a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .activity-item a:hover {
+            background-color: #ffffff;
+            border-color: #3498db;
+            box-shadow: 0 3px 8px rgba(52, 152, 219, 0.15);
+            transform: translateY(-1px);
+        }
+        .activity-desc {
+            font-size: 0.88rem;
+            color: #7f8c8d;
+            font-weight: normal;
+            margin-top: 3px;
+        }
+        .arrow-icon {
+            color: #bdc3c7;
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+        .activity-item a:hover .arrow-icon {
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="http://www.uadec.mx/wp-content/uploads/2019/01/EscudoUAdeC-C.png" alt="Escudo UAdeC">
+            <div class="header-title">
+                <h1>Métodos Numéricos</h1>
+                <h2>Universidad Autónoma de Coahuila - FIME Monclova</h2>
+                <h3>Docente: MC. Roberto Morin</h3>
+            </div>
+            <img src="http://www.fimemonclova.uadec.mx//wp-content/uploads/2021/02/El_logologologo_intermedio_small-1.png" alt="Logo FIME">
+        </header>
+
+        <!-- Unidad 1 -->
+        <div class="unit-card">
+            <h2 class="unit-title">
+                <span class="unit-badge">U1</span> Unidad 1: Errores, Series de Taylor y Sistemas de Ecuaciones
+            </h2>
+            <ul class="activity-list">
+                <li class="activity-item">
+                    <a href="U1/1-taylor1.html">
+                        <div>
+                            <div>1. Serie de Taylor - Actividad 1</div>
+                            <div class="activity-desc">Aproximación de funciones polinomiales y análisis de truncamiento.</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U1/2-taylor.html">
+                        <div>
+                            <div>2. Serie de Taylor - Actividad 2</div>
+                            <div class="activity-desc">Aproximación de funciones no polinomiales y cálculo de errores relativos.</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U1/3-Gauss-Jordan-I.html">
+                        <div>
+                            <div>3. Eliminación de Gauss-Jordan (Parte I)</div>
+                            <div class="activity-desc">Solución paso a paso de sistemas de ecuaciones lineales mediante matrices aumentadas.</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Unidad 2 -->
+        <div class="unit-card">
+            <h2 class="unit-title u2">
+                <span class="unit-badge u2">U2</span> Unidad 2: Ajuste de Curvas, Regresión e Interpolación
+            </h2>
+            <ul class="activity-list">
+                <li class="activity-item">
+                    <a href="U2/1-ransac_linea.html">
+                        <div>
+                            <div>1. Algoritmo RANSAC (Ajuste de Línea)</div>
+                            <div class="activity-desc">Detección de modelo lineal robusto ante presencia de datos atípicos (outliers).</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U2/2-minimos_cuadrados_linea.html">
+                        <div>
+                            <div>2. Mínimos Cuadrados (Regresión Lineal)</div>
+                            <div class="activity-desc">Cálculo de recta óptima mediante sistema de ecuaciones normales sin outliers.</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U2/3-minimos_cuadrados_circunferencia.html">
+                        <div>
+                            <div>3. Mínimos Cuadrados (Circunferencia)</div>
+                            <div class="activity-desc">Ajuste de centro $(h, k)$ y radio $r$ mediante el método de mínimos cuadrados.</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U2/4-ransac_circunferencia.html">
+                        <div>
+                            <div>4. Algoritmo RANSAC (Ajuste de Circunferencia)</div>
+                            <div class="activity-desc">Detección robusta de centro y radio con presencia de puntos atípicos (outliers).</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U2/5-minimos_cuadrados_elipse.html">
+                        <div>
+                            <div>5. Mínimos Cuadrados (Elipse sin rotación)</div>
+                            <div class="activity-desc">Ajuste de elipse con ejes paralelos a los ejes coordenados (sin término cruzado $xy$).</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U2/6-ransac_elipse.html">
+                        <div>
+                            <div>6. Algoritmo RANSAC (Ajuste de Elipse sin rotación)</div>
+                            <div class="activity-desc">Detección robusta de elipse alineada ante presencia de datos atípicos (outliers).</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U2/7-minimos_cuadrados_hiperbola.html">
+                        <div>
+                            <div>7. Mínimos Cuadrados (Hipérbola Vertical)</div>
+                            <div class="activity-desc">Ajuste de hipérbola vertical con código de muestra Python para su graficación.</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U2/8-ransac_hiperbola.html">
+                        <div>
+                            <div>8. Algoritmo RANSAC (Ajuste de Hipérbola Vertical)</div>
+                            <div class="activity-desc">Detección robusta de hipérbola vertical ante presencia de puntos atípicos (outliers).</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U2/9-minimos_cuadrados_parabola.html">
+                        <div>
+                            <div>9. Mínimos Cuadrados (Parábola Vertical)</div>
+                            <div class="activity-desc">Ajuste polinomial de segundo orden $y = ax^2 + bx + c$ con código de muestra Python.</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U2/10-ransac_parabola.html">
+                        <div>
+                            <div>10. Algoritmo RANSAC (Ajuste de Parábola Vertical)</div>
+                            <div class="activity-desc">Ajuste cuadrático robusto con detección de curva ante presencia de datos atípicos.</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U2/11-ransac_lineas_paralelas.html">
+                        <div>
+                            <div>11. Algoritmo RANSAC (Dos Líneas Paralelas)</div>
+                            <div class="activity-desc">Extracción secuencial de dos líneas paralelas ($m_1 = m_2$) con outliers.</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U2/12-ransac_lineas_perpendiculares.html">
+                        <div>
+                            <div>12. Algoritmo RANSAC (Dos Líneas Perpendiculares)</div>
+                            <div class="activity-desc">Extracción secuencial de dos líneas perpendiculares ($m_1 \cdot m_2 = -1$) con outliers.</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U2/13-spline_cubico.html">
+                        <div>
+                            <div>13. Spline Cúbico Natural</div>
+                            <div class="activity-desc">Interpolación polinomial a trozos con nodos ordenados en X y curva de referencia.</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+                <li class="activity-item">
+                    <a href="U2/14-spline_cubico_parametrizado.html">
+                        <div>
+                            <div>14. Spline Cúbico Parametrizado (Nombre Manuscrito)</div>
+                            <div class="activity-desc">Interpolación paramétrica 2D con dos splines para curvas con lazos y trazos manuales.</div>
+                        </div>
+                        <span class="arrow-icon">➔</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

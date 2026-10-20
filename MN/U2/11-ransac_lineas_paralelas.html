@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métodos Numéricos - RANSAC (Dos Líneas Paralelas)</title>
+    <!-- Chart.js para graficar los datos generados -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Configuración y carga de MathJax 3 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        header img {
+            height: 100px;
+        }
+        h1, h2, h3 {
+            margin: 0;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        h2 {
+            color: #666;
+            margin-top: 10px;
+        }
+        h3 {
+            color: #888;
+            margin-top: 5px;
+        }
+        main {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .code-container {
+            position: relative;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        pre.code-block {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px 80px 15px 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            word-break: break-all;
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+        .btn-copy {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #4a4a4a;
+            color: #ffffff;
+            border: 1px solid #666;
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-copy:hover {
+            background-color: #606060;
+        }
+        .btn-copy.copied {
+            background-color: #27ae60;
+            border-color: #2ecc71;
+            color: white;
+        }
+        .chart-container {
+            position: relative;
+            width: 550px;
+            height: 550px;
+            max-width: 90vw;
+            max-height: 90vw;
+            margin: 25px auto;
+        }
+        .controls {
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        .btn-reload {
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-reload:hover {
+            background-color: #1f6391;
+        }
+        .note {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+    </style>
+    <script>
+        let scatterChart = null;
+        let currentPythonCode = '';
+
+        function main() {
+            const numberOfPoints = 90;
+            const tol = (Math.random() * 0.15 + 0.15).toFixed(2);
+            document.getElementById('tol').innerHTML = tol;
+
+            // Parámetros de las dos líneas paralelas:
+            // Línea 1: y = m*x + b1
+            // Línea 2: y = m*x + b2 (misma pendiente m, distinta ordenada al origen)
+            const m = Number(((Math.random() < 0.5 ? -1 : 1) * (Math.random() * 1.2 + 0.5)).toFixed(2));
+            const b1 = Number(((Math.random() * 6) - 4).toFixed(2));
+            const separation = Number((Math.random() * 3 + 3.5).toFixed(2)); // Separación clara
+            const b2 = Number((b1 + separation).toFixed(2));
+
+            const xmin = -6;
+            const xmax = 6;
+            const yValsBase = [m * xmin + b1, m * xmax + b1, m * xmin + b2, m * xmax + b2];
+            const yminBox = Math.min(...yValsBase) - 2;
+            const ymaxBox = Math.max(...yValsBase) + 2;
+
+            const chartData = [];
+            let P = '';
+
+            for (let i = 0; i < numberOfPoints; ++i) {
+                let x, y;
+                // 30% outliers dispersos
+                if (Math.random() < 0.30) {
+                    x = xmin + (xmax - xmin) * Math.random();
+                    y = yminBox + (ymaxBox - yminBox) * Math.random();
+                } else if (Math.random() < 0.65) {
+                    // 35% inliers en Línea 1
+                    x = xmin + (xmax - xmin) * Math.random();
+                    const noise = (Math.random() - 0.5) * (Number(tol) * 1.1);
+                    y = m * x + b1 + noise;
+                } else {
+                    // 35% inliers en Línea 2
+                    x = xmin + (xmax - xmin) * Math.random();
+                    const noise = (Math.random() - 0.5) * (Number(tol) * 1.1);
+                    y = m * x + b2 + noise;
+                }
+
+                const xVal = Number(x.toFixed(2));
+                const yVal = Number(y.toFixed(2));
+
+                chartData.push({ x: xVal, y: yVal });
+                P += `[${xVal}, ${yVal}]${i < numberOfPoints - 1 ? ', ' : ''}`;
+            }
+
+            currentPythonCode = `P = np.array([${P}])`;
+            document.getElementById('python').innerHTML = `<code>${currentPythonCode}</code>`;
+
+            const copyBtn = document.getElementById('copyBtn');
+            if (copyBtn) {
+                copyBtn.innerHTML = '📋 Copiar Datos';
+                copyBtn.classList.remove('copied');
+            }
+
+            renderChart(chartData);
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise();
+            }
+        }
+
+        function copyDataCode() {
+            const btn = document.getElementById('copyBtn');
+            navigator.clipboard.writeText(currentPythonCode).then(() => {
+                btn.innerHTML = '✓ ¡Copiado!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = '📋 Copiar Datos';
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+            });
+        }
+
+        function renderChart(points) {
+            const ctx = document.getElementById('pointsChart').getContext('2d');
+            
+            if (scatterChart) {
+                scatterChart.destroy();
+            }
+
+            const xVals = points.map(p => p.x);
+            const yVals = points.map(p => p.y);
+            const xMin = Math.min(...xVals);
+            const xMax = Math.max(...xVals);
+            const yMin = Math.min(...yVals);
+            const yMax = Math.max(...yVals);
+
+            const xMid = (xMin + xMax) / 2;
+            const yMid = (yMin + yMax) / 2;
+            const maxSpan = Math.max(xMax - xMin, yMax - yMin) * 1.15;
+            const halfSpan = Math.max(maxSpan / 2, 2);
+
+            const axisMinX = Number((xMid - halfSpan).toFixed(1));
+            const axisMaxX = Number((xMid + halfSpan).toFixed(1));
+            const axisMinY = Number((yMid - halfSpan).toFixed(1));
+            const axisMaxY = Number((yMid + halfSpan).toFixed(1));
+
+            scatterChart = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Puntos observados (Dos líneas paralelas + Outliers)',
+                        data: points,
+                        backgroundColor: '#d35400',
+                        borderColor: '#ba4a00',
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            position: 'bottom',
+                            min: axisMinX,
+                            max: axisMaxX,
+                            title: {
+                                display: true,
+                                text: 'Eje X'
+                            },
+                            grid: {
+                                color: '#e0e0e0'
+                            }
+                        },
+                        y: {
+                            type: 'linear',
+                            min: axisMinY,
+                            max: axisMaxY,
+                            title: {
+                                display: true,
+                                text: 'Eje Y'
+                            },
+                            grid: {
+                                color: '#e0e0e0'
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `(${context.parsed.x}, ${context.parsed.y})`;
+                                }
+                            }
+                        },
+                        legend: {
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</head>
+<body onload="main()">
+    <header>
+        <img src="http://www.uadec.mx/wp-content/uploads/2019/01/EscudoUAdeC-C.png" alt="Escudo UAdeC">
+        <div>
+            <h1>Métodos Numéricos</h1>
+            <h2>Universidad Autónoma de Coahuila</h2>
+            <h2>FIME Monclova</h2>
+            <h3>Docente: MC. Roberto Morin</h3>
+        </div>
+        <img src="http://www.fimemonclova.uadec.mx//wp-content/uploads/2021/02/El_logologologo_intermedio_small-1.png" alt="Logo FIME">
+    </header>
+    <main>
+        <h2>Aplique RANSAC secuencial para encontrar las ecuaciones de las dos líneas paralelas presentes en el conjunto de datos, use una tolerancia de <span id="tol"></span></h2>
+        
+        <div class="chart-container">
+            <canvas id="pointsChart"></canvas>
+        </div>
+
+        <div class="controls">
+            <button class="btn-reload" onclick="main()">🔄 Regenerar datos</button>
+        </div>
+
+        <h3>Arreglo para Python</h3>
+        <div class="code-container">
+            <button id="copyBtn" class="btn-copy" onclick="copyDataCode()" title="Copiar al portapapeles">📋 Copiar Datos</button>
+            <pre id="python" class="code-block"></pre>
+        </div>
+
+        <div class="note">
+            <strong>Nota:</strong> Esta página genera datos aleatorios cada vez que se carga o al pulsar "Regenerar datos". El conjunto contiene dos rectas paralelas ($m_1 = m_2$) con datos atípicos dispersos. Se recomienda aplicar RANSAC para extraer la primera recta dominante, remover sus inliers y ejecutar RANSAC nuevamente sobre el conjunto remanente.
+        </div>
+    </main>
+</body>
+</html>

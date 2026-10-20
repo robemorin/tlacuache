@@ -5,7 +5,7 @@
     "subtemas": [
       {
         "id": 1,
-        "nombre": "Examen Mayo 2021 P2",
+        "nombre": "Examen en curso",
         "secciones": [
           {
             "id": 1,
@@ -13,37 +13,37 @@
             "ejercicios": [
               {
                 "id": "0.1.1.1.js",
-                "titulo": "Probabilidad condicional, diagramas de árbol y Venn (Pruebas médicas)",
+                "titulo": "Preferencia de dispositivos electrónicos y prueba de independencia Chi-cuadrado",
                 "ruta": "./ejercicios/0.1.1.1.js",
-                "puntos": 19,
+                "puntos": 16,
                 "orden": 1
               },
               {
                 "id": "0.1.1.2.js",
-                "titulo": "Trigonometría no rectangular, leyes del seno, coseno y áreas (Terreno agrícola y autopista)",
+                "titulo": "Modelización de solicitudes universitarias y plazas disponibles mediante progresiones",
                 "ruta": "./ejercicios/0.1.1.2.js",
-                "puntos": 15,
+                "puntos": 16,
                 "orden": 2
               },
               {
                 "id": "0.1.1.3.js",
-                "titulo": "Progresiones aritméticas y geométricas aplicadas (Sala de conciertos)",
+                "titulo": "Modelización del movimiento circular de una pala eólica mediante funciones cosenoidales",
                 "ruta": "./ejercicios/0.1.1.3.js",
-                "puntos": 16,
+                "puntos": 20,
                 "orden": 3
               },
               {
                 "id": "0.1.1.4.js",
-                "titulo": "Distribución normal e inferencia binomial (Pesos de gatos persas)",
+                "titulo": "Geometría y capacidad de un depósito en forma de pirámide invertida truncada",
                 "ruta": "./ejercicios/0.1.1.4.js",
                 "puntos": 14,
                 "orden": 4
               },
               {
                 "id": "0.1.1.5.js",
-                "titulo": "Optimización de volumen de prisma hexagonal y derivadas (Caja de bombones)",
+                "titulo": "Lanzamiento de dardos: distribución normal, binomial y probabilidad condicionada",
                 "ruta": "./ejercicios/0.1.1.5.js",
-                "puntos": 16,
+                "puntos": 14,
                 "orden": 5
               }
             ]
