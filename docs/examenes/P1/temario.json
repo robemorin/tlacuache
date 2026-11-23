@@ -132,6 +132,13 @@
                 "ruta": "./ejercicios/1.2.1.11.js",
                 "puntos": 6,
                 "orden": 11
+              },
+              {
+                "id": "1.2.1.12.js",
+                "titulo": "Reforestación urbana con progresión aritmética",
+                "ruta": "./ejercicios/1.2.1.12.js",
+                "puntos": 7,
+                "orden": 12
               }
             ]
           },
@@ -173,6 +180,20 @@
                 "ruta": "./ejercicios/1.2.2.5.js",
                 "puntos": 7,
                 "orden": 5
+              },
+              {
+                "id": "1.2.2.6.js",
+                "titulo": "Progresión geométrica alternante en entrenamiento de carrera",
+                "ruta": "./ejercicios/1.2.2.6.js",
+                "puntos": 7,
+                "orden": 6
+              },
+              {
+                "id": "1.2.2.7.js",
+                "titulo": "Progresión geométrica en los rebotes sucesivos de una pelota",
+                "ruta": "./ejercicios/1.2.2.7.js",
+                "puntos": 7,
+                "orden": 7
               }
             ]
           },
@@ -240,6 +261,13 @@
                 "ruta": "./ejercicios/1.3.1.6.js",
                 "puntos": 6,
                 "orden": 6
+              },
+              {
+                "id": "1.3.1.7.js",
+                "titulo": "Plan de ahorro e interés compuesto con aportaciones mensuales",
+                "ruta": "./ejercicios/1.3.1.7.js",
+                "puntos": 7,
+                "orden": 7
               }
             ]
           },
@@ -318,6 +346,13 @@
                 "ruta": "./ejercicios/1.5.1.1.js",
                 "puntos": 4,
                 "orden": 1
+              },
+              {
+                "id": "1.5.1.2.js",
+                "titulo": "Sistema lineal de tres ecuaciones para venta de entradas de concierto",
+                "ruta": "./ejercicios/1.5.1.2.js",
+                "puntos": 5,
+                "orden": 2
               }
             ]
           }
@@ -489,8 +524,21 @@
       },
       {
         "id": 3,
-        "nombre": "3. Modelos cuadráticos",
+        "nombre": "2.3. Modelos cuadráticos",
         "secciones": [
+          {
+            "id": 1,
+            "nombre": "2.3.1. Ecuaciones cuadráticas",
+            "ejercicios": [
+              {
+                "id": "2.3.1.1.js",
+                "titulo": "Trayectoria parabólica de una pelota de béisbol y su dominio",
+                "ruta": "./ejercicios/2.3.1.1.js",
+                "puntos": 5,
+                "orden": 1
+              }
+            ]
+          },
           {
             "id": 2,
             "nombre": "2. Eje de simetría y vértice",
@@ -529,6 +577,13 @@
                 "ruta": "./ejercicios/2.3.2.5.js",
                 "puntos": 7,
                 "orden": 5
+              },
+              {
+                "id": "2.3.2.6.js",
+                "titulo": "Trayectoria cuadrática de una jabalina",
+                "ruta": "./ejercicios/2.3.2.6.js",
+                "puntos": 5,
+                "orden": 6
               }
             ]
           }
@@ -590,6 +645,13 @@
                 "ruta": "./ejercicios/2.4.1.7.js",
                 "puntos": 6,
                 "orden": 7
+              },
+              {
+                "id": "2.4.1.8.js",
+                "titulo": "Enfriamiento exponencial de una taza de café",
+                "ruta": "./ejercicios/2.4.1.8.js",
+                "puntos": 6,
+                "orden": 8
               }
             ]
           }
@@ -623,6 +685,39 @@
                 "ruta": "./ejercicios/2.5.1.3.js",
                 "puntos": 4,
                 "orden": 3
+              },
+              {
+                "id": "2.5.1.4.js",
+                "titulo": "Movimiento circular y modelo sinusoidal de rueda giratoria",
+                "ruta": "./ejercicios/2.5.1.4.js",
+                "puntos": 6,
+                "orden": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "nombre": "2.6. Logaritmos",
+        "secciones": [
+          {
+            "id": 1,
+            "nombre": "2.6.1. Resolución de ecuaciones exponenciales simples",
+            "ejercicios": [
+              {
+                "id": "2.6.1.1.js",
+                "titulo": "Escala logarítmica de magnitud y brillo estelar",
+                "ruta": "./ejercicios/2.6.1.1.js",
+                "puntos": 6,
+                "orden": 1
+              },
+              {
+                "id": "2.6.1.2.js",
+                "titulo": "Ley de Gutenberg-Richter y recurrencia de terremotos",
+                "ruta": "./ejercicios/2.6.1.2.js",
+                "puntos": 8,
+                "orden": 2
               }
             ]
           }
@@ -655,6 +750,26 @@
                 "ruta": "./ejercicios/3.1.1.2.js",
                 "puntos": 6,
                 "orden": 2
+              },
+              {
+                "id": "3.1.1.3.js",
+                "titulo": "Área de superficie del tejado de una caseta de perro",
+                "ruta": "./ejercicios/3.1.1.3.js",
+                "puntos": 5,
+                "orden": 3
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "nombre": "3.1.2. Volumen de cuerpos compuestos (prismas, pirámides, cilindros, conos, esferas)",
+            "ejercicios": [
+              {
+                "id": "3.1.2.1.js",
+                "titulo": "Poste vertical y cable de fijación en coordenadas tridimensionales",
+                "ruta": "./ejercicios/3.1.2.1.js",
+                "puntos": 4,
+                "orden": 1
               }
             ]
           }
@@ -734,6 +849,13 @@
                 "ruta": "./ejercicios/3.2.5.3.js",
                 "puntos": 7,
                 "orden": 3
+              },
+              {
+                "id": "3.2.5.4.js",
+                "titulo": "Ángulo de elevación y distancia a un barco desde un acantilado",
+                "ruta": "./ejercicios/3.2.5.4.js",
+                "puntos": 6,
+                "orden": 4
               }
             ]
           }
@@ -793,6 +915,13 @@
                 "ruta": "./ejercicios/3.4.1.3.js",
                 "puntos": 7,
                 "orden": 3
+              },
+              {
+                "id": "3.4.1.4.js",
+                "titulo": "Mediatriz entre dos pueblos y ubicación de una carretera",
+                "ruta": "./ejercicios/3.4.1.4.js",
+                "puntos": 7,
+                "orden": 4
               }
             ]
           },
@@ -982,6 +1111,19 @@
             ]
           },
           {
+            "id": 2,
+            "nombre": "4.3.2. Probabilidad condicional y diagramas de árbol",
+            "ejercicios": [
+              {
+                "id": "4.3.2.1.js",
+                "titulo": "Diagrama de árbol y probabilidad condicional de calcetines",
+                "ruta": "./ejercicios/4.3.2.1.js",
+                "puntos": 6,
+                "orden": 1
+              }
+            ]
+          },
+          {
             "id": 3,
             "nombre": "4.3.3. Coeficiente de correlación de rangos de Spearman",
             "ejercicios": [
@@ -1011,6 +1153,33 @@
                 "ruta": "./ejercicios/4.3.4.1.js",
                 "puntos": 6,
                 "orden": 1
+              },
+              {
+                "id": "4.3.4.2.js",
+                "titulo": "Probabilidad y valor esperado en juego de derribar botellas",
+                "ruta": "./ejercicios/4.3.4.2.js",
+                "puntos": 7,
+                "orden": 2
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "nombre": "4.3.5. Distribución normal",
+            "ejercicios": [
+              {
+                "id": "4.3.5.1.js",
+                "titulo": "Distribución normal en tiempos de vuelta de automovilismo",
+                "ruta": "./ejercicios/4.3.5.1.js",
+                "puntos": 5,
+                "orden": 1
+              },
+              {
+                "id": "4.3.5.2.js",
+                "titulo": "Control de calidad de peso de bolsas de azúcar con distribución normal",
+                "ruta": "./ejercicios/4.3.5.2.js",
+                "puntos": 6,
+                "orden": 2
               }
             ]
           }
@@ -1044,6 +1213,26 @@
                 "ruta": "./ejercicios/4.4.1.3.js",
                 "puntos": 6,
                 "orden": 3
+              },
+              {
+                "id": "4.4.1.4.js",
+                "titulo": "Prueba de chi-cuadrado de independencia para preferencia de frutas e ingresos",
+                "ruta": "./ejercicios/4.4.1.4.js",
+                "puntos": 5,
+                "orden": 4
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "nombre": "4.4.2. Prueba t de Student",
+            "ejercicios": [
+              {
+                "id": "4.4.2.1.js",
+                "titulo": "Prueba t de Student para comparación de calificaciones de dos clases",
+                "ruta": "./ejercicios/4.4.2.1.js",
+                "puntos": 5,
+                "orden": 1
               }
             ]
           },
@@ -1064,6 +1253,13 @@
                 "ruta": "./ejercicios/4.4.3.2.js",
                 "puntos": 6,
                 "orden": 2
+              },
+              {
+                "id": "4.4.3.3.js",
+                "titulo": "Prueba de bondad de ajuste chi-cuadrado para un dado de seis caras",
+                "ruta": "./ejercicios/4.4.3.3.js",
+                "puntos": 7,
+                "orden": 3
               }
             ]
           },
@@ -1377,6 +1573,13 @@
                 "ruta": "./ejercicios/5.2.3.2.js",
                 "puntos": 6,
                 "orden": 2
+              },
+              {
+                "id": "5.2.3.3.js",
+                "titulo": "Derivada analítica y ecuación de la recta normal a una curva",
+                "ruta": "./ejercicios/5.2.3.3.js",
+                "puntos": 7,
+                "orden": 3
               }
             ]
           }
@@ -1468,6 +1671,39 @@
                 "ruta": "./ejercicios/5.5.1.2.js",
                 "puntos": 5,
                 "orden": 2
+              },
+              {
+                "id": "5.5.1.3.js",
+                "titulo": "Optimización de costo e integración indefinida de alquiler de barcos",
+                "ruta": "./ejercicios/5.5.1.3.js",
+                "puntos": 8,
+                "orden": 3
+              },
+              {
+                "id": "5.5.1.4.js",
+                "titulo": "Tasa de variación del beneficio empresarial e integración indefinida",
+                "ruta": "./ejercicios/5.5.1.4.js",
+                "puntos": 6,
+                "orden": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "nombre": "5.6. Aproximación de áreas",
+        "secciones": [
+          {
+            "id": 1,
+            "nombre": "5.6.1. Regla del trapecio",
+            "ejercicios": [
+              {
+                "id": "5.6.1.1.js",
+                "titulo": "Regla del trapecio e integración definida en obra de arte moderno",
+                "ruta": "./ejercicios/5.6.1.1.js",
+                "puntos": 7,
+                "orden": 1
               }
             ]
           }

@@ -219,6 +219,25 @@
             ]
           }
         ]
+      },
+      {
+        "id": 5,
+        "nombre": "5.5. Métodos numéricos",
+        "secciones": [
+          {
+            "id": 1,
+            "nombre": "5.5.1. Regla del trapecio para aproximación de áreas",
+            "ejercicios": [
+              {
+                "id": "5.5.1.1.js",
+                "titulo": "Flujo de agua contaminada: regla del trapecio y porcentaje de error con CPG (GDC)",
+                "ruta": "./ejercicios/5.5.1.1.js",
+                "puntos": 8,
+                "orden": 1
+              }
+            ]
+          }
+        ]
       }
     ]
   }

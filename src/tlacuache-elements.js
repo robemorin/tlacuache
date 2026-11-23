@@ -396,22 +396,92 @@ class tlacuache_ejes extends HTMLElement
       super();
       // element created
       this.size = null
+      this.width = null
+      this.height = null
       this.xlabel = null
       this.ylabel = null
       this.xlim=[-1,1]
       this.ylim=[-1,1]
       this.xtick=[]
       this.ytick=[]
+      this.dx=null
+      this.dy=null
       this.ddx=null
       this.ddy=null
-      this.grid=true
+      this.grid=true // true, false, 'major', 'both', 'none'
       this.bcolor= 'GhostWhite';
       this.dpx=false
       this.dpy=false
       this.fontsize=10
-      
+      this.aspectRatio='auto' // 'auto' o 'equal'
+      this._xmin = null
+      this._xmax = null
+      this._ymin = null
+      this._ymax = null
     }
+
+    _parseNumberPair(str) {
+      if(!str) return null
+      try {
+        const trimmed = str.trim()
+        if(trimmed.startsWith('[') && trimmed.endsWith(']')) {
+          return JSON.parse(trimmed)
+        }
+        if(trimmed.includes(',')) {
+          return trimmed.split(',').map(s => Number(s.trim()))
+        }
+        return eval(`[${trimmed}]`)
+      } catch(e) {
+        return null
+      }
+    }
+
     connectedCallback() {
+      // Verificar si ya fue construido previamente (evita duplicación al copiar/mover en el DOM)
+      if(this.querySelector('tlacuache-terminado') || this._terminado) {
+        return;
+      }
+
+      // Resolver width y height o size
+      if(this.width != null && this.height != null) {
+        this.size = [this.height, this.width]
+      } else if(this.size != null) {
+        // Asegurar que this.size tenga [alto, ancho]
+        if(Array.isArray(this.size) && this.size.length >= 2) {
+          this.height = this.size[0]
+          this.width = this.size[1]
+        }
+      }
+
+      // Resolver xlim / ylim con x-min, x-max, y-min, y-max
+      if(this._xmin != null && this._xmax != null) {
+        this.xlim = [this._xmin, this._xmax]
+      } else if(this._xmin != null) {
+        this.xlim = [this._xmin, this.xlim[1]]
+      } else if(this._xmax != null) {
+        this.xlim = [this.xlim[0], this._xmax]
+      }
+
+      if(this._ymin != null && this._ymax != null) {
+        this.ylim = [this._ymin, this._ymax]
+      } else if(this._ymin != null) {
+        this.ylim = [this._ymin, this.ylim[1]]
+      } else if(this._ymax != null) {
+        this.ylim = [this.ylim[0], this._ymax]
+      }
+
+      // Generar ticks si se especificaron dx / dy (o x-step / y-step) y no se fijaron manualmente
+      if(this.dx != null && (this.xtick == null || this.xtick.length === 0)) {
+        if(typeof tlacu !== 'undefined' && tlacu.graph && tlacu.graph.tick) {
+          this.xtick = tlacu.graph.tick(this.xlim[0], this.xlim[1], this.dx)
+        }
+      }
+      if(this.dy != null && (this.ytick == null || this.ytick.length === 0)) {
+        if(typeof tlacu !== 'undefined' && tlacu.graph && tlacu.graph.tick) {
+          this.ytick = tlacu.graph.tick(this.ylim[0], this.ylim[1], this.dy)
+        }
+      }
+
       if(this.size==null){
         this.innerHTML=`<div>
   <fieldset style="font-family: sans-serif; border: 2px solid #444; padding: 15px; background-color: #f9f9f9; border-radius: 5px;">
@@ -426,36 +496,48 @@ class tlacuache_ejes extends HTMLElement
         <th style="text-align:left">Descripción y Ejemplo</th>
       </tr>
       <tr>
-        <td><b>size</b></td>
-        <td>(Requerido) Dimensiones en pixeles <code>[alto, ancho]</code>.<br>Ej: <code>size="[300, 400]"</code></td>
+        <td><b>width / height</b> (o <b>size</b>)</td>
+        <td>Dimensiones en pixeles.<br>Ej: <code>width="400" height="300"</code> o <code>size="[300, 400]"</code></td>
       </tr>
       <tr>
-        <td><b>xlim / ylim</b></td>
-        <td>Límites de los ejes <code>[min, max]</code>.<br>Default: <code>[-1, 1]</code>. Ej: <code>xlim="[-5, 5]"</code></td>
+        <td><b>x-min, x-max</b> (o <b>xlim</b>)</td>
+        <td>Límites del eje X.<br>Ej: <code>x-min="-5" x-max="5"</code> o <code>xlim="[-5, 5]"</code></td>
       </tr>
       <tr>
-        <td><b>xlabel / ylabel</b></td>
-        <td>Etiquetas de texto para los ejes.<br>Ej: <code>xlabel="Tiempo (s)"</code></td>
+        <td><b>y-min, y-max</b> (o <b>ylim</b>)</td>
+        <td>Límites del eje Y.<br>Ej: <code>y-min="-5" y-max="5"</code> o <code>ylim="[-5, 5]"</code></td>
+      </tr>
+      <tr>
+        <td><b>x-label / y-label</b> (o <b>xlabel / ylabel</b>)</td>
+        <td>Etiquetas de texto para los ejes.<br>Ej: <code>x-label="Tiempo (s)"</code></td>
       </tr>
     </table>
 
     <strong>Configuración de Marcas y Rejilla:</strong>
     <table border="1" cellpadding="5" style="border-collapse: collapse; width: 100%; background: white; font-size: 0.9em; margin: 5px 0 15px 0;">
       <tr>
+        <td><b>x-step / y-step</b> (o <b>dx / dy</b>)</td>
+        <td>Generación automática de marcas cada <i>n</i> unidades.<br>Ej: <code>x-step="1"</code></td>
+      </tr>
+      <tr>
+        <td><b>x-substep / y-substep</b> (o <b>ddx / ddy</b>)</td>
+        <td>Rejilla secundaria / menor (líneas finas).<br>Ej: <code>x-substep="0.5"</code></td>
+      </tr>
+      <tr>
+        <td><b>grid</b></td>
+        <td>Modo de rejilla: <code>"major"</code> (principal), <code>"both"</code> (principal y menor), o <code>"none"</code> / <code>false</code>.</td>
+      </tr>
+      <tr>
+        <td><b>aspect-ratio</b></td>
+        <td><code>"equal"</code> (escala 1:1 ortogonal) o <code>"auto"</code> (default).</td>
+      </tr>
+      <tr>
         <td><b>xtick / ytick</b></td>
         <td>Lista manual de marcas.<br>Ej: <code>xtick="[-3.14, 0, 3.14]"</code></td>
       </tr>
       <tr>
-        <td><b>dx / dy</b></td>
-        <td>Generación automática de marcas cada <i>n</i> unidades.<br>Ej: <code>dx="1"</code> (marcas en 1, 2, 3...)</td>
-      </tr>
-      <tr>
-        <td><b>ddx / ddy</b></td>
-        <td>Rejilla secundaria (líneas finas sin números).<br>Ej: <code>ddx="0.5"</code></td>
-      </tr>
-      <tr>
         <td><b>dpx / dpy</b></td>
-        <td>Precisión decimal de las etiquetas numéricas.<br>Ej: <code>dpx="2"</code> (muestra 3.14)</td>
+        <td>Precisión decimal de las etiquetas numéricas.<br>Ej: <code>dpx="2"</code></td>
       </tr>
       <tr>
         <td><b>fontsize</b></td>
@@ -465,16 +547,14 @@ class tlacuache_ejes extends HTMLElement
 
     <strong>Ejemplos de Uso:</strong>
     <pre style="background: #333; color: #fff; padding: 10px; border-radius: 4px; overflow-x: auto; font-size: 0.85em;">
-&lt;!-- Plano simple de -5 a 5 --&gt;
-&lt;tlacuache-ejes size="[300,300]" xlim="[-5,5]" ylim="[-5,5]" 
-    dx="1" dy="1" xlabel="x" ylabel="f(x)"&gt;
+&lt;!-- Plano estándar moderno --&gt;
+&lt;tlacuache-ejes width="400" height="300" x-min="-5" x-max="5" y-min="-5" y-max="5" 
+    x-step="1" y-step="1" x-label="x" y-label="f(x)" grid="both" aspect-ratio="equal"&gt;
 &lt;/tlacuache-ejes&gt;
 
-&lt;!-- Plano con rejilla fina y etiquetas personalizadas --&gt;
-&lt;tlacuache-ejes size="[250,400]" xlim="[0,10]" ylim="[0,100]"
-    xtick="[0,2,4,6,8,10]" ddx="1" 
-    ytick="[0,50,100]" ddy="10"
-    xlabel="Distancia" ylabel="Costo"&gt;
+&lt;!-- Plano con sintaxis compacta clásica --&gt;
+&lt;tlacuache-ejes size="[300,300]" xlim="[-5,5]" ylim="[-5,5]" 
+    dx="1" dy="1" xlabel="x" ylabel="f(x)"&gt;
 &lt;/tlacuache-ejes&gt;</pre>
 
   </fieldset>
@@ -497,9 +577,11 @@ class tlacuache_ejes extends HTMLElement
       let dummy2=this.size[1]
 
       
-      let minSpace=[0.1*dummy1,0.1*dummy2]
+      // Margen reservado para etiquetas y números: aumentamos el margen izquierdo (horizontal)
+      // para evitar que los números del eje Y se corten o queden pegados al borde.
+      let minSpace=[0.12*dummy1, 0.16*dummy2]
       const sizeFont=[Math.min(...minSpace)/20*this.fontsize,Math.min(...minSpace)*.5/16*this.fontsize]
-      let subSVGsize=[sizeFont[1],minSpace[1],(this.size[0]-2)-minSpace[0]-sizeFont[1],.9*this.size[1]-2]      
+      let subSVGsize=[sizeFont[1],minSpace[1],(this.size[0]-2)-minSpace[0]-sizeFont[1],(this.size[1]-2)-minSpace[1]-0.05*dummy2]      
       let Origen=[0,0], labels=``
 
       //console.log(`x lim: ${this.xlim}`) posicion subsvg eje x
@@ -525,6 +607,29 @@ class tlacuache_ejes extends HTMLElement
       }else{
         Origen[1]=coor2px(this.ylim,[subSVGsize[2],0])[1]+subSVGsize[0]
       }
+      // Ajuste si aspect-ratio="equal": igualar la escala de píxeles por unidad
+      if(this.aspectRatio === 'equal') {
+        const xSpan = Math.abs(this.xlim[1] - this.xlim[0])
+        const ySpan = Math.abs(this.ylim[1] - this.ylim[0])
+        const scaleX = subSVGsize[3] / xSpan
+        const scaleY = subSVGsize[2] / ySpan
+        const targetScale = Math.min(scaleX, scaleY)
+        const newW = targetScale * xSpan
+        const newH = targetScale * ySpan
+        // Centrar el área de dibujo dentro del espacio disponible
+        subSVGsize[1] += (subSVGsize[3] - newW) / 2
+        subSVGsize[0] += (subSVGsize[2] - newH) / 2
+        subSVGsize[3] = newW
+        subSVGsize[2] = newH
+        // Recalcular el origen con las nuevas dimensiones y offsets
+        if(this.xlim[0] <= 0 && this.xlim[1] >= 0) {
+          Origen[0] = coor2px(this.xlim, [0, subSVGsize[3]])[1] + subSVGsize[1]
+        }
+        if(this.ylim[0] <= 0 && this.ylim[1] >= 0) {
+          Origen[1] = coor2px(this.ylim, [subSVGsize[2], 0])[1] + subSVGsize[0]
+        }
+      }
+
       //Calculamos las conversiones
       const Lx=coor2px(this.xlim,[0,subSVGsize[3]]), Ly=coor2px(this.ylim,[subSVGsize[2],0])
       this.setAttribute('l_x',Lx)
@@ -565,10 +670,15 @@ class tlacuache_ejes extends HTMLElement
       }else{
         ejeyP = `${Origen[0]},0 ${Origen[0]},${subSVGsize[2]+subSVGsize[0]}`
       }
+
+      // Evaluar estado de grid: 'major', 'both', 'none' o boolean
+      const showMajorGrid = (this.grid === true || this.grid === 'major' || this.grid === 'both' || this.grid === 'true')
+      const showMinorGrid = (this.grid === 'both')
+
       //Calculamos las etiquetas y la malla
       //xtick
       for(let k=0;k<this.xtick.length;++k){
-        if(this.grid){
+        if(showMajorGrid){
           labels += `<line x1="${Lx[0]*this.xtick[k]+Lx[1]+subSVGsize[1]}" x2="${Lx[0]*this.xtick[k]+Lx[1]+subSVGsize[1]}" y1="0" y2="${this.size[0]-minSpace[0]}"   style="fill:none;stroke-width:.5;stroke:dimgray"/>`
         }
         labels +=(Math.abs(this.xtick[k])<1e-15)?'': `<text x="${Lx[0]*this.xtick[k]+Lx[1]+subSVGsize[1]}" y="${Origen[1]+0.15*minSpace[0]}" text-anchor="middle" alignment-baseline="hanging" font-size="${sizeFont[1]}">${(this.dpx==false)?this.xtick[k]:this.xtick[k].toPrecision(this.dpx)}</text>
@@ -576,7 +686,7 @@ class tlacuache_ejes extends HTMLElement
       } 
       //ytick
       for(let k=0;k<this.ytick.length;++k){
-        if(this.grid){
+        if(showMajorGrid){
           labels += `<line x1="${minSpace[1]}" x2="${this.size[1]}" y1="${Ly[0]*this.ytick[k]+Ly[1]+subSVGsize[0]}" y2="${Ly[0]*this.ytick[k]+Ly[1]+subSVGsize[0]}"   style="fill:none;stroke-width:.5;stroke:dimgray"/>`
         }
         labels +=(Math.abs(this.ytick[k])<1e-15)?'': `<text x="${Origen[0]-0.15*minSpace[1]}" y="${Ly[0]*this.ytick[k]+Ly[1]+subSVGsize[0]}" text-anchor="end" alignment-baseline="middle" font-size="${sizeFont[1]}">${(this.dpy==false)?this.ytick[k]:this.ytick[k].toPrecision(this.dpy)}</text>
@@ -585,12 +695,16 @@ class tlacuache_ejes extends HTMLElement
       //---Inicio Malla secundaria
       if(this.ddx!=null){
         for(let k=0;k<this.ddx.length;++k){
+          if(showMinorGrid || this.grid === true || this.grid === 'both' || this.grid === 'true'){
             labels += `<line x1="${Lx[0]*this.ddx[k]+Lx[1]+subSVGsize[1]}" x2="${Lx[0]*this.ddx[k]+Lx[1]+subSVGsize[1]}" y1="0" y2="${this.size[0]-minSpace[0]}" style="fill:none;stroke-width:.2;stroke:dimgray"/>`
+          }
         } 
       }
       if(this.ddy!=null){
         for(let k=0;k<this.ddy.length;++k){
+          if(showMinorGrid || this.grid === true || this.grid === 'both' || this.grid === 'true'){
             labels += `<line x1="${minSpace[1]}" x2="${this.size[1]}" y1="${Ly[0]*this.ddy[k]+Ly[1]+subSVGsize[0]}" y2="${Ly[0]*this.ddy[k]+Ly[1]+subSVGsize[0]}"   style="fill:none;stroke-width:.2;stroke:dimgray"/>`
+          }
         } 
       }
       //---fin Malla secundaria
@@ -605,76 +719,149 @@ class tlacuache_ejes extends HTMLElement
                 `
       //Fin temporal
       if(this.xlabel != null){
-        Safter += `<text x="${this.size[1]/2+minSpace[1]}" y="${this.size[0]-sizeFont[0]*.3}" text-anchor="middle" font-size="${sizeFont[0]}">${this.xlabel}</text>
-                  <svg y="${subSVGsize[0]}" x="${subSVGsize[1]}" height="${subSVGsize[2]}" width="${subSVGsize[3]}"></svg>`
+        Safter += `<text x="${this.size[1]/2+minSpace[1]}" y="${this.size[0]-sizeFont[0]*.3}" text-anchor="middle" font-size="${sizeFont[0]}">${this.xlabel}</text>`
       }
+      // Siempre incluimos el contenedor <svg> hijo para que componentes como <tlacuache-plot> se puedan acoplar
+      Safter += `<svg y="${subSVGsize[0]}" x="${subSVGsize[1]}" height="${subSVGsize[2]}" width="${subSVGsize[3]}"></svg>`
+
       if(this.ylabel != null){
         Safter += `<g transform="matrix(0 -1 1 0 0 ${this.size[0]/2-minSpace[0]})"><text x="0" y="0" text-anchor="middle" alignment-baseline="hanging" font-size="${sizeFont[0]}">${this.ylabel}</text></g>`
       }
       
-      this.innerHTML += `<svg width="${this.size[1]*1.02}" height="${this.size[0]}" style="background-color: ${this.bcolor}" xmlns="http://www.w3.org/2000/svg">${Sbefore} ${Safter}</svg>`
+      this.innerHTML += `<svg width="${this.size[1]*1.02}" height="${this.size[0]}" style="background-color: ${this.bcolor}" xmlns="http://www.w3.org/2000/svg">${Sbefore} ${Safter}</svg><tlacuache-terminado style="display:none;"></tlacuache-terminado>`
+      this._terminado = true
     }
   
     static get observedAttributes() {
-      return ['size','xlabel', 'ylabel','xlim', 'ylim','lineWidth','lineWidth2','color','dx','xtick','dy','ytick','dpx','dpy','ddx','ddy','fontsize'];
+      return [
+        'size', 'width', 'height',
+        'xlabel', 'x-label', 'ylabel', 'y-label',
+        'xlim', 'x-min', 'x-max',
+        'ylim', 'y-min', 'y-max',
+        'lineWidth', 'lineWidth2', 'color',
+        'dx', 'x-step', 'xtick',
+        'dy', 'y-step', 'ytick',
+        'dpx', 'dpy',
+        'ddx', 'x-substep', 'ddy', 'y-substep',
+        'grid', 'aspect-ratio',
+        'fontsize'
+      ];
     }
   
     attributeChangedCallback(name, oldValue, newValue) {
       switch(name){
-        case'fontsize':
+        case 'fontsize':
           this.fontsize = eval(`${newValue}`)
           break
+        case 'width':
+          this.width = Number(newValue)
+          if(this.height != null) this.size = [this.height, this.width]
+          break
+        case 'height':
+          this.height = Number(newValue)
+          if(this.width != null) this.size = [this.height, this.width]
+          break
         case 'size':
-            this.size = eval(`[${newValue}]`)
-            //console.log(`size:${this.size[0]}`)
-            break
+          this.size = this._parseNumberPair(newValue) || eval(`[${newValue}]`)
+          if(Array.isArray(this.size) && this.size.length >= 2) {
+            this.height = this.size[0]
+            this.width = this.size[1]
+          }
+          break
         case 'xlabel':
-            this.xlabel = newValue
-            break
+        case 'x-label':
+          this.xlabel = newValue
+          break
         case 'ylabel':
-            this.ylabel = newValue
-            break
+        case 'y-label':
+          this.ylabel = newValue
+          break
         case 'xlim':
-            this.xlim = eval(`[${newValue}]`)
-            break
+          this.xlim = this._parseNumberPair(newValue) || eval(`[${newValue}]`)
+          break
+        case 'x-min':
+          this._xmin = Number(newValue)
+          this.xlim = [this._xmin, this.xlim[1]]
+          break
+        case 'x-max':
+          this._xmax = Number(newValue)
+          this.xlim = [this.xlim[0], this._xmax]
+          break
         case 'ylim':
-            this.ylim = eval(`[${newValue}]`)
-            break
+          this.ylim = this._parseNumberPair(newValue) || eval(`[${newValue}]`)
+          break
+        case 'y-min':
+          this._ymin = Number(newValue)
+          this.ylim = [this._ymin, this.ylim[1]]
+          break
+        case 'y-max':
+          this._ymax = Number(newValue)
+          this.ylim = [this.ylim[0], this._ymax]
+          break
         case 'lineWidth':
-              this.xlineWidth = eval(`${newValue}`)
-              break
+          this.xlineWidth = eval(`${newValue}`)
+          break
         case 'lineWidth2':
-              this.lineWidth2 = eval(`${newValue}`)
-              break
+          this.lineWidth2 = eval(`${newValue}`)
+          break
         case 'color':
-            this.color = newValue
-            break
+          this.color = newValue
+          break
+        case 'x-substep':
         case 'ddx':
-          this.ddx = tlacu.graph.tick(this.xlim[0],this.xlim[1],eval(newValue))
+          this.ddx = (typeof tlacu !== 'undefined' && tlacu.graph && tlacu.graph.tick) ? tlacu.graph.tick(this.xlim[0],this.xlim[1],eval(newValue)) : null
           break
+        case 'y-substep':
         case 'ddy':
-          this.ddy = tlacu.graph.tick(this.ylim[0],this.ylim[1],eval(newValue))
+          this.ddy = (typeof tlacu !== 'undefined' && tlacu.graph && tlacu.graph.tick) ? tlacu.graph.tick(this.ylim[0],this.ylim[1],eval(newValue)) : null
           break
+        case 'x-step':
         case 'dx':
-            newValue = tlacu.graph.tick(this.xlim[0],this.xlim[1],eval(newValue))
-        case 'xtick'://Falta probar
-            this.xtick = eval(`[${newValue}]`)
-            break
+          this.dx = eval(newValue)
+          if(typeof tlacu !== 'undefined' && tlacu.graph && tlacu.graph.tick) {
+            this.xtick = tlacu.graph.tick(this.xlim[0],this.xlim[1],this.dx)
+          }
+          break
+        case 'xtick':
+          this.xtick = this._parseNumberPair(newValue) || eval(`[${newValue}]`)
+          break
+        case 'y-step':
         case 'dy':
-          newValue = tlacu.graph.tick(this.ylim[0],this.ylim[1],eval(newValue))
-        case 'ytick'://Falta probar
-          this.ytick = newValue
+          this.dy = eval(newValue)
+          if(typeof tlacu !== 'undefined' && tlacu.graph && tlacu.graph.tick) {
+            this.ytick = tlacu.graph.tick(this.ylim[0],this.ylim[1],this.dy)
+          }
+          break
+        case 'ytick':
+          this.ytick = this._parseNumberPair(newValue) || eval(`[${newValue}]`)
           break
         case 'dpx':
-            this.dpx = newValue
-            break
+          this.dpx = newValue
+          break
         case 'dpy':
-              this.dpy = newValue
-              break
+          this.dpy = newValue
+          break
+        case 'grid':
+          if(newValue === 'false' || newValue === 'none') {
+            this.grid = 'none'
+          } else if(newValue === 'true' || newValue === 'major' || newValue === '') {
+            this.grid = 'major'
+          } else if(newValue === 'both') {
+            this.grid = 'both'
+          } else {
+            this.grid = newValue
+          }
+          break
+        case 'aspect-ratio':
+          this.aspectRatio = newValue // 'equal' | 'auto'
+          break
       }
     }
 }
 customElements.define('tlacuache-ejes',tlacuache_ejes)
+if(!customElements.get('tlacuache-terminado')) {
+  customElements.define('tlacuache-terminado', class extends HTMLElement {});
+}
 
 class tlacuache_histograma extends HTMLElement {
   constructor() {
@@ -812,34 +999,181 @@ class tlacuache_plot extends HTMLElement {
     this.n=100
     this.size=1
     this.lineWidth=1
+    this.points=null
+    this.strokeStyle='solid'
+    this.pointStyle=null
+    this.fill=null
   }
+
+  _parseMathExpression(expr) {
+    if(!expr) return expr
+    let s = expr.trim()
+    // Reemplazar potencias: base^exp -> ((base)**(exp)) o x^2 -> (x**2)
+    s = s.replace(/([a-zA-Z0-9_\.]+|\([^\)]+\))\s*\^\s*([a-zA-Z0-9_\.]+|\([^\)]+\))/g, 'Math.pow($1,$2)')
+    // Math functions
+    const funcs = ['sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'exp', 'log', 'sqrt', 'abs', 'round', 'floor', 'ceil']
+    funcs.forEach(fn => {
+      const reg = new RegExp(`(?<!Math\\.)\\b${fn}\\s*\\(`, 'g')
+      s = s.replace(reg, `Math.${fn}(`)
+    })
+    // Constantes matemáticas (pi, e)
+    s = s.replace(/(?<!Math\.)\bpi\b/gi, 'Math.PI')
+    s = s.replace(/(?<!Math\.)\bE\b/g, 'Math.E')
+    // Multiplicación implícita: ej. 2x -> 2*x, 3Math.sin -> 3*Math.sin
+    s = s.replace(/(\d)([a-zA-Z\(])/g, '$1*$2')
+    return s
+  }
+
+  _parsePoints(str) {
+    if(!str) return null
+    const pts = []
+    const trimmed = str.trim()
+    // Formato 'x1,y1; x2,y2; ...' o 'x1,y1 x2,y2'
+    if(trimmed.includes(';')) {
+      const pairs = trimmed.split(';')
+      for(let p of pairs) {
+        p = p.trim()
+        if(!p) continue
+        const [px, py] = p.split(',').map(n => Number(n.trim()))
+        if(!isNaN(px) && !isNaN(py)) pts.push([px, py])
+      }
+    } else if(trimmed.includes(' ') && trimmed.includes(',')) {
+      const pairs = trimmed.split(/\s+/)
+      for(let p of pairs) {
+        const [px, py] = p.split(',').map(n => Number(n.trim()))
+        if(!isNaN(px) && !isNaN(py)) pts.push([px, py])
+      }
+    } else {
+      try {
+        const parsed = eval(`[${trimmed}]`)
+        if(Array.isArray(parsed) && parsed.length > 0 && Array.isArray(parsed[0])) {
+          return parsed
+        }
+      } catch(e) {}
+    }
+    return pts.length > 0 ? pts : null
+  }
+
   connectedCallback(){
-    function coor2P(xs,ys,mark,size,color,lw){
-      const x = eval(`[${xs}]`)
-      const y = eval(`[${ys}]`)
+    // Si no tiene función 'f'/'fn', ni pares de puntos 'points', ni 'x' e 'y', mostramos la ayuda interactiva
+    if(this.f == null && this.points == null && (this.x == null || this.y == null)) {
+      this.innerHTML = `<div>
+  <fieldset style="font-family: sans-serif; border: 2px solid #444; padding: 15px; background-color: #f9f9f9; border-radius: 5px;">
+    <legend style="font-weight: bold; font-size: 1.2em; padding: 0 5px;">&lt;tlacuache-plot&gt;</legend>
+
+    <p style="margin-top:0">Dibuja curvas de funciones matemáticas o diagramas de dispersión de puntos dentro de un contenedor cartesiano <code>&lt;tlacuache-ejes&gt;</code>.</p>
+
+    <strong>Atributos Principales:</strong>
+    <table border="1" cellpadding="5" style="border-collapse: collapse; width: 100%; background: white; font-size: 0.9em; margin: 5px 0 15px 0;">
+      <tr style="background:#eee;">
+        <th style="text-align:left">Atributo</th>
+        <th style="text-align:left">Descripción y Ejemplo</th>
+      </tr>
+      <tr>
+        <td><b>fn / f</b></td>
+        <td>Expresión matemática de la función.<br>Soporta notación JS y matemática estándar con potencias <code>^</code> y funciones como <code>sin, cos, sqrt</code>.<br>Ej: <code>fn="2*x^2 - 1"</code> o <code>f="3*sin(x)"</code></td>
+      </tr>
+      <tr>
+        <td><b>points</b></td>
+        <td>Coordenadas de dispersión de puntos en pares <code>x,y</code> separados por punto y coma.<br>Ej: <code>points="-1,-1; 0,0; 1,1"</code></td>
+      </tr>
+      <tr>
+        <td><b>x / y</b> (Clásico)</td>
+        <td>Listas de coordenadas separadas por coma.<br>Ej: <code>x="-1, 0, 1" y="-1, 0, 1"</code></td>
+      </tr>
+      <tr>
+        <td><b>color</b></td>
+        <td>Color de la línea o puntos (nombres CSS o Hex). Default: <code>'black'</code>.<br>Ej: <code>color="crimson"</code> o <code>color="#2563eb"</code></td>
+      </tr>
+    </table>
+
+    <strong>Estilos de Línea, Marcadores y Área:</strong>
+    <table border="1" cellpadding="5" style="border-collapse: collapse; width: 100%; background: white; font-size: 0.9em; margin: 5px 0 15px 0;">
+      <tr>
+        <td><b>stroke-width / width</b></td>
+        <td>Grosor de la línea del gráfico. Default: <code>1</code>. (Alias anterior: <code>lineWidth</code>)</td>
+      </tr>
+      <tr>
+        <td><b>stroke-style</b></td>
+        <td>Estilo de trazo de la curva: <code>"solid"</code>, <code>"dashed"</code> (discontinua) o <code>"dotted"</code> (punteada). (Alias anterior: <code>mark="--"</code>)</td>
+      </tr>
+      <tr>
+        <td><b>point-style</b></td>
+        <td>Estilo de puntos: <code>"circle"</code> (hueco), <code>"dot"</code> (relleno), <code>"cross"</code> (+) o <code>"x"</code>. (Alias anterior: <code>mark="o"</code> o <code>mark="."</code>)</td>
+      </tr>
+      <tr>
+        <td><b>fill</b></td>
+        <td>Sombrea el área bajo la curva hasta el eje horizontal: <code>fill="under"</code>.</td>
+      </tr>
+      <tr>
+        <td><b>n</b></td>
+        <td>Número de muestras calculadas para trazar la función continua. Default: <code>100</code>.</td>
+      </tr>
+    </table>
+
+    <strong>Ejemplos de Uso:</strong>
+    <pre style="background: #333; color: #fff; padding: 10px; border-radius: 4px; overflow-x: auto; font-size: 0.85em;">
+&lt;tlacuache-ejes width="400" height="300" x-min="-2" x-max="2" y-min="-1" y-max="3"&gt;
+  &lt;!-- Graficar una función con relleno bajo la curva --&gt;
+  &lt;tlacuache-plot fn="x^2" color="teal" fill="under" stroke-width="2"&gt;&lt;/tlacuache-plot&gt;
+
+  &lt;!-- Graficar puntos de dispersión --&gt;
+  &lt;tlacuache-plot points="-1,1; 0,0; 1,1" point-style="circle" color="red" size="3"&gt;&lt;/tlacuache-plot&gt;
+&lt;/tlacuache-ejes&gt;</pre>
+  </fieldset>
+</div>`
+      return
+    }
+
+    function coor2P(xs,ys,mark,size,color,lw,pStyle){
+      let x = [], y = []
+      if(Array.isArray(xs) && Array.isArray(ys)) {
+        x = xs
+        y = ys
+      } else {
+        x = eval(`[${xs}]`)
+        y = eval(`[${ys}]`)
+      }
       let P=''
       const Lx = eval(`[${padre.getAttribute('l_x')}]`)
       const Ly = eval(`[${padre.getAttribute('l_y')}]`)
-      if(mark == 'o'){
+
+      const effectiveMark = pStyle || mark
+      if(effectiveMark == 'o' || effectiveMark == 'circle'){
         for (let k=0;k<x.length;++k){
           P += `<circle r="${size}" cx="${Lx[0]*x[k]+Lx[1]}" cy="${Ly[0]*y[k]+Ly[1]}" fill="none" stroke="${color}" stroke-width="${lw}"/>`
         }
-      }else if(mark == '.'){
+      }else if(effectiveMark == '.' || effectiveMark == 'dot'){
         for (let k=0;k<x.length;++k){
           P += `<circle r="${0.8*size}" cx="${Lx[0]*x[k]+Lx[1]}" cy="${Ly[0]*y[k]+Ly[1]}" fill="${color}"/>`
         }
-      }else if(mark == '-'){
+      }else if(effectiveMark == 'cross' || effectiveMark == '+'){
+        const s = size * 0.9
+        for (let k=0;k<x.length;++k){
+          const cx = Lx[0]*x[k]+Lx[1]
+          const cy = Ly[0]*y[k]+Ly[1]
+          P += `<line x1="${cx-s}" y1="${cy}" x2="${cx+s}" y2="${cy}" stroke="${color}" stroke-width="${lw}"/>`
+          P += `<line x1="${cx}" y1="${cy-s}" x2="${cx}" y2="${cy+s}" stroke="${color}" stroke-width="${lw}"/>`
+        }
+      }else if(effectiveMark == 'x'){
+        const s = size * 0.7
+        for (let k=0;k<x.length;++k){
+          const cx = Lx[0]*x[k]+Lx[1]
+          const cy = Ly[0]*y[k]+Ly[1]
+          P += `<line x1="${cx-s}" y1="${cy-s}" x2="${cx+s}" y2="${cy+s}" stroke="${color}" stroke-width="${lw}"/>`
+          P += `<line x1="${cx-s}" y1="${cy+s}" x2="${cx+s}" y2="${cy-s}" stroke="${color}" stroke-width="${lw}"/>`
+        }
+      }else if(effectiveMark == '-' || effectiveMark == 'line'){
         for (let k=0;k<x.length;++k){
           P += `${Lx[0]*x[k]+Lx[1]},${Ly[0]*y[k]+Ly[1]} `
-          
         }
         return `<polyline points="${P}" style="fill:none;stroke:${color};stroke-width:${0.8*size}"/>`
       }
 
       return P
-      
     }
-    function coor2f(f,n,color,lw,mark=''){
+
+    function coor2f(f,n,color,lw,mark='',sStyle='solid',fillMode=null){
       const xl = eval(`[${padre.getAttribute('xlim')}]`)
       const x = tlacu.linspace(xl[0],xl[1],n)
       const y = tlacu.evaluar(f,x)
@@ -849,50 +1183,101 @@ class tlacuache_plot extends HTMLElement {
       for(let k=0; k<x.length; ++k){
         puntos += `${Lx[0]*x[k]+Lx[1]},${Ly[0]*y[k]+Ly[1]} `
       }
-      return `<polyline points="${puntos}" style="fill:none;stroke:${color};stroke-width:${lw}" ${mark=='--'?'stroke-dasharray="5, 5"':''} test/>`
-      
+
+      // Estilo de trazo (stroke-style / mark)
+      let dashAttr = ''
+      if(sStyle === 'dashed' || mark === '--') {
+        dashAttr = 'stroke-dasharray="5, 5"'
+      } else if(sStyle === 'dotted' || mark === ':') {
+        dashAttr = 'stroke-dasharray="2, 3"'
+      }
+
+      let res = ''
+      // Sombreado de área (fill="under" o "between")
+      if(fillMode === 'under' || fillMode === 'between' || fillMode === true) {
+        const y0_px = Ly[0]*0 + Ly[1] // Proyección del eje Y = 0
+        const firstX_px = Lx[0]*x[0] + Lx[1]
+        const lastX_px = Lx[0]*x[x.length-1] + Lx[1]
+        const fillPolygon = `${firstX_px},${y0_px} ${puntos} ${lastX_px},${y0_px}`
+        res += `<polygon points="${fillPolygon}" fill="${color}" fill-opacity="0.25" stroke="none"/>`
+      }
+
+      res += `<polyline points="${puntos}" style="fill:none;stroke:${color};stroke-width:${lw}" ${dashAttr} test/>`
+      return res
     }
-    //Esta pendiente este elemento
+
     const padre = this.parentElement;
-    const svg = padre.getElementsByTagName('svg')[0].getElementsByTagName('svg')[0];
+    const svgList = padre.getElementsByTagName('svg');
+    const svg = (svgList.length > 1) ? svgList[1] : svgList[0];
     const escala=Math.min(svg.getAttribute('width')*0.1,svg.getAttribute('height')*0.012)
     
     let contenido = ''
-    if(this.x != null && this.y != null){
+    if(this.points != null && this.points.length > 0) {
+      const xs = this.points.map(p => p[0])
+      const ys = this.points.map(p => p[1])
+      contenido += coor2P(xs, ys, this.mark, this.size*escala, this.color, this.lineWidth*escala*0.5, this.pointStyle)
+    } else if(this.x != null && this.y != null){
       console.log(`color:${this.color}: uno`)
-      contenido += coor2P(this.x,this.y,this.mark,this.size*escala,this.color,this.lineWidth*escala*0.5)
+      contenido += coor2P(this.x,this.y,this.mark,this.size*escala,this.color,this.lineWidth*escala*0.5, this.pointStyle)
     }else if(this.f != null){
       console.log(`color:${this.color}: dos`)
-      contenido += coor2f(this.f,this.n,this.color,this.lineWidth*escala*0.5,this.mark)
-      //f,n,color,lw
+      const parsedFn = this._parseMathExpression(this.f)
+      contenido += coor2f(parsedFn,this.n,this.color,this.lineWidth*escala*0.5,this.mark,this.strokeStyle,this.fill)
     }
     svg.innerHTML +=contenido
   }
+
   static get observedAttributes() {
-    return ['x','y', 'f','color','n','mark','lineWidth','size']
+    return [
+      'f', 'fn',
+      'x', 'y', 'points',
+      'color', 'n',
+      'mark', 'stroke-style', 'point-style',
+      'lineWidth', 'stroke-width', 'width',
+      'size', 'fill'
+    ]
   }
+
   attributeChangedCallback(name, oldValue, newValue) {
     switch(name){
+      case 'fn':
       case 'f':
-          this.f = newValue
-          break
+        this.f = newValue
+        break
+      case 'stroke-width':
+      case 'width':
       case 'lineWidth':
-            this.lineWidth = eval(newValue)
+        this.lineWidth = eval(newValue)
+        break
       case 'size':
-            this.size = eval(newValue)
+        this.size = eval(newValue)
+        break
       case 'color':
-          this.color = newValue
-          break
-      case 'y'://Falta probar
-          this.y = eval(`[${newValue}]`)
-            break
-      case 'x'://Falta probar
-          this.x = eval(`[${newValue}]`)
-            break
-      case 'mark'://Falta probar
-            this.mark = newValue
-              break
-          
+        this.color = newValue
+        break
+      case 'y':
+        this.y = eval(`[${newValue}]`)
+        break
+      case 'x':
+        this.x = eval(`[${newValue}]`)
+        break
+      case 'points':
+        this.points = this._parsePoints(newValue)
+        break
+      case 'stroke-style':
+        this.strokeStyle = newValue
+        break
+      case 'point-style':
+        this.pointStyle = newValue
+        break
+      case 'fill':
+        this.fill = (newValue === '' || newValue === 'true') ? 'under' : newValue
+        break
+      case 'mark':
+        this.mark = newValue
+        if(newValue === '--') this.strokeStyle = 'dashed'
+        if(newValue === ':') this.strokeStyle = 'dotted'
+        break
     }
   }
 }

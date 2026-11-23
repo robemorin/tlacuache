@@ -82,6 +82,40 @@
             [12.3, 15.2, 9.9, 9.5, 13.4, 14.9, 17, 14.8], "!=", true))
     </script>
     <tlacuache-venn></tlacuache-venn>
+    <tlacuache-ejes
+      width="480"
+      height="320"
+      x-label="Eje x"
+      y-label="Eje y"
+      x-step="0.2"
+      y-step="0.2"
+      dpx="1"
+      dpy="2">
+
+      <!-- Dispersión de puntos con coordenadas en formato points y point-style="circle" -->
+      <tlacuache-plot
+        points="-0.9,-0.9; -0.5,-0.5; 0,0; 0.5,0.5; 0.9,0.9"
+        point-style="circle"
+        color="red">
+      </tlacuache-plot>
+
+      <!-- Dispersión de puntos con point-style="dot" -->
+      <tlacuache-plot
+        points="-0.9,0.9; -0.5,0.5; 0,0; 0.5,-0.5; 0.9,-0.9"
+        point-style="dot"
+        color="blue">
+      </tlacuache-plot>
+
+      <!-- Función usando fn y notación matemática simplificada con potencia '^' -->
+      <tlacuache-plot
+        fn="2*x^2 - 1"
+        stroke-style="solid"
+        color="green">
+      </tlacuache-plot>
+
+    </tlacuache-ejes>
+     <tlacuache-plot>      </tlacuache-plot>
+     <tlacuache-ejes></tlacuache-ejes>
 </body>
 
 </html>
