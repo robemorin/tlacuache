@@ -44,26 +44,115 @@ body {
     padding: 10px;
 }
 
-/* Acordeón del Menú */
-details { margin-bottom: 10px; }
+/* Acordeón del Menú (3 niveles colapsables) */
+details {
+    margin-bottom: 6px;
+}
+
 summary {
     cursor: pointer;
-    font-weight: bold;
-    padding: 8px;
-    background: #eee;
-    border-radius: 4px;
+    font-weight: 600;
+    padding: 7px 10px;
+    background: #eef2f7;
+    border-radius: 5px;
     list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    user-select: none;
+    transition: background 0.15s;
 }
-summary::after { content: "+"; float: right; font-weight: bold; }
-details[open] summary::after { content: "-"; }
 
-fieldset {
-    border: 1px solid #eee;
-    margin: 5px 0 0 10px;
-    padding: 5px;
-    border-radius: 4px;
+summary::-webkit-details-marker {
+    display: none;
 }
-legend { font-size: 0.85rem; color: #666; font-weight: bold; }
+
+summary:hover {
+    background: #e1e9f3;
+}
+
+summary .summary-titulo {
+    flex: 1;
+    line-height: 1.25;
+}
+
+summary .badge-count {
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: rgba(0, 74, 135, 0.12);
+    color: var(--primary-color);
+    padding: 1px 6px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+summary::after {
+    content: "+";
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-left: 4px;
+    flex-shrink: 0;
+}
+
+details[open] > summary::after {
+    content: "−";
+}
+
+/* Jerarquía visual por nivel */
+details.nivel-tema > summary {
+    background: #e6eef7;
+    color: #0b355c;
+    font-size: 0.92rem;
+}
+
+details.nivel-tema[open] > summary {
+    background: #d5e4f5;
+}
+
+.contenedor-subtemas {
+    padding: 4px 0 2px 8px;
+    border-left: 2px solid #d5e4f5;
+    margin-left: 6px;
+}
+
+details.nivel-subtema > summary {
+    background: #f5f7fa;
+    color: #2c3e50;
+    font-size: 0.86rem;
+    padding: 6px 8px;
+}
+
+details.nivel-subtema[open] > summary {
+    background: #e9eff6;
+}
+
+.contenedor-secciones {
+    padding: 4px 0 2px 8px;
+    border-left: 2px solid #e2e8f0;
+    margin-left: 6px;
+}
+
+details.nivel-seccion > summary {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    color: #374151;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 5px 8px;
+}
+
+details.nivel-seccion[open] > summary {
+    background: #f0f6fc;
+    border-color: #bfdbfe;
+    color: var(--primary-color);
+}
+
+.contenedor-ejercicios {
+    padding: 4px 2px 4px 6px;
+    border-left: 1px solid #dbeafe;
+    margin-left: 6px;
+}
 
 .control-ejercicio {
     display: flex;

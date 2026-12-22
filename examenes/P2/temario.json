@@ -89,6 +89,243 @@
                 "ruta": "./ejercicios/1.2.1.1.js",
                 "puntos": 20,
                 "orden": 1
+              },
+              {
+                "id": "1.2.1.2.js",
+                "titulo": "Sucesión aritmética, notación científica y costos",
+                "ruta": "./ejercicios/1.2.1.2.js",
+                "puntos": 19,
+                "orden": 2
+              },
+              {
+                "id": "1.2.1.3.js",
+                "titulo": "Sucesión aritmética y sumas parciales en diseño de vidriera",
+                "ruta": "./ejercicios/1.2.1.3.js",
+                "puntos": 15,
+                "orden": 3
+              },
+              {
+                "id": "1.2.1.4.js",
+                "titulo": "Volumen de prisma trapezoidal y sucesión aritmética (Tanque)",
+                "ruta": "./ejercicios/1.2.1.4.js",
+                "puntos": 16,
+                "orden": 4
+              },
+              {
+                "id": "1.2.1.5.js",
+                "titulo": "Progresión aritmética: diferencia, primer término y suma",
+                "ruta": "./ejercicios/1.2.1.5.js",
+                "puntos": 6,
+                "orden": 5
+              },
+              {
+                "id": "1.2.1.6.js",
+                "titulo": "Progresión aritmética: diferencia, término y suma",
+                "ruta": "./ejercicios/1.2.1.6.js",
+                "puntos": 6,
+                "orden": 6
+              },
+              {
+                "id": "1.2.1.7.js",
+                "titulo": "Máximos periódicos y suma de progresión aritmética",
+                "ruta": "./ejercicios/1.2.1.7.js",
+                "puntos": 8,
+                "orden": 7
+              },
+              {
+                "id": "1.2.1.8.js",
+                "titulo": "Sucesión aritmética y sumas parciales en pilas de latas",
+                "ruta": "./ejercicios/1.2.1.8.js",
+                "puntos": 14,
+                "orden": 8
+              },
+              {
+                "id": "1.2.1.9.js",
+                "titulo": "Progresión aritmética: diferencia común y término",
+                "ruta": "./ejercicios/1.2.1.9.js",
+                "puntos": 5,
+                "orden": 9
+              },
+              {
+                "id": "1.2.1.10.js",
+                "titulo": "Progresión aritmética: primer término y diferencia",
+                "ruta": "./ejercicios/1.2.1.10.js",
+                "puntos": 6,
+                "orden": 10
+              },
+              {
+                "id": "1.2.1.11.js",
+                "titulo": "Progresión aritmética: número de términos y suma",
+                "ruta": "./ejercicios/1.2.1.11.js",
+                "puntos": 6,
+                "orden": 11
+              },
+              {
+                "id": "1.2.1.12.js",
+                "titulo": "Progresión aritmética: primer término, n y suma parcial",
+                "ruta": "./ejercicios/1.2.1.12.js",
+                "puntos": 6,
+                "orden": 12
+              },
+              {
+                "id": "1.2.1.13.js",
+                "titulo": "Progresión aritmética: diferencia, término n y suma",
+                "ruta": "./ejercicios/1.2.1.13.js",
+                "puntos": 6,
+                "orden": 13
+              },
+              {
+                "id": "1.2.1.14.js",
+                "titulo": "Progresión aritmética: diferencia común y término n",
+                "ruta": "./ejercicios/1.2.1.14.js",
+                "puntos": 5,
+                "orden": 14
+              },
+              {
+                "id": "1.2.1.15.js",
+                "titulo": "Progresión aritmética: diferencia, término y suma",
+                "ruta": "./ejercicios/1.2.1.15.js",
+                "puntos": 6,
+                "orden": 15
+              },
+              {
+                "id": "1.2.1.16.js",
+                "titulo": "Progresión aritmética: diferencia, término y suma",
+                "ruta": "./ejercicios/1.2.1.16.js",
+                "puntos": 6,
+                "orden": 16
+              },
+              {
+                "id": "1.2.1.17.js",
+                "titulo": "Progresión aritmética: diferencia, término y suma",
+                "ruta": "./ejercicios/1.2.1.17.js",
+                "puntos": 7,
+                "orden": 17
+              },
+              {
+                "id": "1.2.1.18.js",
+                "titulo": "Progresión aritmética y suma parcial máxima",
+                "ruta": "./ejercicios/1.2.1.18.js",
+                "puntos": 5,
+                "orden": 18
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "nombre": "1.2.2. Sucesiones geométricas y sumas parciales",
+            "ejercicios": [
+              {
+                "id": "1.2.2.1.js",
+                "titulo": "Progresión geométrica y sucesión de potencia",
+                "ruta": "./ejercicios/1.2.2.1.js",
+                "puntos": 14,
+                "orden": 1
+              },
+              {
+                "id": "1.2.2.2.js",
+                "titulo": "Serie geométrica en problema de caminata",
+                "ruta": "./ejercicios/1.2.2.2.js",
+                "puntos": 7,
+                "orden": 2
+              },
+              {
+                "id": "1.2.2.3.js",
+                "titulo": "Progresión geométrica: razón y sumas parciales",
+                "ruta": "./ejercicios/1.2.2.3.js",
+                "puntos": 7,
+                "orden": 3
+              },
+              {
+                "id": "1.2.2.4.js",
+                "titulo": "Progresión geométrica: suma y término general",
+                "ruta": "./ejercicios/1.2.2.4.js",
+                "puntos": 6,
+                "orden": 4
+              },
+              {
+                "id": "1.2.2.5.js",
+                "titulo": "Progresión geométrica decreciente y cota de término",
+                "ruta": "./ejercicios/1.2.2.5.js",
+                "puntos": 6,
+                "orden": 5
+              },
+              {
+                "id": "1.2.2.6.js",
+                "titulo": "Progresión geométrica infinita, suma parcial y cota n",
+                "ruta": "./ejercicios/1.2.2.6.js",
+                "puntos": 7,
+                "orden": 6
+              },
+              {
+                "id": "1.2.2.7.js",
+                "titulo": "Progresión geométrica infinita: cálculo de la razón r",
+                "ruta": "./ejercicios/1.2.2.7.js",
+                "puntos": 6,
+                "orden": 7
+              },
+              {
+                "id": "1.2.2.8.js",
+                "titulo": "Suma de dos progresiones geométricas en notación sigma",
+                "ruta": "./ejercicios/1.2.2.8.js",
+                "puntos": 7,
+                "orden": 8
+              },
+              {
+                "id": "1.2.2.9.js",
+                "titulo": "Razón, término general y suma parcial en serie geométrica",
+                "ruta": "./ejercicios/1.2.2.9.js",
+                "puntos": 7,
+                "orden": 9
+              },
+              {
+                "id": "1.2.2.10.js",
+                "titulo": "Progresión geométrica infinita: razón, término y suma",
+                "ruta": "./ejercicios/1.2.2.10.js",
+                "puntos": 6,
+                "orden": 10
+              },
+              {
+                "id": "1.2.2.11.js",
+                "titulo": "Progresión geométrica: razón y cota de suma parcial",
+                "ruta": "./ejercicios/1.2.2.11.js",
+                "puntos": 7,
+                "orden": 11
+              },
+              {
+                "id": "1.2.2.12.js",
+                "titulo": "Notación sigma y suma de progresión geométrica finita",
+                "ruta": "./ejercicios/1.2.2.12.js",
+                "puntos": 7,
+                "orden": 12
+              },
+              {
+                "id": "1.2.2.13.js",
+                "titulo": "Progresión geométrica infinita y progresión aritmética",
+                "ruta": "./ejercicios/1.2.2.13.js",
+                "puntos": 14,
+                "orden": 13
+              },
+              {
+                "id": "1.2.2.14.js",
+                "titulo": "Progresión geométrica: razón y décimo término",
+                "ruta": "./ejercicios/1.2.2.14.js",
+                "puntos": 6,
+                "orden": 14
+              },
+              {
+                "id": "1.2.2.15.js",
+                "titulo": "Progresión geométrica infinita y suma parcial",
+                "ruta": "./ejercicios/1.2.2.15.js",
+                "puntos": 6,
+                "orden": 15
+              },
+              {
+                "id": "1.2.2.16.js",
+                "titulo": "Progresión geométrica y suma parcial mínima",
+                "ruta": "./ejercicios/1.2.2.16.js",
+                "puntos": 5,
+                "orden": 16
               }
             ]
           },
@@ -102,6 +339,69 @@
                 "ruta": "./ejercicios/1.2.3.1.js",
                 "puntos": 16,
                 "orden": 1
+              },
+              {
+                "id": "1.2.3.2.js",
+                "titulo": "Progresiones aritmética y geométrica en admisiones",
+                "ruta": "./ejercicios/1.2.3.2.js",
+                "puntos": 16,
+                "orden": 2
+              },
+              {
+                "id": "1.2.3.3.js",
+                "titulo": "Progresiones aritmética y geométrica en gasto de alimento",
+                "ruta": "./ejercicios/1.2.3.3.js",
+                "puntos": 13,
+                "orden": 3
+              },
+              {
+                "id": "1.2.3.4.js",
+                "titulo": "Progresiones aritmética y geométrica en péndulos",
+                "ruta": "./ejercicios/1.2.3.4.js",
+                "puntos": 15,
+                "orden": 4
+              },
+              {
+                "id": "1.2.3.5.js",
+                "titulo": "Progresiones aritmética y geométrica en caída y turismo",
+                "ruta": "./ejercicios/1.2.3.5.js",
+                "puntos": 15,
+                "orden": 5
+              },
+              {
+                "id": "1.2.3.6.js",
+                "titulo": "Progresiones aritmética y geométrica en planes salariales",
+                "ruta": "./ejercicios/1.2.3.6.js",
+                "puntos": 16,
+                "orden": 6
+              },
+              {
+                "id": "1.2.3.7.js",
+                "titulo": "Progresiones aritmética y geométrica en entrenamiento",
+                "ruta": "./ejercicios/1.2.3.7.js",
+                "puntos": 15,
+                "orden": 7
+              },
+              {
+                "id": "1.2.3.8.js",
+                "titulo": "Progresiones aritmética y geométrica en ganancias de negocios",
+                "ruta": "./ejercicios/1.2.3.8.js",
+                "puntos": 16,
+                "orden": 8
+              },
+              {
+                "id": "1.2.3.9.js",
+                "titulo": "Progresiones aritmética y geométrica en dosis médicas",
+                "ruta": "./ejercicios/1.2.3.9.js",
+                "puntos": 16,
+                "orden": 9
+              },
+              {
+                "id": "1.2.3.10.js",
+                "titulo": "Tipo de cambio, depreciación geométrica y seguro aritmético",
+                "ruta": "./ejercicios/1.2.3.10.js",
+                "puntos": 14,
+                "orden": 10
               }
             ]
           }
@@ -121,6 +421,752 @@
                 "ruta": "./ejercicios/1.3.1.1.js",
                 "puntos": 14,
                 "orden": 1
+              },
+              {
+                "id": "1.3.1.2.js",
+                "titulo": "Área cuadrática máxima e interés compuesto en inversión",
+                "ruta": "./ejercicios/1.3.1.2.js",
+                "puntos": 14,
+                "orden": 2
+              },
+              {
+                "id": "1.3.1.3.js",
+                "titulo": "Interés compuesto y cambio de divisas en inversión bancaria",
+                "ruta": "./ejercicios/1.3.1.3.js",
+                "puntos": 11,
+                "orden": 3
+              },
+              {
+                "id": "1.3.1.4.js",
+                "titulo": "Interés compuesto mensual y modelo lineal de costo",
+                "ruta": "./ejercicios/1.3.1.4.js",
+                "puntos": 11,
+                "orden": 4
+              },
+              {
+                "id": "1.3.1.5.js",
+                "titulo": "Interés compuesto y progresión geométrica de ahorros",
+                "ruta": "./ejercicios/1.3.1.5.js",
+                "puntos": 16,
+                "orden": 5
+              },
+              {
+                "id": "1.3.1.6.js",
+                "titulo": "Interés compuesto semestral y tasa equivalente anual",
+                "ruta": "./ejercicios/1.3.1.6.js",
+                "puntos": 6,
+                "orden": 6
+              },
+              {
+                "id": "1.3.1.7.js",
+                "titulo": "Progresión geométrica e interés compuesto mensual y trimestral",
+                "ruta": "./ejercicios/1.3.1.7.js",
+                "puntos": 15,
+                "orden": 7
+              },
+              {
+                "id": "1.3.1.8.js",
+                "titulo": "Progresión geométrica e interés compuesto mensual y trimestral",
+                "ruta": "./ejercicios/1.3.1.8.js",
+                "puntos": 15,
+                "orden": 8
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "nombre": "1.3.2. Depreciación anual",
+            "ejercicios": [
+              {
+                "id": "1.3.2.1.js",
+                "titulo": "Depreciación anual de automóvil e interés compuesto",
+                "ruta": "./ejercicios/1.3.2.1.js",
+                "puntos": 6,
+                "orden": 1
+              },
+              {
+                "id": "1.3.2.2.js",
+                "titulo": "Depreciación anual de automóvil en dos etapas",
+                "ruta": "./ejercicios/1.3.2.2.js",
+                "puntos": 7,
+                "orden": 2
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "nombre": "1.3.3. Anualidades y amortizaciones de préstamos",
+            "ejercicios": [
+              {
+                "id": "1.3.3.1.js",
+                "titulo": "Interés compuesto y amortización de préstamo hipotecario",
+                "ruta": "./ejercicios/1.3.3.1.js",
+                "puntos": 19,
+                "orden": 1
+              },
+              {
+                "id": "1.3.3.2.js",
+                "titulo": "Amortización de préstamo automotriz y ahorro por abonos",
+                "ruta": "./ejercicios/1.3.3.2.js",
+                "puntos": 16,
+                "orden": 2
+              },
+              {
+                "id": "1.3.3.3.js",
+                "titulo": "Amortización de préstamo hipotecario y ahorro por abonos",
+                "ruta": "./ejercicios/1.3.3.3.js",
+                "puntos": 16,
+                "orden": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "nombre": "1.5. Sistemas de ecuaciones",
+        "secciones": [
+          {
+            "id": 1,
+            "nombre": "1.5.1. Resolución de sistemas lineales",
+            "ejercicios": [
+              {
+                "id": "1.5.1.1.js",
+                "titulo": "Sistema de ecuaciones lineales desde una función cúbica",
+                "ruta": "./ejercicios/1.5.1.1.js",
+                "puntos": 7,
+                "orden": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "nombre": "2. Funciones",
+    "subtemas": [
+      {
+        "id": 1,
+        "nombre": "2.1. Conceptos básicos de funciones",
+        "secciones": [
+          {
+            "id": 2,
+            "nombre": "2.1.2. Dominio y rango (recorrido)",
+            "ejercicios": [
+              {
+                "id": "2.1.2.1.js",
+                "titulo": "Dominio, recorrido y traslación horizontal de gráfica",
+                "ruta": "./ejercicios/2.1.2.1.js",
+                "puntos": 6,
+                "orden": 1
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "nombre": "2.1.3. Interpretación de gráficas",
+            "ejercicios": [
+              {
+                "id": "2.1.3.1.js",
+                "titulo": "Análisis gráfico de funciones, tangente y exponencial",
+                "ruta": "./ejercicios/2.1.3.1.js",
+                "puntos": 16,
+                "orden": 1
+              },
+              {
+                "id": "2.1.3.2.js",
+                "titulo": "Análisis gráfico con CPG, exponencial y recta tangente",
+                "ruta": "./ejercicios/2.1.3.2.js",
+                "puntos": 12,
+                "orden": 2
+              },
+              {
+                "id": "2.1.3.3.js",
+                "titulo": "Interpretación gráfica con CPG, asíntota e intersecciones",
+                "ruta": "./ejercicios/2.1.3.3.js",
+                "puntos": 14,
+                "orden": 3
+              },
+              {
+                "id": "2.1.3.4.js",
+                "titulo": "Análisis gráfico con GDC, mínimo local, tangente e intersección",
+                "ruta": "./ejercicios/2.1.3.4.js",
+                "puntos": 13,
+                "orden": 4
+              },
+              {
+                "id": "2.1.3.5.js",
+                "titulo": "Interpretación de gráficas, intersecciones y dominio (Río)",
+                "ruta": "./ejercicios/2.1.3.5.js",
+                "puntos": 15,
+                "orden": 5
+              },
+              {
+                "id": "2.1.3.6.js",
+                "titulo": "Análisis gráfico: corte, asíntota vertical y mínimo",
+                "ruta": "./ejercicios/2.1.3.6.js",
+                "puntos": 6,
+                "orden": 6
+              },
+              {
+                "id": "2.1.3.7.js",
+                "titulo": "Intersección, máximo y gráfica de función con calculadora",
+                "ruta": "./ejercicios/2.1.3.7.js",
+                "puntos": 7,
+                "orden": 7
+              },
+              {
+                "id": "2.1.3.8.js",
+                "titulo": "Asíntotas de función racional e intersección de |f(x)|",
+                "ruta": "./ejercicios/2.1.3.8.js",
+                "puntos": 7,
+                "orden": 8
+              },
+              {
+                "id": "2.1.3.9.js",
+                "titulo": "Intersección, asíntotas y límite al infinito de racional",
+                "ruta": "./ejercicios/2.1.3.9.js",
+                "puntos": 7,
+                "orden": 9
+              },
+              {
+                "id": "2.1.3.10.js",
+                "titulo": "Gráfica con calculadora y ecuación de función trigonométrica",
+                "ruta": "./ejercicios/2.1.3.10.js",
+                "puntos": 6,
+                "orden": 10
+              },
+              {
+                "id": "2.1.3.11.js",
+                "titulo": "Gráfica con calculadora, cortes y pendiente en un punto",
+                "ruta": "./ejercicios/2.1.3.11.js",
+                "puntos": 7,
+                "orden": 11
+              },
+              {
+                "id": "2.1.3.12.js",
+                "titulo": "Resolución gráfica con GDC de ecuación exponencial-seno",
+                "ruta": "./ejercicios/2.1.3.12.js",
+                "puntos": 5,
+                "orden": 12
+              },
+              {
+                "id": "2.1.3.13.js",
+                "titulo": "Gráficas, intersección y desigualdad con calculadora",
+                "ruta": "./ejercicios/2.1.3.13.js",
+                "puntos": 7,
+                "orden": 13
+              },
+              {
+                "id": "2.1.3.14.js",
+                "titulo": "Gráfica de función y resolución de ecuación con GDC",
+                "ruta": "./ejercicios/2.1.3.14.js",
+                "puntos": 6,
+                "orden": 14
+              },
+              {
+                "id": "2.1.3.15.js",
+                "titulo": "Modelo de distancia entre barcos, gráfica y mínimo",
+                "ruta": "./ejercicios/2.1.3.15.js",
+                "puntos": 17,
+                "orden": 15
+              },
+              {
+                "id": "2.1.3.16.js",
+                "titulo": "Raíces y bosquejo gráfico de función exponencial con CPG",
+                "ruta": "./ejercicios/2.1.3.16.js",
+                "puntos": 5,
+                "orden": 16
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "nombre": "2.1.5. Composición de funciones",
+            "ejercicios": [
+              {
+                "id": "2.1.5.1.js",
+                "titulo": "Composición de función lineal con cúbica y ecuación",
+                "ruta": "./ejercicios/2.1.5.1.js",
+                "puntos": 5,
+                "orden": 1
+              },
+              {
+                "id": "2.1.5.2.js",
+                "titulo": "Composición de funciones y ecuación cuadrática",
+                "ruta": "./ejercicios/2.1.5.2.js",
+                "puntos": 7,
+                "orden": 2
+              },
+              {
+                "id": "2.1.5.3.js",
+                "titulo": "Composición de funciones cuadráticas, gráfica y soluciones",
+                "ruta": "./ejercicios/2.1.5.3.js",
+                "puntos": 8,
+                "orden": 3
+              },
+              {
+                "id": "2.1.5.4.js",
+                "titulo": "Composición de función lineal y coseno, periodo y rango",
+                "ruta": "./ejercicios/2.1.5.4.js",
+                "puntos": 6,
+                "orden": 4
+              },
+              {
+                "id": "2.1.5.5.js",
+                "titulo": "Composición de funciones lineales y función inversa",
+                "ruta": "./ejercicios/2.1.5.5.js",
+                "puntos": 5,
+                "orden": 5
+              },
+              {
+                "id": "2.1.5.6.js",
+                "titulo": "Función inversa y composición de funciones",
+                "ruta": "./ejercicios/2.1.5.6.js",
+                "puntos": 7,
+                "orden": 6
+              },
+              {
+                "id": "2.1.5.7.js",
+                "titulo": "Recorrido cuadrático y composición de funciones",
+                "ruta": "./ejercicios/2.1.5.7.js",
+                "puntos": 6,
+                "orden": 7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "nombre": "2.2. Modelos lineales",
+        "secciones": [
+          {
+            "id": 1,
+            "nombre": "2.2.1. Ecuaciones de la recta",
+            "ejercicios": [
+              {
+                "id": "2.2.1.1.js",
+                "titulo": "Ecuación de la recta, mediatriz, punto medio y área de rombo",
+                "ruta": "./ejercicios/2.2.1.1.js",
+                "puntos": 17,
+                "orden": 1
+              },
+              {
+                "id": "2.2.1.2.js",
+                "titulo": "Ecuaciones de rectas perpendiculares, punto medio y distancia",
+                "ruta": "./ejercicios/2.2.1.2.js",
+                "puntos": 13,
+                "orden": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "nombre": "2.3. Modelos cuadráticos",
+        "secciones": [
+          {
+            "id": 1,
+            "nombre": "2.3.1. Ecuaciones cuadráticas",
+            "ejercicios": [
+              {
+                "id": "2.3.1.1.js",
+                "titulo": "Intersección de parábola y recta mediante discriminante",
+                "ruta": "./ejercicios/2.3.1.1.js",
+                "puntos": 8,
+                "orden": 1
+              },
+              {
+                "id": "2.3.1.2.js",
+                "titulo": "Raíces iguales en ecuaciones cuadráticas con parámetro",
+                "ruta": "./ejercicios/2.3.1.2.js",
+                "puntos": 7,
+                "orden": 2
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "nombre": "2.3.2. Eje de simetría y vértice",
+            "ejercicios": [
+              {
+                "id": "2.3.2.1.js",
+                "titulo": "Modelo cuadrático y derivada para altura de una bengala",
+                "ruta": "./ejercicios/2.3.2.1.js",
+                "puntos": 13,
+                "orden": 1
+              },
+              {
+                "id": "2.3.2.2.js",
+                "titulo": "Función cuadrática: simetría, vértice, gráfica y derivada",
+                "ruta": "./ejercicios/2.3.2.2.js",
+                "puntos": 16,
+                "orden": 2
+              },
+              {
+                "id": "2.3.2.3.js",
+                "titulo": "Vértice, intersección con eje y y punto de función cuadrática",
+                "ruta": "./ejercicios/2.3.2.3.js",
+                "puntos": 6,
+                "orden": 3
+              },
+              {
+                "id": "2.3.2.4.js",
+                "titulo": "Forma canónica, eje de simetría y forma factorizada",
+                "ruta": "./ejercicios/2.3.2.4.js",
+                "puntos": 6,
+                "orden": 4
+              },
+              {
+                "id": "2.3.2.5.js",
+                "titulo": "Vértice y traslación de una función cuadrática",
+                "ruta": "./ejercicios/2.3.2.5.js",
+                "puntos": 6,
+                "orden": 5
+              },
+              {
+                "id": "2.3.2.6.js",
+                "titulo": "Función cuadrática: vértice, forma canónica y raíces",
+                "ruta": "./ejercicios/2.3.2.6.js",
+                "puntos": 7,
+                "orden": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "nombre": "2.4. Modelos exponenciales",
+        "secciones": [
+          {
+            "id": 1,
+            "nombre": "2.4.1. Funciones de crecimiento y decaimiento exponencial",
+            "ejercicios": [
+              {
+                "id": "2.4.1.1.js",
+                "titulo": "Crecimiento exponencial de dos especies de bacterias",
+                "ruta": "./ejercicios/2.4.1.1.js",
+                "puntos": 15,
+                "orden": 1
+              },
+              {
+                "id": "2.4.1.2.js",
+                "titulo": "Volumen de cilindro y esfera, y decaimiento exponencial",
+                "ruta": "./ejercicios/2.4.1.2.js",
+                "puntos": 15,
+                "orden": 2
+              },
+              {
+                "id": "2.4.1.3.js",
+                "titulo": "Crecimiento exponencial de dos colonias de bacterias",
+                "ruta": "./ejercicios/2.4.1.3.js",
+                "puntos": 15,
+                "orden": 3
+              },
+              {
+                "id": "2.4.1.4.js",
+                "titulo": "Gráfica y costo total con modelo exponencial",
+                "ruta": "./ejercicios/2.4.1.4.js",
+                "puntos": 6,
+                "orden": 4
+              },
+              {
+                "id": "2.4.1.5.js",
+                "titulo": "Gráfica y traslación de función exponencial",
+                "ruta": "./ejercicios/2.4.1.5.js",
+                "puntos": 6,
+                "orden": 5
+              },
+              {
+                "id": "2.4.1.6.js",
+                "titulo": "Regresión lineal y modelo exponencial de poblaciones",
+                "ruta": "./ejercicios/2.4.1.6.js",
+                "puntos": 16,
+                "orden": 6
+              },
+              {
+                "id": "2.4.1.7.js",
+                "titulo": "Correlación lineal y modelo exponencial de masa",
+                "ruta": "./ejercicios/2.4.1.7.js",
+                "puntos": 6,
+                "orden": 7
+              },
+              {
+                "id": "2.4.1.8.js",
+                "titulo": "Modelo exponencial de población de aves",
+                "ruta": "./ejercicios/2.4.1.8.js",
+                "puntos": 8,
+                "orden": 8
+              },
+              {
+                "id": "2.4.1.9.js",
+                "titulo": "Modelos exponenciales y comparación de crecimiento de taxis",
+                "ruta": "./ejercicios/2.4.1.9.js",
+                "puntos": 17,
+                "orden": 9
+              },
+              {
+                "id": "2.4.1.10.js",
+                "titulo": "Decaimiento exponencial de concentración de fármaco",
+                "ruta": "./ejercicios/2.4.1.10.js",
+                "puntos": 8,
+                "orden": 10
+              },
+              {
+                "id": "2.4.1.11.js",
+                "titulo": "Decaimiento exponencial del carbono-14 y logaritmos",
+                "ruta": "./ejercicios/2.4.1.11.js",
+                "puntos": 7,
+                "orden": 11
+              },
+              {
+                "id": "2.4.1.12.js",
+                "titulo": "Modelo de decaimiento exponencial de población",
+                "ruta": "./ejercicios/2.4.1.12.js",
+                "puntos": 7,
+                "orden": 12
+              },
+              {
+                "id": "2.4.1.13.js",
+                "titulo": "Decaimiento exponencial de medicamento en el cuerpo",
+                "ruta": "./ejercicios/2.4.1.13.js",
+                "puntos": 5,
+                "orden": 13
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "nombre": "2.4.2. Asíntotas horizontales",
+            "ejercicios": [
+              {
+                "id": "2.4.2.1.js",
+                "titulo": "Función exponencial: cortes, asíntota y gráfica",
+                "ruta": "./ejercicios/2.4.2.1.js",
+                "puntos": 7,
+                "orden": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "nombre": "2.5. Modelos sinusoidales",
+        "secciones": [
+          {
+            "id": 1,
+            "nombre": "2.5.1. Funciones seno y coseno",
+            "ejercicios": [
+              {
+                "id": "2.5.1.1.js",
+                "titulo": "Modelo sinusoidal de turbina eólica y probabilidad",
+                "ruta": "./ejercicios/2.5.1.1.js",
+                "puntos": 20,
+                "orden": 1
+              },
+              {
+                "id": "2.5.1.2.js",
+                "titulo": "Modelo sinusoidal de horas de luz solar y error",
+                "ruta": "./ejercicios/2.5.1.2.js",
+                "puntos": 15,
+                "orden": 2
+              },
+              {
+                "id": "2.5.1.3.js",
+                "titulo": "Modelo sinusoidal de una noria, dominio y desplazamientos",
+                "ruta": "./ejercicios/2.5.1.3.js",
+                "puntos": 17,
+                "orden": 3
+              },
+              {
+                "id": "2.5.1.4.js",
+                "titulo": "Modelo sinusoidal de mareas y profundidad en un puerto",
+                "ruta": "./ejercicios/2.5.1.4.js",
+                "puntos": 15,
+                "orden": 4
+              },
+              {
+                "id": "2.5.1.5.js",
+                "titulo": "Modelo sinusoidal de la altura de una noria",
+                "ruta": "./ejercicios/2.5.1.5.js",
+                "puntos": 8,
+                "orden": 5
+              },
+              {
+                "id": "2.5.1.6.js",
+                "titulo": "Modelo sinusoidal de mareas y profundidad en un puerto",
+                "ruta": "./ejercicios/2.5.1.6.js",
+                "puntos": 6,
+                "orden": 6
+              },
+              {
+                "id": "2.5.1.7.js",
+                "titulo": "Modelo sinusoidal y recta en borde dentado de una sierra",
+                "ruta": "./ejercicios/2.5.1.7.js",
+                "puntos": 17,
+                "orden": 7
+              },
+              {
+                "id": "2.5.1.8.js",
+                "titulo": "Modelo sinusoidal de una noria y alturas en el tiempo",
+                "ruta": "./ejercicios/2.5.1.8.js",
+                "puntos": 8,
+                "orden": 8
+              },
+              {
+                "id": "2.5.1.9.js",
+                "titulo": "Modelo sinusoidal de la altura en una noria",
+                "ruta": "./ejercicios/2.5.1.9.js",
+                "puntos": 16,
+                "orden": 9
+              },
+              {
+                "id": "2.5.1.10.js",
+                "titulo": "Modelo sinusoidal de una noria: periodo y altura",
+                "ruta": "./ejercicios/2.5.1.10.js",
+                "puntos": 16,
+                "orden": 10
+              },
+              {
+                "id": "2.5.1.11.js",
+                "titulo": "Ángulos de elevación y modelo sinusoidal de un molino",
+                "ruta": "./ejercicios/2.5.1.11.js",
+                "puntos": 13,
+                "orden": 11
+              },
+              {
+                "id": "2.5.1.12.js",
+                "titulo": "Modelo sinusoidal de mareas y resolución con CPG",
+                "ruta": "./ejercicios/2.5.1.12.js",
+                "puntos": 13,
+                "orden": 12
+              },
+              {
+                "id": "2.5.1.13.js",
+                "titulo": "Modelo cosenoidal de resorte, periodo y probabilidad",
+                "ruta": "./ejercicios/2.5.1.13.js",
+                "puntos": 13,
+                "orden": 13
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "nombre": "2.5.2. Amplitud y periodo",
+            "ejercicios": [
+              {
+                "id": "2.5.2.1.js",
+                "titulo": "Parámetros de función coseno desde máximo y mínimo",
+                "ruta": "./ejercicios/2.5.2.1.js",
+                "puntos": 8,
+                "orden": 1
+              },
+              {
+                "id": "2.5.2.2.js",
+                "titulo": "Parámetros de función seno a partir de extremos",
+                "ruta": "./ejercicios/2.5.2.2.js",
+                "puntos": 7,
+                "orden": 2
+              },
+              {
+                "id": "2.5.2.3.js",
+                "titulo": "Modelo sinusoidal de mareas: amplitud y periodo",
+                "ruta": "./ejercicios/2.5.2.3.js",
+                "puntos": 14,
+                "orden": 3
+              },
+              {
+                "id": "2.5.2.4.js",
+                "titulo": "Recorrido, periodo y ecuaciones de función sinusoidal",
+                "ruta": "./ejercicios/2.5.2.4.js",
+                "puntos": 13,
+                "orden": 4
+              },
+              {
+                "id": "2.5.2.5.js",
+                "titulo": "Modelo sinusoidal de mareas: amplitud, periodo y gráfica",
+                "ruta": "./ejercicios/2.5.2.5.js",
+                "puntos": 11,
+                "orden": 5
+              },
+              {
+                "id": "2.5.2.6.js",
+                "titulo": "Parámetros de función coseno desde mínimo y máximo",
+                "ruta": "./ejercicios/2.5.2.6.js",
+                "puntos": 7,
+                "orden": 6
+              },
+              {
+                "id": "2.5.2.7.js",
+                "titulo": "Parámetros de función coseno desde máximo y mínimo",
+                "ruta": "./ejercicios/2.5.2.7.js",
+                "puntos": 6,
+                "orden": 7
+              },
+              {
+                "id": "2.5.2.8.js",
+                "titulo": "Modelo sinusoidal de una rueda de la fortuna",
+                "ruta": "./ejercicios/2.5.2.8.js",
+                "puntos": 5,
+                "orden": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "nombre": "2.6. Logaritmos",
+        "secciones": [
+          {
+            "id": 1,
+            "nombre": "2.6.1. Resolución de ecuaciones exponenciales simples",
+            "ejercicios": [
+              {
+                "id": "2.6.1.1.js",
+                "titulo": "Propiedades de logaritmos, gráfica y función inversa",
+                "ruta": "./ejercicios/2.6.1.1.js",
+                "puntos": 16,
+                "orden": 1
+              },
+              {
+                "id": "2.6.1.2.js",
+                "titulo": "Función exponencial, inversa logarítmica y ecuación exacta",
+                "ruta": "./ejercicios/2.6.1.2.js",
+                "puntos": 12,
+                "orden": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "nombre": "2.7. Modelos cúbicos y de potencia",
+        "secciones": [
+          {
+            "id": 1,
+            "nombre": "2.7.1. Modelos cúbicos y de variación",
+            "ejercicios": [
+              {
+                "id": "2.7.1.1.js",
+                "titulo": "Mínimo local y traslación vertical de función cúbica",
+                "ruta": "./ejercicios/2.7.1.1.js",
+                "puntos": 7,
+                "orden": 1
+              },
+              {
+                "id": "2.7.1.2.js",
+                "titulo": "Regresión log-log y ajuste a modelo potencial y = kx^n",
+                "ruta": "./ejercicios/2.7.1.2.js",
+                "puntos": 13,
+                "orden": 2
               }
             ]
           }
@@ -130,12 +1176,177 @@
   },
   {
     "id": 3,
-    "nombre": "Geometría y Trigonometría",
+    "nombre": "3. Geometría y Trigonometría",
     "subtemas": [
       {
-        "id": 2,
-        "nombre": "Trigonometría",
+        "id": 1,
+        "nombre": "3.1. Geometría de sólidos (3D)",
         "secciones": [
+          {
+            "id": 2,
+            "nombre": "3.1.2. Volumen de cuerpos compuestos (prismas, pirámides, cilindros, conos, esferas)",
+            "ejercicios": [
+              {
+                "id": "3.1.2.1.js",
+                "titulo": "Volumen y área superficial de depósito piramidal truncado",
+                "ruta": "./ejercicios/3.1.2.1.js",
+                "puntos": 14,
+                "orden": 1
+              },
+              {
+                "id": "3.1.2.2.js",
+                "titulo": "Geometría 3D, volumen de pirámide, notación científica y coseno",
+                "ruta": "./ejercicios/3.1.2.2.js",
+                "puntos": 19,
+                "orden": 2
+              },
+              {
+                "id": "3.1.2.3.js",
+                "titulo": "Volumen de cono y semiesfera con sistema de ecuaciones",
+                "ruta": "./ejercicios/3.1.2.3.js",
+                "puntos": 14,
+                "orden": 3
+              },
+              {
+                "id": "3.1.2.4.js",
+                "titulo": "Volumen y área superficial de cono y cilindro (Agua de coco)",
+                "ruta": "./ejercicios/3.1.2.4.js",
+                "puntos": 15,
+                "orden": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "nombre": "3.2. Trigonometría",
+        "secciones": [
+          {
+            "id": 2,
+            "nombre": "3.2.2. Regla del seno",
+            "ejercicios": [
+              {
+                "id": "3.2.2.1.js",
+                "titulo": "Reglas del seno, coseno y longitud de arco en un parque",
+                "ruta": "./ejercicios/3.2.2.1.js",
+                "puntos": 17,
+                "orden": 1
+              },
+              {
+                "id": "3.2.2.2.js",
+                "titulo": "Regla del seno, ángulo de elevación, error y volumen de cono",
+                "ruta": "./ejercicios/3.2.2.2.js",
+                "puntos": 16,
+                "orden": 2
+              },
+              {
+                "id": "3.2.2.3.js",
+                "titulo": "Regla del seno, ángulo de elevación y error (Torre de Pisa)",
+                "ruta": "./ejercicios/3.2.2.3.js",
+                "puntos": 14,
+                "orden": 3
+              },
+              {
+                "id": "3.2.2.4.js",
+                "titulo": "Regla del seno, área, regla del coseno y ángulo de elevación",
+                "ruta": "./ejercicios/3.2.2.4.js",
+                "puntos": 15,
+                "orden": 4
+              },
+              {
+                "id": "3.2.2.5.js",
+                "titulo": "Regla del seno, área del techo, paneles y error porcentual",
+                "ruta": "./ejercicios/3.2.2.5.js",
+                "puntos": 16,
+                "orden": 5
+              },
+              {
+                "id": "3.2.2.6.js",
+                "titulo": "Reglas del seno y coseno, área y distancia mínima en terrenos",
+                "ruta": "./ejercicios/3.2.2.6.js",
+                "puntos": 15,
+                "orden": 6
+              },
+              {
+                "id": "3.2.2.7.js",
+                "titulo": "Regla del seno y caso ambiguo en línea costera",
+                "ruta": "./ejercicios/3.2.2.7.js",
+                "puntos": 13,
+                "orden": 7
+              },
+              {
+                "id": "3.2.2.8.js",
+                "titulo": "Regla del seno y área en triángulo ABC",
+                "ruta": "./ejercicios/3.2.2.8.js",
+                "puntos": 6,
+                "orden": 8
+              },
+              {
+                "id": "3.2.2.9.js",
+                "titulo": "Cuadrilátero con teoremas del seno, coseno y área",
+                "ruta": "./ejercicios/3.2.2.9.js",
+                "puntos": 14,
+                "orden": 9
+              },
+              {
+                "id": "3.2.2.10.js",
+                "titulo": "Cuadrilátero con teoremas del seno y del coseno",
+                "ruta": "./ejercicios/3.2.2.10.js",
+                "puntos": 6,
+                "orden": 10
+              },
+              {
+                "id": "3.2.2.11.js",
+                "titulo": "Regla del seno y área de un triángulo oblicuángulo",
+                "ruta": "./ejercicios/3.2.2.11.js",
+                "puntos": 6,
+                "orden": 11
+              },
+              {
+                "id": "3.2.2.12.js",
+                "titulo": "Regla del seno y área de un triángulo",
+                "ruta": "./ejercicios/3.2.2.12.js",
+                "puntos": 6,
+                "orden": 12
+              },
+              {
+                "id": "3.2.2.13.js",
+                "titulo": "Cuadrilátero con reglas del coseno, seno y área",
+                "ruta": "./ejercicios/3.2.2.13.js",
+                "puntos": 14,
+                "orden": 13
+              },
+              {
+                "id": "3.2.2.14.js",
+                "titulo": "Regla del seno y caso ambiguo en triángulo ABC",
+                "ruta": "./ejercicios/3.2.2.14.js",
+                "puntos": 6,
+                "orden": 14
+              },
+              {
+                "id": "3.2.2.15.js",
+                "titulo": "Regla del seno y área en triángulo PQR",
+                "ruta": "./ejercicios/3.2.2.15.js",
+                "puntos": 6,
+                "orden": 15
+              },
+              {
+                "id": "3.2.2.16.js",
+                "titulo": "Resolución de triángulo mediante regla del seno y coseno",
+                "ruta": "./ejercicios/3.2.2.16.js",
+                "puntos": 6,
+                "orden": 16
+              },
+              {
+                "id": "3.2.2.17.js",
+                "titulo": "Rumbo, ángulos y regla del seno entre tres ciudades",
+                "ruta": "./ejercicios/3.2.2.17.js",
+                "puntos": 5,
+                "orden": 17
+              }
+            ]
+          },
           {
             "id": 3,
             "nombre": "Regla del coseno",
@@ -146,6 +1357,516 @@
                 "ruta": "./ejercicios/3.2.3.1.js",
                 "puntos": 15,
                 "orden": 1
+              },
+              {
+                "id": "3.2.3.2.js",
+                "titulo": "Trigonometría en cuadrilátero, arco y sector circular",
+                "ruta": "./ejercicios/3.2.3.2.js",
+                "puntos": 17,
+                "orden": 2
+              },
+              {
+                "id": "3.2.3.3.js",
+                "titulo": "Regla del coseno y área de triángulos en división de terreno",
+                "ruta": "./ejercicios/3.2.3.3.js",
+                "puntos": 16,
+                "orden": 3
+              },
+              {
+                "id": "3.2.3.4.js",
+                "titulo": "Reglas del coseno y seno, área y distancia mínima en parque",
+                "ruta": "./ejercicios/3.2.3.4.js",
+                "puntos": 15,
+                "orden": 4
+              },
+              {
+                "id": "3.2.3.5.js",
+                "titulo": "Ecuación cuadrática, trigonometría y regla del coseno en base",
+                "ruta": "./ejercicios/3.2.3.5.js",
+                "puntos": 16,
+                "orden": 5
+              },
+              {
+                "id": "3.2.3.6.js",
+                "titulo": "Regla del coseno, área de cuadrilátero y porcentaje de error",
+                "ruta": "./ejercicios/3.2.3.6.js",
+                "puntos": 13,
+                "orden": 6
+              },
+              {
+                "id": "3.2.3.7.js",
+                "titulo": "Volumen de prisma compuesto, área y regla del coseno en granero",
+                "ruta": "./ejercicios/3.2.3.7.js",
+                "puntos": 18,
+                "orden": 7
+              },
+              {
+                "id": "3.2.3.8.js",
+                "titulo": "Reglas del coseno, seno y área en yacimiento arqueológico",
+                "ruta": "./ejercicios/3.2.3.8.js",
+                "puntos": 13,
+                "orden": 8
+              },
+              {
+                "id": "3.2.3.9.js",
+                "titulo": "Reglas del seno y coseno, área y posición respecto a círculo",
+                "ruta": "./ejercicios/3.2.3.9.js",
+                "puntos": 15,
+                "orden": 9
+              },
+              {
+                "id": "3.2.3.10.js",
+                "titulo": "Regla del coseno y del seno en triángulo ABC",
+                "ruta": "./ejercicios/3.2.3.10.js",
+                "puntos": 6,
+                "orden": 10
+              },
+              {
+                "id": "3.2.3.11.js",
+                "titulo": "Rumbos y teoremas del coseno y del seno",
+                "ruta": "./ejercicios/3.2.3.11.js",
+                "puntos": 7,
+                "orden": 11
+              },
+              {
+                "id": "3.2.3.12.js",
+                "titulo": "Reglas del seno y coseno y distancias en navegación",
+                "ruta": "./ejercicios/3.2.3.12.js",
+                "puntos": 15,
+                "orden": 12
+              },
+              {
+                "id": "3.2.3.13.js",
+                "titulo": "Reglas del seno y del coseno en un cuadrilátero",
+                "ruta": "./ejercicios/3.2.3.13.js",
+                "puntos": 6,
+                "orden": 13
+              },
+              {
+                "id": "3.2.3.14.js",
+                "titulo": "Teorema del coseno y ecuación cuadrática en señal de torre",
+                "ruta": "./ejercicios/3.2.3.14.js",
+                "puntos": 6,
+                "orden": 14
+              },
+              {
+                "id": "3.2.3.15.js",
+                "titulo": "Regla del coseno y trigonometría en pirámide triangular",
+                "ruta": "./ejercicios/3.2.3.15.js",
+                "puntos": 6,
+                "orden": 15
+              },
+              {
+                "id": "3.2.3.16.js",
+                "titulo": "Reglas del coseno, seno y área en un pentágono",
+                "ruta": "./ejercicios/3.2.3.16.js",
+                "puntos": 21,
+                "orden": 16
+              },
+              {
+                "id": "3.2.3.17.js",
+                "titulo": "Rumbos de barcos con teoremas del coseno y del seno",
+                "ruta": "./ejercicios/3.2.3.17.js",
+                "puntos": 7,
+                "orden": 17
+              },
+              {
+                "id": "3.2.3.18.js",
+                "titulo": "Ángulos en triángulos usando reglas del coseno y seno",
+                "ruta": "./ejercicios/3.2.3.18.js",
+                "puntos": 8,
+                "orden": 18
+              },
+              {
+                "id": "3.2.3.19.js",
+                "titulo": "Regla del coseno y del seno en triángulo ABC",
+                "ruta": "./ejercicios/3.2.3.19.js",
+                "puntos": 6,
+                "orden": 19
+              },
+              {
+                "id": "3.2.3.20.js",
+                "titulo": "Regla del coseno en torre vertical sobre una colina",
+                "ruta": "./ejercicios/3.2.3.20.js",
+                "puntos": 7,
+                "orden": 20
+              },
+              {
+                "id": "3.2.3.21.js",
+                "titulo": "Reglas del coseno y del seno, y área de sector circular",
+                "ruta": "./ejercicios/3.2.3.21.js",
+                "puntos": 15,
+                "orden": 21
+              },
+              {
+                "id": "3.2.3.22.js",
+                "titulo": "Reglas del coseno y seno y áreas en circunferencia",
+                "ruta": "./ejercicios/3.2.3.22.js",
+                "puntos": 14,
+                "orden": 22
+              },
+              {
+                "id": "3.2.3.23.js",
+                "titulo": "Caso ambiguo y perímetro mínimo con regla del coseno",
+                "ruta": "./ejercicios/3.2.3.23.js",
+                "puntos": 5,
+                "orden": 23
+              },
+              {
+                "id": "3.2.3.24.js",
+                "titulo": "Regla del coseno, seno y división de terreno triangular",
+                "ruta": "./ejercicios/3.2.3.24.js",
+                "puntos": 14,
+                "orden": 24
+              },
+              {
+                "id": "3.2.3.25.js",
+                "titulo": "Regla del coseno y ángulos de elevación en edificios",
+                "ruta": "./ejercicios/3.2.3.25.js",
+                "puntos": 6,
+                "orden": 25
+              },
+              {
+                "id": "3.2.3.26.js",
+                "titulo": "Distancia 3D y regla del coseno en pirámide rectangular",
+                "ruta": "./ejercicios/3.2.3.26.js",
+                "puntos": 6,
+                "orden": 26
+              },
+              {
+                "id": "3.2.3.27.js",
+                "titulo": "Distancia 3D y regla del coseno en pirámide rectangular",
+                "ruta": "./ejercicios/3.2.3.27.js",
+                "puntos": 6,
+                "orden": 27
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "nombre": "3.2.4. Área del triángulo",
+            "ejercicios": [
+              {
+                "id": "3.2.4.1.js",
+                "titulo": "Área del triángulo y regla del coseno con ángulo obtuso",
+                "ruta": "./ejercicios/3.2.4.1.js",
+                "puntos": 7,
+                "orden": 1
+              },
+              {
+                "id": "3.2.4.2.js",
+                "titulo": "Área del triángulo, caso ambiguo y perímetro máximo",
+                "ruta": "./ejercicios/3.2.4.2.js",
+                "puntos": 7,
+                "orden": 2
+              },
+              {
+                "id": "3.2.4.3.js",
+                "titulo": "Regla del coseno y área de triángulo en cuadrilátero",
+                "ruta": "./ejercicios/3.2.4.3.js",
+                "puntos": 7,
+                "orden": 3
+              },
+              {
+                "id": "3.2.4.4.js",
+                "titulo": "Área del triángulo con ángulo obtuso y regla del coseno",
+                "ruta": "./ejercicios/3.2.4.4.js",
+                "puntos": 7,
+                "orden": 4
+              },
+              {
+                "id": "3.2.4.5.js",
+                "titulo": "Área del triángulo y regla del coseno en ABC",
+                "ruta": "./ejercicios/3.2.4.5.js",
+                "puntos": 6,
+                "orden": 5
+              },
+              {
+                "id": "3.2.4.6.js",
+                "titulo": "Reglas del seno, coseno y áreas en campo triangular",
+                "ruta": "./ejercicios/3.2.4.6.js",
+                "puntos": 16,
+                "orden": 6
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "nombre": "3.2.5. Ángulos de elevación y depresión",
+            "ejercicios": [
+              {
+                "id": "3.2.5.1.js",
+                "titulo": "Ángulo de elevación y volumen de monumento cónico",
+                "ruta": "./ejercicios/3.2.5.1.js",
+                "puntos": 5,
+                "orden": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "nombre": "3.4. Diagramas de Voronoi",
+        "secciones": [
+          {
+            "id": 1,
+            "nombre": "3.4.1. Sitios, regiones, bordes y vértices",
+            "ejercicios": [
+              {
+                "id": "3.4.1.1.js",
+                "titulo": "Diagrama de Voronoi, mediatrices y área de celda",
+                "ruta": "./ejercicios/3.4.1.1.js",
+                "puntos": 18,
+                "orden": 1
+              },
+              {
+                "id": "3.4.1.2.js",
+                "titulo": "Diagrama de Voronoi, mediatrices y vértice equidistante",
+                "ruta": "./ejercicios/3.4.1.2.js",
+                "puntos": 13,
+                "orden": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "nombre": "3.5. Geometría del círculo",
+        "secciones": [
+          {
+            "id": 1,
+            "nombre": "3.5.1. Longitud de arco",
+            "ejercicios": [
+              {
+                "id": "3.5.1.1.js",
+                "titulo": "Longitud de arco, perímetro y área de sector circular",
+                "ruta": "./ejercicios/3.5.1.1.js",
+                "puntos": 6,
+                "orden": 1
+              },
+              {
+                "id": "3.5.1.2.js",
+                "titulo": "Longitud de arco, cuerda y perímetro de segmento",
+                "ruta": "./ejercicios/3.5.1.2.js",
+                "puntos": 7,
+                "orden": 2
+              },
+              {
+                "id": "3.5.1.3.js",
+                "titulo": "Longitud de arco, perímetro y área de sector circular",
+                "ruta": "./ejercicios/3.5.1.3.js",
+                "puntos": 6,
+                "orden": 3
+              },
+              {
+                "id": "3.5.1.4.js",
+                "titulo": "Regla del seno, coseno y longitud de arco en círculo",
+                "ruta": "./ejercicios/3.5.1.4.js",
+                "puntos": 14,
+                "orden": 4
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "nombre": "3.5.2. Área de sectores circulares",
+            "ejercicios": [
+              {
+                "id": "3.5.2.1.js",
+                "titulo": "Arcos, sectores y modelo sinusoidal en esfera de reloj",
+                "ruta": "./ejercicios/3.5.2.1.js",
+                "puntos": 17,
+                "orden": 1
+              },
+              {
+                "id": "3.5.2.2.js",
+                "titulo": "Área de sectores y segmentos circulares en campo cuadrado",
+                "ruta": "./ejercicios/3.5.2.2.js",
+                "puntos": 15,
+                "orden": 2
+              },
+              {
+                "id": "3.5.2.3.js",
+                "titulo": "Sector circular, cuadrado y regla del coseno con GDC",
+                "ruta": "./ejercicios/3.5.2.3.js",
+                "puntos": 16,
+                "orden": 3
+              },
+              {
+                "id": "3.5.2.4.js",
+                "titulo": "Longitud de arco y área de sector circular",
+                "ruta": "./ejercicios/3.5.2.4.js",
+                "puntos": 6,
+                "orden": 4
+              },
+              {
+                "id": "3.5.2.5.js",
+                "titulo": "Sectores circulares iguales y teorema del coseno",
+                "ruta": "./ejercicios/3.5.2.5.js",
+                "puntos": 7,
+                "orden": 5
+              },
+              {
+                "id": "3.5.2.6.js",
+                "titulo": "Área de segmento circular con teorema del coseno",
+                "ruta": "./ejercicios/3.5.2.6.js",
+                "puntos": 7,
+                "orden": 6
+              },
+              {
+                "id": "3.5.2.7.js",
+                "titulo": "Longitud de arco, perímetro y área de sector circular",
+                "ruta": "./ejercicios/3.5.2.7.js",
+                "puntos": 6,
+                "orden": 7
+              },
+              {
+                "id": "3.5.2.8.js",
+                "titulo": "Área de segmento circular y ecuación con calculadora",
+                "ruta": "./ejercicios/3.5.2.8.js",
+                "puntos": 6,
+                "orden": 8
+              },
+              {
+                "id": "3.5.2.9.js",
+                "titulo": "Trigonometría en triángulo rectángulo y área de sector",
+                "ruta": "./ejercicios/3.5.2.9.js",
+                "puntos": 7,
+                "orden": 9
+              },
+              {
+                "id": "3.5.2.10.js",
+                "titulo": "Ángulo en triángulo rectángulo y área con sector circular",
+                "ruta": "./ejercicios/3.5.2.10.js",
+                "puntos": 7,
+                "orden": 10
+              },
+              {
+                "id": "3.5.2.11.js",
+                "titulo": "Tangentes a circunferencia y área de sector circular",
+                "ruta": "./ejercicios/3.5.2.11.js",
+                "puntos": 7,
+                "orden": 11
+              },
+              {
+                "id": "3.5.2.12.js",
+                "titulo": "Regla del coseno, área de triángulo y sectores circulares",
+                "ruta": "./ejercicios/3.5.2.12.js",
+                "puntos": 17,
+                "orden": 12
+              },
+              {
+                "id": "3.5.2.13.js",
+                "titulo": "Regla del coseno y área de sectores circulares",
+                "ruta": "./ejercicios/3.5.2.13.js",
+                "puntos": 14,
+                "orden": 13
+              },
+              {
+                "id": "3.5.2.14.js",
+                "titulo": "Cuerda por regla del coseno y área de sector mayor",
+                "ruta": "./ejercicios/3.5.2.14.js",
+                "puntos": 7,
+                "orden": 14
+              },
+              {
+                "id": "3.5.2.15.js",
+                "titulo": "Regla del seno, coseno y área de sector circular",
+                "ruta": "./ejercicios/3.5.2.15.js",
+                "puntos": 13,
+                "orden": 15
+              },
+              {
+                "id": "3.5.2.16.js",
+                "titulo": "Longitud de arco, sectores circulares y regla del coseno",
+                "ruta": "./ejercicios/3.5.2.16.js",
+                "puntos": 15,
+                "orden": 16
+              },
+              {
+                "id": "3.5.2.17.js",
+                "titulo": "Longitud de arco y área de segmento circular",
+                "ruta": "./ejercicios/3.5.2.17.js",
+                "puntos": 6,
+                "orden": 17
+              },
+              {
+                "id": "3.5.2.18.js",
+                "titulo": "Cuerda, arco y área de sector en parque circular",
+                "ruta": "./ejercicios/3.5.2.18.js",
+                "puntos": 15,
+                "orden": 18
+              },
+              {
+                "id": "3.5.2.19.js",
+                "titulo": "Sector circular y triángulo rectángulo en círculo",
+                "ruta": "./ejercicios/3.5.2.19.js",
+                "puntos": 8,
+                "orden": 19
+              },
+              {
+                "id": "3.5.2.20.js",
+                "titulo": "Sector circular, área de triángulo y regla del seno",
+                "ruta": "./ejercicios/3.5.2.20.js",
+                "puntos": 14,
+                "orden": 20
+              },
+              {
+                "id": "3.5.2.21.js",
+                "titulo": "Área de segmento circular y triángulo en semicírculo",
+                "ruta": "./ejercicios/3.5.2.21.js",
+                "puntos": 6,
+                "orden": 21
+              },
+              {
+                "id": "3.5.2.22.js",
+                "titulo": "Cuerda y área de sector circular mayor en radianes",
+                "ruta": "./ejercicios/3.5.2.22.js",
+                "puntos": 6,
+                "orden": 22
+              },
+              {
+                "id": "3.5.2.23.js",
+                "titulo": "Área de segmentos circulares y diseño de logotipo",
+                "ruta": "./ejercicios/3.5.2.23.js",
+                "puntos": 6,
+                "orden": 23
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "nombre": "3.5.3. Área de coronas circulares",
+            "ejercicios": [
+              {
+                "id": "3.5.3.1.js",
+                "titulo": "Trigonometría, arcos y corona circular en pista ciclismo",
+                "ruta": "./ejercicios/3.5.3.1.js",
+                "puntos": 15,
+                "orden": 1
+              },
+              {
+                "id": "3.5.3.2.js",
+                "titulo": "Trigonometría, arcos y corona circular en pista atletismo",
+                "ruta": "./ejercicios/3.5.3.2.js",
+                "puntos": 15,
+                "orden": 2
+              },
+              {
+                "id": "3.5.3.3.js",
+                "titulo": "Área de corona circular parcial y perímetro de arcos",
+                "ruta": "./ejercicios/3.5.3.3.js",
+                "puntos": 7,
+                "orden": 3
+              },
+              {
+                "id": "3.5.3.4.js",
+                "titulo": "Área de corona circular parcial y perímetro de arcos",
+                "ruta": "./ejercicios/3.5.3.4.js",
+                "puntos": 7,
+                "orden": 4
               }
             ]
           }
@@ -155,12 +1876,555 @@
   },
   {
     "id": 4,
-    "nombre": "Estadística y Probabilidad",
+    "nombre": "4. Estadística y Probabilidad",
     "subtemas": [
       {
-        "id": 4,
-        "nombre": "Probabilidad",
+        "id": 2,
+        "nombre": "4.2. Estadística descriptiva",
         "secciones": [
+          {
+            "id": 1,
+            "nombre": "4.2.1. Frecuencias simples y acumuladas",
+            "ejercicios": [
+              {
+                "id": "4.2.1.1.js",
+                "titulo": "Frecuencia acumulada, percentiles y media estimada",
+                "ruta": "./ejercicios/4.2.1.1.js",
+                "puntos": 17,
+                "orden": 1
+              },
+              {
+                "id": "4.2.1.2.js",
+                "titulo": "Curva de frecuencias acumuladas, cuartiles y diagrama de caja",
+                "ruta": "./ejercicios/4.2.1.2.js",
+                "puntos": 15,
+                "orden": 2
+              },
+              {
+                "id": "4.2.1.3.js",
+                "titulo": "Frecuencia acumulada, tabla agrupada, media y desviación típica",
+                "ruta": "./ejercicios/4.2.1.3.js",
+                "puntos": 16,
+                "orden": 3
+              },
+              {
+                "id": "4.2.1.4.js",
+                "titulo": "Frecuencia acumulada, normal y binomial con pesos",
+                "ruta": "./ejercicios/4.2.1.4.js",
+                "puntos": 16,
+                "orden": 4
+              },
+              {
+                "id": "4.2.1.5.js",
+                "titulo": "Frecuencia acumulada, tabla y probabilidad de ingresos",
+                "ruta": "./ejercicios/4.2.1.5.js",
+                "puntos": 15,
+                "orden": 5
+              },
+              {
+                "id": "4.2.1.6.js",
+                "titulo": "Frecuencia acumulada, media estimada y variable aleatoria",
+                "ruta": "./ejercicios/4.2.1.6.js",
+                "puntos": 14,
+                "orden": 6
+              },
+              {
+                "id": "4.2.1.7.js",
+                "titulo": "Tabla de frecuencia acumulada, mediana y media",
+                "ruta": "./ejercicios/4.2.1.7.js",
+                "puntos": 7,
+                "orden": 7
+              },
+              {
+                "id": "4.2.1.8.js",
+                "titulo": "Frecuencia acumulada: mediana, RIC y tabla",
+                "ruta": "./ejercicios/4.2.1.8.js",
+                "puntos": 6,
+                "orden": 8
+              },
+              {
+                "id": "4.2.1.9.js",
+                "titulo": "Frecuencia acumulada, desviación típica y esperanza",
+                "ruta": "./ejercicios/4.2.1.9.js",
+                "puntos": 15,
+                "orden": 9
+              },
+              {
+                "id": "4.2.1.10.js",
+                "titulo": "Tabla de frecuencias acumuladas, media y desviación típica",
+                "ruta": "./ejercicios/4.2.1.10.js",
+                "puntos": 7,
+                "orden": 10
+              },
+              {
+                "id": "4.2.1.11.js",
+                "titulo": "Curva de frecuencia acumulada: mediana y percentiles",
+                "ruta": "./ejercicios/4.2.1.11.js",
+                "puntos": 6,
+                "orden": 11
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "nombre": "4.2.2. Histogramas y diagramas de caja y bigotes",
+            "ejercicios": [
+              {
+                "id": "4.2.2.1.js",
+                "titulo": "Frecuencias agrupadas, diagrama de caja y valores atípicos",
+                "ruta": "./ejercicios/4.2.2.1.js",
+                "puntos": 17,
+                "orden": 1
+              },
+              {
+                "id": "4.2.2.2.js",
+                "titulo": "Frecuencia acumulada y diagrama de caja en altura de plantas",
+                "ruta": "./ejercicios/4.2.2.2.js",
+                "puntos": 15,
+                "orden": 2
+              },
+              {
+                "id": "4.2.2.3.js",
+                "titulo": "Media, diagrama de caja y rango intercuartil de distancias",
+                "ruta": "./ejercicios/4.2.2.3.js",
+                "puntos": 5,
+                "orden": 3
+              },
+              {
+                "id": "4.2.2.4.js",
+                "titulo": "Diagrama de caja y bigotes: mediana, rango y RIC",
+                "ruta": "./ejercicios/4.2.2.4.js",
+                "puntos": 5,
+                "orden": 4
+              },
+              {
+                "id": "4.2.2.5.js",
+                "titulo": "Histograma, frecuencias agrupadas, media y normal",
+                "ruta": "./ejercicios/4.2.2.5.js",
+                "puntos": 13,
+                "orden": 5
+              },
+              {
+                "id": "4.2.2.6.js",
+                "titulo": "Diagramas de caja, valores atípicos y tiempos de reacción",
+                "ruta": "./ejercicios/4.2.2.6.js",
+                "puntos": 6,
+                "orden": 6
+              },
+              {
+                "id": "4.2.2.7.js",
+                "titulo": "Diagrama de caja y bigotes: mediana y rango intercuartil",
+                "ruta": "./ejercicios/4.2.2.7.js",
+                "puntos": 7,
+                "orden": 7
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "nombre": "4.2.3. Medidas de tendencia central (media, mediana, moda)",
+            "ejercicios": [
+              {
+                "id": "4.2.3.1.js",
+                "titulo": "Media estimada de datos agrupados en tabla de frecuencias",
+                "ruta": "./ejercicios/4.2.3.1.js",
+                "puntos": 12,
+                "orden": 1
+              },
+              {
+                "id": "4.2.3.2.js",
+                "titulo": "Mediana y desviación estándar en tabla de frecuencias",
+                "ruta": "./ejercicios/4.2.3.2.js",
+                "puntos": 4,
+                "orden": 2
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "nombre": "4.2.4. Medidas de dispersión (rango, rango intercuartil, desviación estándar)",
+            "ejercicios": [
+              {
+                "id": "4.2.4.1.js",
+                "titulo": "Estadística descriptiva, probabilidad y distribución normal",
+                "ruta": "./ejercicios/4.2.4.1.js",
+                "puntos": 15,
+                "orden": 1
+              },
+              {
+                "id": "4.2.4.2.js",
+                "titulo": "Estadística: transformaciones y frecuencia acumulada",
+                "ruta": "./ejercicios/4.2.4.2.js",
+                "puntos": 16,
+                "orden": 2
+              },
+              {
+                "id": "4.2.4.3.js",
+                "titulo": "Tabla de frecuencias: moda, rango, media y varianza",
+                "ruta": "./ejercicios/4.2.4.3.js",
+                "puntos": 7,
+                "orden": 3
+              },
+              {
+                "id": "4.2.4.4.js",
+                "titulo": "Tabla de frecuencias con incógnita, media y desv. típica",
+                "ruta": "./ejercicios/4.2.4.4.js",
+                "puntos": 6,
+                "orden": 4
+              },
+              {
+                "id": "4.2.4.5.js",
+                "titulo": "Desviación típica, mediana y rango intercuartil en tabla",
+                "ruta": "./ejercicios/4.2.4.5.js",
+                "puntos": 6,
+                "orden": 5
+              },
+              {
+                "id": "4.2.4.6.js",
+                "titulo": "Tabla de frecuencias acumuladas: media y varianza",
+                "ruta": "./ejercicios/4.2.4.6.js",
+                "puntos": 6,
+                "orden": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "nombre": "4.3. Correlación y regresión",
+        "secciones": [
+          {
+            "id": 3,
+            "nombre": "4.3.3. Coeficiente de correlación de rangos de Spearman",
+            "ejercicios": [
+              {
+                "id": "4.3.3.1.js",
+                "titulo": "Diagrama de caja, regresión lineal y correlación de Spearman",
+                "ruta": "./ejercicios/4.3.3.1.js",
+                "puntos": 18,
+                "orden": 1
+              },
+              {
+                "id": "4.3.3.2.js",
+                "titulo": "Rango intercuartil, atípicos y correlación de Spearman",
+                "ruta": "./ejercicios/4.3.3.2.js",
+                "puntos": 16,
+                "orden": 2
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "nombre": "4.3.4. Línea de regresión lineal",
+            "ejercicios": [
+              {
+                "id": "4.3.4.1.js",
+                "titulo": "Modelo lineal, regresión y correlación en temperaturas",
+                "ruta": "./ejercicios/4.3.4.1.js",
+                "puntos": 15,
+                "orden": 1
+              },
+              {
+                "id": "4.3.4.2.js",
+                "titulo": "Diagrama de dispersión, correlación y regresión lineal PM10",
+                "ruta": "./ejercicios/4.3.4.2.js",
+                "puntos": 12,
+                "orden": 2
+              },
+              {
+                "id": "4.3.4.3.js",
+                "titulo": "Diagrama de dispersión, correlación y regresión lineal IB",
+                "ruta": "./ejercicios/4.3.4.3.js",
+                "puntos": 17,
+                "orden": 3
+              },
+              {
+                "id": "4.3.4.4.js",
+                "titulo": "Dispersión, correlación, regresión lineal y punto de equilibrio",
+                "ruta": "./ejercicios/4.3.4.4.js",
+                "puntos": 18,
+                "orden": 4
+              },
+              {
+                "id": "4.3.4.5.js",
+                "titulo": "Correlación de Pearson, regresión lineal y porcentaje de error",
+                "ruta": "./ejercicios/4.3.4.5.js",
+                "puntos": 14,
+                "orden": 5
+              },
+              {
+                "id": "4.3.4.6.js",
+                "titulo": "Correlación de Pearson, regresión lineal y porcentaje de error",
+                "ruta": "./ejercicios/4.3.4.6.js",
+                "puntos": 14,
+                "orden": 6
+              },
+              {
+                "id": "4.3.4.7.js",
+                "titulo": "Diagrama de dispersión, Pearson y recta de regresión",
+                "ruta": "./ejercicios/4.3.4.7.js",
+                "puntos": 16,
+                "orden": 7
+              },
+              {
+                "id": "4.3.4.8.js",
+                "titulo": "Regresión lineal, correlación de Pearson y causalidad (Robot)",
+                "ruta": "./ejercicios/4.3.4.8.js",
+                "puntos": 19,
+                "orden": 8
+              },
+              {
+                "id": "4.3.4.9.js",
+                "titulo": "Regresión lineal y correlación entre estatura y peso",
+                "ruta": "./ejercicios/4.3.4.9.js",
+                "puntos": 7,
+                "orden": 9
+              },
+              {
+                "id": "4.3.4.10.js",
+                "titulo": "Regresión lineal para consumo de combustible",
+                "ruta": "./ejercicios/4.3.4.10.js",
+                "puntos": 5,
+                "orden": 10
+              },
+              {
+                "id": "4.3.4.11.js",
+                "titulo": "Correlación y regresión lineal en notas del IB",
+                "ruta": "./ejercicios/4.3.4.11.js",
+                "puntos": 6,
+                "orden": 11
+              },
+              {
+                "id": "4.3.4.12.js",
+                "titulo": "Correlación y regresión lineal en horas de televisión",
+                "ruta": "./ejercicios/4.3.4.12.js",
+                "puntos": 7,
+                "orden": 12
+              },
+              {
+                "id": "4.3.4.13.js",
+                "titulo": "Regresión lineal y correlación para ventas",
+                "ruta": "./ejercicios/4.3.4.13.js",
+                "puntos": 6,
+                "orden": 13
+              },
+              {
+                "id": "4.3.4.14.js",
+                "titulo": "Regresión lineal y depreciación anual de un auto",
+                "ruta": "./ejercicios/4.3.4.14.js",
+                "puntos": 15,
+                "orden": 14
+              },
+              {
+                "id": "4.3.4.15.js",
+                "titulo": "Regresión lineal y coeficiente r entre temperatura y visitas",
+                "ruta": "./ejercicios/4.3.4.15.js",
+                "puntos": 7,
+                "orden": 15
+              },
+              {
+                "id": "4.3.4.16.js",
+                "titulo": "Regresión lineal, frecuencia acumulada y binomial en miel",
+                "ruta": "./ejercicios/4.3.4.16.js",
+                "puntos": 14,
+                "orden": 16
+              },
+              {
+                "id": "4.3.4.17.js",
+                "titulo": "Regresión lineal y coeficiente r entre edad y peso",
+                "ruta": "./ejercicios/4.3.4.17.js",
+                "puntos": 6,
+                "orden": 17
+              },
+              {
+                "id": "4.3.4.18.js",
+                "titulo": "Regresión lineal y correlación entre mano y altura",
+                "ruta": "./ejercicios/4.3.4.18.js",
+                "puntos": 6,
+                "orden": 18
+              },
+              {
+                "id": "4.3.4.19.js",
+                "titulo": "Regresión lineal y predicción de piezas de rompecabezas",
+                "ruta": "./ejercicios/4.3.4.19.js",
+                "puntos": 6,
+                "orden": 19
+              },
+              {
+                "id": "4.3.4.20.js",
+                "titulo": "Regresión lineal y correlación entre cintura e IMC",
+                "ruta": "./ejercicios/4.3.4.20.js",
+                "puntos": 6,
+                "orden": 20
+              },
+              {
+                "id": "4.3.4.21.js",
+                "titulo": "Regresión lineal entre llamadas telefónicas y mensajes",
+                "ruta": "./ejercicios/4.3.4.21.js",
+                "puntos": 6,
+                "orden": 21
+              },
+              {
+                "id": "4.3.4.22.js",
+                "titulo": "Regresión lineal y correlación de ventas de chocolate",
+                "ruta": "./ejercicios/4.3.4.22.js",
+                "puntos": 6,
+                "orden": 22
+              },
+              {
+                "id": "4.3.4.23.js",
+                "titulo": "Regresión lineal y correlación: tiempo de espera en cafetería",
+                "ruta": "./ejercicios/4.3.4.23.js",
+                "puntos": 6,
+                "orden": 23
+              },
+              {
+                "id": "4.3.4.24.js",
+                "titulo": "Recta de regresión lineal, predicción y punto medio",
+                "ruta": "./ejercicios/4.3.4.24.js",
+                "puntos": 7,
+                "orden": 24
+              },
+              {
+                "id": "4.3.4.25.js",
+                "titulo": "Correlación de Pearson y recta de regresión lineal",
+                "ruta": "./ejercicios/4.3.4.25.js",
+                "puntos": 5,
+                "orden": 25
+              },
+              {
+                "id": "4.3.4.26.js",
+                "titulo": "Crecimiento porcentual y regresión lineal de salarios",
+                "ruta": "./ejercicios/4.3.4.26.js",
+                "puntos": 6,
+                "orden": 26
+              },
+              {
+                "id": "4.3.4.27.js",
+                "titulo": "Recta de regresión lineal y coeficiente de Pearson",
+                "ruta": "./ejercicios/4.3.4.27.js",
+                "puntos": 5,
+                "orden": 27
+              },
+              {
+                "id": "4.3.4.28.js",
+                "titulo": "Modelo cuadrático y recta de regresión lineal en contexto",
+                "ruta": "./ejercicios/4.3.4.28.js",
+                "puntos": 7,
+                "orden": 28
+              },
+              {
+                "id": "4.3.4.29.js",
+                "titulo": "Recta de regresión lineal y correlación de Pearson",
+                "ruta": "./ejercicios/4.3.4.29.js",
+                "puntos": 5,
+                "orden": 29
+              },
+              {
+                "id": "4.3.4.30.js",
+                "titulo": "Correlación de Pearson, extrapolación y regresión x sobre y",
+                "ruta": "./ejercicios/4.3.4.30.js",
+                "puntos": 7,
+                "orden": 30
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "nombre": "4.4. Probabilidad",
+        "secciones": [
+          {
+            "id": 2,
+            "nombre": "4.4.2. Probabilidad de sucesos combinados y mutuamente excluyentes",
+            "ejercicios": [
+              {
+                "id": "4.4.2.1.js",
+                "titulo": "Sucesos independientes y probabilidad de la unión",
+                "ruta": "./ejercicios/4.4.2.1.js",
+                "puntos": 7,
+                "orden": 1
+              },
+              {
+                "id": "4.4.2.2.js",
+                "titulo": "Probabilidad de sucesos excluyentes e independientes",
+                "ruta": "./ejercicios/4.4.2.2.js",
+                "puntos": 6,
+                "orden": 2
+              },
+              {
+                "id": "4.4.2.3.js",
+                "titulo": "Sucesos combinados, probabilidad condicionada e independencia",
+                "ruta": "./ejercicios/4.4.2.3.js",
+                "puntos": 8,
+                "orden": 3
+              },
+              {
+                "id": "4.4.2.4.js",
+                "titulo": "Probabilidad de sucesos independientes y ecuación cuadrática",
+                "ruta": "./ejercicios/4.4.2.4.js",
+                "puntos": 6,
+                "orden": 4
+              },
+              {
+                "id": "4.4.2.5.js",
+                "titulo": "Sucesos independientes y probabilidad condicionada",
+                "ruta": "./ejercicios/4.4.2.5.js",
+                "puntos": 6,
+                "orden": 5
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "nombre": "4.4.3. Probabilidad condicionada",
+            "ejercicios": [
+              {
+                "id": "4.4.3.1.js",
+                "titulo": "Sucesos independientes y probabilidad condicionada",
+                "ruta": "./ejercicios/4.4.3.1.js",
+                "puntos": 7,
+                "orden": 1
+              },
+              {
+                "id": "4.4.3.2.js",
+                "titulo": "Probabilidad de sucesos combinados y condicionada",
+                "ruta": "./ejercicios/4.4.3.2.js",
+                "puntos": 6,
+                "orden": 2
+              },
+              {
+                "id": "4.4.3.3.js",
+                "titulo": "Probabilidad condicionada, sucesos independientes y ecuación",
+                "ruta": "./ejercicios/4.4.3.3.js",
+                "puntos": 16,
+                "orden": 3
+              },
+              {
+                "id": "4.4.3.4.js",
+                "titulo": "Probabilidad total y condicionada en partidos de fútbol",
+                "ruta": "./ejercicios/4.4.3.4.js",
+                "puntos": 8,
+                "orden": 4
+              },
+              {
+                "id": "4.4.3.5.js",
+                "titulo": "Sucesos combinados, independencia y prob. condicionada",
+                "ruta": "./ejercicios/4.4.3.5.js",
+                "puntos": 15,
+                "orden": 5
+              },
+              {
+                "id": "4.4.3.6.js",
+                "titulo": "Tabla de contingencia, independencia y binomial",
+                "ruta": "./ejercicios/4.4.3.6.js",
+                "puntos": 17,
+                "orden": 6
+              }
+            ]
+          },
           {
             "id": 4,
             "nombre": "Diagramas de Venn y diagramas de árbol",
@@ -171,6 +2435,90 @@
                 "ruta": "./ejercicios/4.4.4.1.js",
                 "puntos": 19,
                 "orden": 1
+              },
+              {
+                "id": "4.4.4.2.js",
+                "titulo": "Diagrama de árbol y binomial en pruebas antidopaje",
+                "ruta": "./ejercicios/4.4.4.2.js",
+                "puntos": 17,
+                "orden": 2
+              },
+              {
+                "id": "4.4.4.3.js",
+                "titulo": "Diagrama de Venn y probabilidad en encuesta de transporte",
+                "ruta": "./ejercicios/4.4.4.3.js",
+                "puntos": 14,
+                "orden": 3
+              },
+              {
+                "id": "4.4.4.4.js",
+                "titulo": "Diagrama de Venn, conjuntos y probabilidad en descargas",
+                "ruta": "./ejercicios/4.4.4.4.js",
+                "puntos": 18,
+                "orden": 4
+              },
+              {
+                "id": "4.4.4.5.js",
+                "titulo": "Diagrama de Venn y probabilidad condicionada en excursiones",
+                "ruta": "./ejercicios/4.4.4.5.js",
+                "puntos": 12,
+                "orden": 5
+              },
+              {
+                "id": "4.4.4.6.js",
+                "titulo": "Diagrama de árbol y probabilidad condicional en prueba médica",
+                "ruta": "./ejercicios/4.4.4.6.js",
+                "puntos": 17,
+                "orden": 6
+              },
+              {
+                "id": "4.4.4.7.js",
+                "titulo": "Diagrama de árbol, probabilidad condicional y diagrama de Venn",
+                "ruta": "./ejercicios/4.4.4.7.js",
+                "puntos": 16,
+                "orden": 7
+              },
+              {
+                "id": "4.4.4.8.js",
+                "titulo": "Diagrama de árbol y probabilidad en concurso de televisión",
+                "ruta": "./ejercicios/4.4.4.8.js",
+                "puntos": 15,
+                "orden": 8
+              },
+              {
+                "id": "4.4.4.9.js",
+                "titulo": "Diagrama de Venn, conjuntos y probabilidad condicionada",
+                "ruta": "./ejercicios/4.4.4.9.js",
+                "puntos": 14,
+                "orden": 9
+              },
+              {
+                "id": "4.4.4.10.js",
+                "titulo": "Diagrama de Venn, probabilidad e independencia (Parque)",
+                "ruta": "./ejercicios/4.4.4.10.js",
+                "puntos": 12,
+                "orden": 10
+              },
+              {
+                "id": "4.4.4.11.js",
+                "titulo": "Sucesos independientes y diagrama de Venn",
+                "ruta": "./ejercicios/4.4.4.11.js",
+                "puntos": 7,
+                "orden": 11
+              },
+              {
+                "id": "4.4.4.12.js",
+                "titulo": "Diagrama de Venn y probabilidad de clases de arte y música",
+                "ruta": "./ejercicios/4.4.4.12.js",
+                "puntos": 6,
+                "orden": 12
+              },
+              {
+                "id": "4.4.4.13.js",
+                "titulo": "Probabilidad total con dos máquinas y porcentaje",
+                "ruta": "./ejercicios/4.4.4.13.js",
+                "puntos": 7,
+                "orden": 13
               }
             ]
           }
@@ -178,8 +2526,272 @@
       },
       {
         "id": 5,
-        "nombre": "Distribuciones de probabilidad",
+        "nombre": "4.5. Distribuciones de probabilidad",
         "secciones": [
+          {
+            "id": 1,
+            "nombre": "4.5.1. Variables aleatorias discretas y valor esperado",
+            "ejercicios": [
+              {
+                "id": "4.5.1.1.js",
+                "titulo": "Distribución discreta y valor esperado de X",
+                "ruta": "./ejercicios/4.5.1.1.js",
+                "puntos": 5,
+                "orden": 1
+              },
+              {
+                "id": "4.5.1.2.js",
+                "titulo": "Distribuciones discretas, binomial y condicionada",
+                "ruta": "./ejercicios/4.5.1.2.js",
+                "puntos": 15,
+                "orden": 2
+              },
+              {
+                "id": "4.5.1.3.js",
+                "titulo": "Variable aleatoria discreta y probabilidad condicionada",
+                "ruta": "./ejercicios/4.5.1.3.js",
+                "puntos": 8,
+                "orden": 3
+              },
+              {
+                "id": "4.5.1.4.js",
+                "titulo": "Variable aleatoria discreta y valor esperado en dado",
+                "ruta": "./ejercicios/4.5.1.4.js",
+                "puntos": 6,
+                "orden": 4
+              },
+              {
+                "id": "4.5.1.5.js",
+                "titulo": "Probabilidad con dados, distribución discreta y esperanza",
+                "ruta": "./ejercicios/4.5.1.5.js",
+                "puntos": 16,
+                "orden": 5
+              },
+              {
+                "id": "4.5.1.6.js",
+                "titulo": "Distribución discreta y extremos del valor esperado",
+                "ruta": "./ejercicios/4.5.1.6.js",
+                "puntos": 7,
+                "orden": 6
+              },
+              {
+                "id": "4.5.1.7.js",
+                "titulo": "Distribución discreta y maximización del valor esperado",
+                "ruta": "./ejercicios/4.5.1.7.js",
+                "puntos": 6,
+                "orden": 7
+              },
+              {
+                "id": "4.5.1.8.js",
+                "titulo": "Variable aleatoria discreta y valor esperado",
+                "ruta": "./ejercicios/4.5.1.8.js",
+                "puntos": 7,
+                "orden": 8
+              },
+              {
+                "id": "4.5.1.9.js",
+                "titulo": "Distribución binomial y variable discreta con esperanza",
+                "ruta": "./ejercicios/4.5.1.9.js",
+                "puntos": 17,
+                "orden": 9
+              },
+              {
+                "id": "4.5.1.10.js",
+                "titulo": "Variable aleatoria discreta, valor esperado y juego justo",
+                "ruta": "./ejercicios/4.5.1.10.js",
+                "puntos": 15,
+                "orden": 10
+              },
+              {
+                "id": "4.5.1.11.js",
+                "titulo": "Variable aleatoria discreta y valor esperado",
+                "ruta": "./ejercicios/4.5.1.11.js",
+                "puntos": 6,
+                "orden": 11
+              },
+              {
+                "id": "4.5.1.12.js",
+                "titulo": "Probabilidad sin reposición y valor esperado en juego",
+                "ruta": "./ejercicios/4.5.1.12.js",
+                "puntos": 15,
+                "orden": 12
+              },
+              {
+                "id": "4.5.1.13.js",
+                "titulo": "Distribución discreta polinómica y valor esperado",
+                "ruta": "./ejercicios/4.5.1.13.js",
+                "puntos": 5,
+                "orden": 13
+              },
+              {
+                "id": "4.5.1.14.js",
+                "titulo": "Distribución discreta polinómica y valor esperado",
+                "ruta": "./ejercicios/4.5.1.14.js",
+                "puntos": 5,
+                "orden": 14
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "nombre": "4.5.2. Distribución Binomial",
+            "ejercicios": [
+              {
+                "id": "4.5.2.1.js",
+                "titulo": "Distribución normal y binomial en lanzamiento de dardos",
+                "ruta": "./ejercicios/4.5.2.1.js",
+                "puntos": 14,
+                "orden": 1
+              },
+              {
+                "id": "4.5.2.2.js",
+                "titulo": "Distribución binomial y ganancia esperada en sobreventa",
+                "ruta": "./ejercicios/4.5.2.2.js",
+                "puntos": 15,
+                "orden": 2
+              },
+              {
+                "id": "4.5.2.3.js",
+                "titulo": "Diagrama de Venn, probabilidad condicional y binomial",
+                "ruta": "./ejercicios/4.5.2.3.js",
+                "puntos": 16,
+                "orden": 3
+              },
+              {
+                "id": "4.5.2.4.js",
+                "titulo": "Distribución binomial y prueba t en ensayo de remedio",
+                "ruta": "./ejercicios/4.5.2.4.js",
+                "puntos": 17,
+                "orden": 4
+              },
+              {
+                "id": "4.5.2.5.js",
+                "titulo": "Distribución binomial y varianza de extracciones",
+                "ruta": "./ejercicios/4.5.2.5.js",
+                "puntos": 6,
+                "orden": 5
+              },
+              {
+                "id": "4.5.2.6.js",
+                "titulo": "Distribución binomial: valor esperado y probabilidad",
+                "ruta": "./ejercicios/4.5.2.6.js",
+                "puntos": 6,
+                "orden": 6
+              },
+              {
+                "id": "4.5.2.7.js",
+                "titulo": "Variable aleatoria discreta, binomial y eventos combinados",
+                "ruta": "./ejercicios/4.5.2.7.js",
+                "puntos": 15,
+                "orden": 7
+              },
+              {
+                "id": "4.5.2.8.js",
+                "titulo": "Distribución normal, binomial y probabilidad condicionada",
+                "ruta": "./ejercicios/4.5.2.8.js",
+                "puntos": 15,
+                "orden": 8
+              },
+              {
+                "id": "4.5.2.9.js",
+                "titulo": "Diagrama de árbol y distribución binomial con dados",
+                "ruta": "./ejercicios/4.5.2.9.js",
+                "puntos": 12,
+                "orden": 9
+              },
+              {
+                "id": "4.5.2.10.js",
+                "titulo": "Distribución binomial: media y probabilidad en interruptores",
+                "ruta": "./ejercicios/4.5.2.10.js",
+                "puntos": 7,
+                "orden": 10
+              },
+              {
+                "id": "4.5.2.11.js",
+                "titulo": "Distribución binomial: valor esperado y probabilidad",
+                "ruta": "./ejercicios/4.5.2.11.js",
+                "puntos": 7,
+                "orden": 11
+              },
+              {
+                "id": "4.5.2.12.js",
+                "titulo": "Distribución binomial con moneda no equilibrada",
+                "ruta": "./ejercicios/4.5.2.12.js",
+                "puntos": 5,
+                "orden": 12
+              },
+              {
+                "id": "4.5.2.13.js",
+                "titulo": "Distribución binomial y esperanza en examen múltiple",
+                "ruta": "./ejercicios/4.5.2.13.js",
+                "puntos": 6,
+                "orden": 13
+              },
+              {
+                "id": "4.5.2.14.js",
+                "titulo": "Distribución binomial y parámetro p en juegos de azar",
+                "ruta": "./ejercicios/4.5.2.14.js",
+                "puntos": 7,
+                "orden": 14
+              },
+              {
+                "id": "4.5.2.15.js",
+                "titulo": "Probabilidad con dos dados y distribución binomial",
+                "ruta": "./ejercicios/4.5.2.15.js",
+                "puntos": 5,
+                "orden": 15
+              },
+              {
+                "id": "4.5.2.16.js",
+                "titulo": "Distribución binomial: valor esperado y probabilidades",
+                "ruta": "./ejercicios/4.5.2.16.js",
+                "puntos": 7,
+                "orden": 16
+              },
+              {
+                "id": "4.5.2.17.js",
+                "titulo": "Distribución discreta de dos dados y binomial",
+                "ruta": "./ejercicios/4.5.2.17.js",
+                "puntos": 12,
+                "orden": 17
+              },
+              {
+                "id": "4.5.2.18.js",
+                "titulo": "Distribución binomial y probabilidad en lanzamientos",
+                "ruta": "./ejercicios/4.5.2.18.js",
+                "puntos": 7,
+                "orden": 18
+              },
+              {
+                "id": "4.5.2.19.js",
+                "titulo": "Distribución binomial y probabilidad condicionada",
+                "ruta": "./ejercicios/4.5.2.19.js",
+                "puntos": 8,
+                "orden": 19
+              },
+              {
+                "id": "4.5.2.20.js",
+                "titulo": "Distribución binomial, valor esperado y condicionada",
+                "ruta": "./ejercicios/4.5.2.20.js",
+                "puntos": 15,
+                "orden": 20
+              },
+              {
+                "id": "4.5.2.21.js",
+                "titulo": "Probabilidad condicionada y distribución binomial",
+                "ruta": "./ejercicios/4.5.2.21.js",
+                "puntos": 14,
+                "orden": 21
+              },
+              {
+                "id": "4.5.2.22.js",
+                "titulo": "Distribución binomial y probabilidad condicionada",
+                "ruta": "./ejercicios/4.5.2.22.js",
+                "puntos": 7,
+                "orden": 22
+              }
+            ]
+          },
           {
             "id": 3,
             "nombre": "Distribución Normal",
@@ -190,6 +2802,429 @@
                 "ruta": "./ejercicios/4.5.3.1.js",
                 "puntos": 14,
                 "orden": 1
+              },
+              {
+                "id": "4.5.3.2.js",
+                "titulo": "Distribución normal, binomial y modelo lineal (Fred Express)",
+                "ruta": "./ejercicios/4.5.3.2.js",
+                "puntos": 15,
+                "orden": 2
+              },
+              {
+                "id": "4.5.3.3.js",
+                "titulo": "Distribución normal y normal inversa en control de velocidad",
+                "ruta": "./ejercicios/4.5.3.3.js",
+                "puntos": 11,
+                "orden": 3
+              },
+              {
+                "id": "4.5.3.4.js",
+                "titulo": "Distribución normal, valor esperado e inversa en cereales",
+                "ruta": "./ejercicios/4.5.3.4.js",
+                "puntos": 11,
+                "orden": 4
+              },
+              {
+                "id": "4.5.3.5.js",
+                "titulo": "Distribución normal y prueba chi-cuadrado en baloncesto",
+                "ruta": "./ejercicios/4.5.3.5.js",
+                "puntos": 14,
+                "orden": 5
+              },
+              {
+                "id": "4.5.3.6.js",
+                "titulo": "Distribución normal, simetría, inversa y valor esperado",
+                "ruta": "./ejercicios/4.5.3.6.js",
+                "puntos": 17,
+                "orden": 6
+              },
+              {
+                "id": "4.5.3.7.js",
+                "titulo": "Distribución normal, condicional y binomial en árboles",
+                "ruta": "./ejercicios/4.5.3.7.js",
+                "puntos": 14,
+                "orden": 7
+              },
+              {
+                "id": "4.5.3.8.js",
+                "titulo": "Distribución normal, desviación típica y Bayes con peces",
+                "ruta": "./ejercicios/4.5.3.8.js",
+                "puntos": 16,
+                "orden": 8
+              },
+              {
+                "id": "4.5.3.9.js",
+                "titulo": "Distribución normal, condicional y binomial en yogures",
+                "ruta": "./ejercicios/4.5.3.9.js",
+                "puntos": 16,
+                "orden": 9
+              },
+              {
+                "id": "4.5.3.10.js",
+                "titulo": "Distribución normal, condicional y binomial en clavos",
+                "ruta": "./ejercicios/4.5.3.10.js",
+                "puntos": 16,
+                "orden": 10
+              },
+              {
+                "id": "4.5.3.11.js",
+                "titulo": "Distribución normal y probabilidad condicionada",
+                "ruta": "./ejercicios/4.5.3.11.js",
+                "puntos": 14,
+                "orden": 11
+              },
+              {
+                "id": "4.5.3.12.js",
+                "titulo": "Distribución normal: probabilidades y valor inverso",
+                "ruta": "./ejercicios/4.5.3.12.js",
+                "puntos": 6,
+                "orden": 12
+              },
+              {
+                "id": "4.5.3.13.js",
+                "titulo": "Distribuciones normales independientes en competición",
+                "ruta": "./ejercicios/4.5.3.13.js",
+                "puntos": 6,
+                "orden": 13
+              },
+              {
+                "id": "4.5.3.14.js",
+                "titulo": "Distribución normal de pesos y prob. condicionada",
+                "ruta": "./ejercicios/4.5.3.14.js",
+                "puntos": 6,
+                "orden": 14
+              },
+              {
+                "id": "4.5.3.15.js",
+                "titulo": "Distribución normal, independencia y condicionada",
+                "ruta": "./ejercicios/4.5.3.15.js",
+                "puntos": 15,
+                "orden": 15
+              },
+              {
+                "id": "4.5.3.16.js",
+                "titulo": "Desviación típica e intervalo en distribución normal",
+                "ruta": "./ejercicios/4.5.3.16.js",
+                "puntos": 7,
+                "orden": 16
+              },
+              {
+                "id": "4.5.3.17.js",
+                "titulo": "Distribución normal, tipificación y binomial en naranjas",
+                "ruta": "./ejercicios/4.5.3.17.js",
+                "puntos": 17,
+                "orden": 17
+              },
+              {
+                "id": "4.5.3.18.js",
+                "titulo": "Distribución normal y binomial anidada en masas de manzanas",
+                "ruta": "./ejercicios/4.5.3.18.js",
+                "puntos": 17,
+                "orden": 18
+              },
+              {
+                "id": "4.5.3.19.js",
+                "titulo": "Distribución normal, probabilidad condicionada y binomial",
+                "ruta": "./ejercicios/4.5.3.19.js",
+                "puntos": 15,
+                "orden": 19
+              },
+              {
+                "id": "4.5.3.20.js",
+                "titulo": "Independencia, probabilidad condicionada y distribución normal",
+                "ruta": "./ejercicios/4.5.3.20.js",
+                "puntos": 14,
+                "orden": 20
+              },
+              {
+                "id": "4.5.3.21.js",
+                "titulo": "Distribución normal, sucesos independientes y valor esperado",
+                "ruta": "./ejercicios/4.5.3.21.js",
+                "puntos": 14,
+                "orden": 21
+              },
+              {
+                "id": "4.5.3.22.js",
+                "titulo": "Distribución normal, probabilidad e inversa en pesos",
+                "ruta": "./ejercicios/4.5.3.22.js",
+                "puntos": 13,
+                "orden": 22
+              },
+              {
+                "id": "4.5.3.23.js",
+                "titulo": "Distribución normal e inversa en altura de plantas",
+                "ruta": "./ejercicios/4.5.3.23.js",
+                "puntos": 7,
+                "orden": 23
+              },
+              {
+                "id": "4.5.3.24.js",
+                "titulo": "Distribución normal: desviación típica y simetría",
+                "ruta": "./ejercicios/4.5.3.24.js",
+                "puntos": 7,
+                "orden": 24
+              },
+              {
+                "id": "4.5.3.25.js",
+                "titulo": "Distribución normal: probabilidad y valor inverso",
+                "ruta": "./ejercicios/4.5.3.25.js",
+                "puntos": 6,
+                "orden": 25
+              },
+              {
+                "id": "4.5.3.26.js",
+                "titulo": "Distribución normal de tiempos de viaje y binomial",
+                "ruta": "./ejercicios/4.5.3.26.js",
+                "puntos": 13,
+                "orden": 26
+              },
+              {
+                "id": "4.5.3.27.js",
+                "titulo": "Distribución normal, tipificación y prob. condicionada",
+                "ruta": "./ejercicios/4.5.3.27.js",
+                "puntos": 15,
+                "orden": 27
+              },
+              {
+                "id": "4.5.3.28.js",
+                "titulo": "Distribución normal: probabilidad y cálculo inverso",
+                "ruta": "./ejercicios/4.5.3.28.js",
+                "puntos": 8,
+                "orden": 28
+              },
+              {
+                "id": "4.5.3.29.js",
+                "titulo": "Distribución normal: cálculo de probabilidad y sigma",
+                "ruta": "./ejercicios/4.5.3.29.js",
+                "puntos": 7,
+                "orden": 29
+              },
+              {
+                "id": "4.5.3.30.js",
+                "titulo": "Distribución binomial, normal e independencia en envases",
+                "ruta": "./ejercicios/4.5.3.30.js",
+                "puntos": 16,
+                "orden": 30
+              },
+              {
+                "id": "4.5.3.31.js",
+                "titulo": "Distribución normal de estaturas: prob. y valor k",
+                "ruta": "./ejercicios/4.5.3.31.js",
+                "puntos": 6,
+                "orden": 31
+              },
+              {
+                "id": "4.5.3.32.js",
+                "titulo": "Cálculo de media y desviación típica en normal",
+                "ruta": "./ejercicios/4.5.3.32.js",
+                "puntos": 8,
+                "orden": 32
+              },
+              {
+                "id": "4.5.3.33.js",
+                "titulo": "Rango intercuartílico en una distribución normal",
+                "ruta": "./ejercicios/4.5.3.33.js",
+                "puntos": 7,
+                "orden": 33
+              },
+              {
+                "id": "4.5.3.34.js",
+                "titulo": "Distribución normal: probabilidad directa e inversa",
+                "ruta": "./ejercicios/4.5.3.34.js",
+                "puntos": 6,
+                "orden": 34
+              },
+              {
+                "id": "4.5.3.35.js",
+                "titulo": "Distribución normal: probabilidad y cálculo de cota",
+                "ruta": "./ejercicios/4.5.3.35.js",
+                "puntos": 7,
+                "orden": 35
+              },
+              {
+                "id": "4.5.3.36.js",
+                "titulo": "Distribución normal, probabilidad condicionada y binomial",
+                "ruta": "./ejercicios/4.5.3.36.js",
+                "puntos": 15,
+                "orden": 36
+              },
+              {
+                "id": "4.5.3.37.js",
+                "titulo": "Distribución normal y probabilidad condicionada (azúcar)",
+                "ruta": "./ejercicios/4.5.3.37.js",
+                "puntos": 6,
+                "orden": 37
+              },
+              {
+                "id": "4.5.3.38.js",
+                "titulo": "Distribución normal inversa, condicional y ganancia",
+                "ruta": "./ejercicios/4.5.3.38.js",
+                "puntos": 16,
+                "orden": 38
+              },
+              {
+                "id": "4.5.3.39.js",
+                "titulo": "Distribución normal, binomial y probabilidad condicionada",
+                "ruta": "./ejercicios/4.5.3.39.js",
+                "puntos": 18,
+                "orden": 39
+              },
+              {
+                "id": "4.5.3.40.js",
+                "titulo": "Distribución normal, binomial y Bayes en magdalenas",
+                "ruta": "./ejercicios/4.5.3.40.js",
+                "puntos": 16,
+                "orden": 40
+              },
+              {
+                "id": "4.5.3.41.js",
+                "titulo": "Distribución normal inversa, condicional y binomial",
+                "ruta": "./ejercicios/4.5.3.41.js",
+                "puntos": 16,
+                "orden": 41
+              },
+              {
+                "id": "4.5.3.42.js",
+                "titulo": "Distribución normal y desviación típica desde el RIC",
+                "ruta": "./ejercicios/4.5.3.42.js",
+                "puntos": 5,
+                "orden": 42
+              },
+              {
+                "id": "4.5.3.43.js",
+                "titulo": "Distribución normal inversa y binomial en bolsas de arroz",
+                "ruta": "./ejercicios/4.5.3.43.js",
+                "puntos": 8,
+                "orden": 43
+              },
+              {
+                "id": "4.5.3.44.js",
+                "titulo": "Distribución normal, binomial y probabilidad condicionada",
+                "ruta": "./ejercicios/4.5.3.44.js",
+                "puntos": 16,
+                "orden": 44
+              },
+              {
+                "id": "4.5.3.45.js",
+                "titulo": "Distribución normal, binomial y probabilidad condicionada",
+                "ruta": "./ejercicios/4.5.3.45.js",
+                "puntos": 16,
+                "orden": 45
+              },
+              {
+                "id": "4.5.3.46.js",
+                "titulo": "Distribución normal y valores tipificados de desviación",
+                "ruta": "./ejercicios/4.5.3.46.js",
+                "puntos": 4,
+                "orden": 46
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "nombre": "4.6. Pruebas de hipótesis",
+        "secciones": [
+          {
+            "id": 3,
+            "nombre": "4.6.3. Prueba Chi-cuadrado de bondad de ajuste",
+            "ejercicios": [
+              {
+                "id": "4.6.3.1.js",
+                "titulo": "Distribución normal y prueba chi-cuadrado de frenado",
+                "ruta": "./ejercicios/4.6.3.1.js",
+                "puntos": 13,
+                "orden": 1
+              },
+              {
+                "id": "4.6.3.2.js",
+                "titulo": "Frecuencia acumulada y prueba chi-cuadrado en películas",
+                "ruta": "./ejercicios/4.6.3.2.js",
+                "puntos": 18,
+                "orden": 2
+              },
+              {
+                "id": "4.6.3.3.js",
+                "titulo": "Frecuencia acumulada y prueba chi-cuadrado en estaturas",
+                "ruta": "./ejercicios/4.6.3.3.js",
+                "puntos": 18,
+                "orden": 3
+              },
+              {
+                "id": "4.6.3.4.js",
+                "titulo": "Diagrama de árbol y prueba Chi-cuadrado (Interruptores)",
+                "ruta": "./ejercicios/4.6.3.4.js",
+                "puntos": 12,
+                "orden": 4
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "nombre": "4.6.4. Prueba Chi-cuadrado de independencia",
+            "ejercicios": [
+              {
+                "id": "4.6.4.1.js",
+                "titulo": "Probabilidad en tabla y prueba chi-cuadrado independencia",
+                "ruta": "./ejercicios/4.6.4.1.js",
+                "puntos": 16,
+                "orden": 1
+              },
+              {
+                "id": "4.6.4.2.js",
+                "titulo": "Probabilidad en tabla y prueba chi-cuadrado de independencia",
+                "ruta": "./ejercicios/4.6.4.2.js",
+                "puntos": 16,
+                "orden": 2
+              },
+              {
+                "id": "4.6.4.3.js",
+                "titulo": "Estadística descriptiva y prueba chi-cuadrado de independencia",
+                "ruta": "./ejercicios/4.6.4.3.js",
+                "puntos": 15,
+                "orden": 3
+              },
+              {
+                "id": "4.6.4.4.js",
+                "titulo": "Prueba chi-cuadrado de independencia y probabilidad en vuelos",
+                "ruta": "./ejercicios/4.6.4.4.js",
+                "puntos": 16,
+                "orden": 4
+              },
+              {
+                "id": "4.6.4.5.js",
+                "titulo": "Prueba chi-cuadrado de independencia y probabilidad en tabla",
+                "ruta": "./ejercicios/4.6.4.5.js",
+                "puntos": 15,
+                "orden": 5
+              },
+              {
+                "id": "4.6.4.6.js",
+                "titulo": "Estadística descriptiva y prueba chi-cuadrado (Mascotas)",
+                "ruta": "./ejercicios/4.6.4.6.js",
+                "puntos": 15,
+                "orden": 6
+              },
+              {
+                "id": "4.6.4.7.js",
+                "titulo": "Chi-cuadrado de independencia y probabilidad condicionada",
+                "ruta": "./ejercicios/4.6.4.7.js",
+                "puntos": 15,
+                "orden": 7
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "nombre": "4.6.5. Prueba t de Student para medias",
+            "ejercicios": [
+              {
+                "id": "4.6.5.1.js",
+                "titulo": "Prueba t de Student, muestreo y transformación lineal de notas",
+                "ruta": "./ejercicios/4.6.5.1.js",
+                "puntos": 13,
+                "orden": 1
               }
             ]
           }
@@ -199,12 +3234,155 @@
   },
   {
     "id": 5,
-    "nombre": "Análisis (Cálculo)",
+    "nombre": "5. Análisis (Cálculo)",
     "subtemas": [
       {
-        "id": 3,
-        "nombre": "Optimización",
+        "id": 2,
+        "nombre": "5.2. Cálculo diferencial",
         "secciones": [
+          {
+            "id": 2,
+            "nombre": "5.2.2. La derivada como gradiente y tasa de cambio instantánea",
+            "ejercicios": [
+              {
+                "id": "5.2.2.1.js",
+                "titulo": "Derivada, intervalos de crecimiento y gráfica de función cúbica",
+                "ruta": "./ejercicios/5.2.2.1.js",
+                "puntos": 16,
+                "orden": 1
+              },
+              {
+                "id": "5.2.2.2.js",
+                "titulo": "Interpretación gráfica de f'(x), f''(x), máximo e inflexión",
+                "ruta": "./ejercicios/5.2.2.2.js",
+                "puntos": 6,
+                "orden": 2
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "nombre": "5.2.3. Rectas tangentes y normales",
+            "ejercicios": [
+              {
+                "id": "5.2.3.1.js",
+                "titulo": "Derivada, recta tangente, puntos estacionarios y mínimo local",
+                "ruta": "./ejercicios/5.2.3.1.js",
+                "puntos": 16,
+                "orden": 1
+              },
+              {
+                "id": "5.2.3.2.js",
+                "titulo": "Extremos locales con derivadas y ecuación de la normal",
+                "ruta": "./ejercicios/5.2.3.2.js",
+                "puntos": 14,
+                "orden": 2
+              },
+              {
+                "id": "5.2.3.3.js",
+                "titulo": "Composición de funciones y recta tangente paralela",
+                "ruta": "./ejercicios/5.2.3.3.js",
+                "puntos": 7,
+                "orden": 3
+              },
+              {
+                "id": "5.2.3.4.js",
+                "titulo": "Parámetros de cuadrática usando punto y pendiente tangente",
+                "ruta": "./ejercicios/5.2.3.4.js",
+                "puntos": 7,
+                "orden": 4
+              },
+              {
+                "id": "5.2.3.5.js",
+                "titulo": "Función cúbica: raíz, pendiente y recta normal",
+                "ruta": "./ejercicios/5.2.3.5.js",
+                "puntos": 6,
+                "orden": 5
+              },
+              {
+                "id": "5.2.3.6.js",
+                "titulo": "Recta tangente, normal e intersección con parábola",
+                "ruta": "./ejercicios/5.2.3.6.js",
+                "puntos": 7,
+                "orden": 6
+              },
+              {
+                "id": "5.2.3.7.js",
+                "titulo": "Recta tangente, normal e intersección con parábola",
+                "ruta": "./ejercicios/5.2.3.7.js",
+                "puntos": 7,
+                "orden": 7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "nombre": "5.3. Optimización",
+        "secciones": [
+          {
+            "id": 1,
+            "nombre": "5.3.1. Puntos máximos y mínimos locales",
+            "ejercicios": [
+              {
+                "id": "5.3.1.1.js",
+                "titulo": "Derivada, extremos locales y soluciones de función cuártica",
+                "ruta": "./ejercicios/5.3.1.1.js",
+                "puntos": 16,
+                "orden": 1
+              },
+              {
+                "id": "5.3.1.2.js",
+                "titulo": "Derivada, puntos estacionarios y análisis de curva cúbica",
+                "ruta": "./ejercicios/5.3.1.2.js",
+                "puntos": 15,
+                "orden": 2
+              },
+              {
+                "id": "5.3.1.3.js",
+                "titulo": "Derivada, punto mínimo local y gráfica de función racional",
+                "ruta": "./ejercicios/5.3.1.3.js",
+                "puntos": 14,
+                "orden": 3
+              },
+              {
+                "id": "5.3.1.4.js",
+                "titulo": "Función cúbica, recta tangente, extremos locales y recorrido",
+                "ruta": "./ejercicios/5.3.1.4.js",
+                "puntos": 20,
+                "orden": 4
+              },
+              {
+                "id": "5.3.1.5.js",
+                "titulo": "Función cúbica: mínimo local, gráfica y tangente",
+                "ruta": "./ejercicios/5.3.1.5.js",
+                "puntos": 7,
+                "orden": 5
+              },
+              {
+                "id": "5.3.1.6.js",
+                "titulo": "Evaluación, ceros y mínimo local de función racional",
+                "ruta": "./ejercicios/5.3.1.6.js",
+                "puntos": 6,
+                "orden": 6
+              },
+              {
+                "id": "5.3.1.7.js",
+                "titulo": "Función cúbica: mínimo local y sistema de ecuaciones",
+                "ruta": "./ejercicios/5.3.1.7.js",
+                "puntos": 13,
+                "orden": 7
+              },
+              {
+                "id": "5.3.1.8.js",
+                "titulo": "Bosquejo de función con CPG y punto máximo local",
+                "ruta": "./ejercicios/5.3.1.8.js",
+                "puntos": 5,
+                "orden": 8
+              }
+            ]
+          },
           {
             "id": 2,
             "nombre": "Problemas de optimización en contexto",
@@ -215,6 +3393,289 @@
                 "ruta": "./ejercicios/5.3.2.1.js",
                 "puntos": 16,
                 "orden": 1
+              },
+              {
+                "id": "5.3.2.2.js",
+                "titulo": "Optimización del beneficio de una cafetería con derivadas",
+                "ruta": "./ejercicios/5.3.2.2.js",
+                "puntos": 15,
+                "orden": 2
+              },
+              {
+                "id": "5.3.2.3.js",
+                "titulo": "Optimización, integral definida y trapecio en un terreno",
+                "ruta": "./ejercicios/5.3.2.3.js",
+                "puntos": 17,
+                "orden": 3
+              },
+              {
+                "id": "5.3.2.4.js",
+                "titulo": "Optimización de costo de contenedor semicilíndrico",
+                "ruta": "./ejercicios/5.3.2.4.js",
+                "puntos": 17,
+                "orden": 4
+              },
+              {
+                "id": "5.3.2.5.js",
+                "titulo": "Optimización del área de un jardín rectangular",
+                "ruta": "./ejercicios/5.3.2.5.js",
+                "puntos": 16,
+                "orden": 5
+              },
+              {
+                "id": "5.3.2.6.js",
+                "titulo": "Optimización de ganancia en venta de fundas celulares",
+                "ruta": "./ejercicios/5.3.2.6.js",
+                "puntos": 19,
+                "orden": 6
+              },
+              {
+                "id": "5.3.2.7.js",
+                "titulo": "Optimización de ganancia en venta de tazas térmicas",
+                "ruta": "./ejercicios/5.3.2.7.js",
+                "puntos": 19,
+                "orden": 7
+              },
+              {
+                "id": "5.3.2.8.js",
+                "titulo": "Optimización de ganancia diaria con derivadas (Batidos)",
+                "ruta": "./ejercicios/5.3.2.8.js",
+                "puntos": 13,
+                "orden": 8
+              },
+              {
+                "id": "5.3.2.9.js",
+                "titulo": "Optimización del volumen de una bandeja con derivadas",
+                "ruta": "./ejercicios/5.3.2.9.js",
+                "puntos": 19,
+                "orden": 9
+              },
+              {
+                "id": "5.3.2.10.js",
+                "titulo": "Optimización del área superficial de un cilindro sin tapa",
+                "ruta": "./ejercicios/5.3.2.10.js",
+                "puntos": 17,
+                "orden": 10
+              },
+              {
+                "id": "5.3.2.11.js",
+                "titulo": "Volumen de cilindro con semiesfera y optimización de capacidad",
+                "ruta": "./ejercicios/5.3.2.11.js",
+                "puntos": 16,
+                "orden": 11
+              },
+              {
+                "id": "5.3.2.12.js",
+                "titulo": "Área superficial, volumen y optimización de bolso ortoédrico",
+                "ruta": "./ejercicios/5.3.2.12.js",
+                "puntos": 18,
+                "orden": 12
+              },
+              {
+                "id": "5.3.2.13.js",
+                "titulo": "Optimización de volumen de altavoz cilíndrico-esférico",
+                "ruta": "./ejercicios/5.3.2.13.js",
+                "puntos": 16,
+                "orden": 13
+              },
+              {
+                "id": "5.3.2.14.js",
+                "titulo": "Optimización del volumen de un cono y área superficial",
+                "ruta": "./ejercicios/5.3.2.14.js",
+                "puntos": 11,
+                "orden": 14
+              },
+              {
+                "id": "5.3.2.15.js",
+                "titulo": "Optimización del coste mínimo de cercado rectangular",
+                "ruta": "./ejercicios/5.3.2.15.js",
+                "puntos": 7,
+                "orden": 15
+              },
+              {
+                "id": "5.3.2.16.js",
+                "titulo": "Optimización de tiempo y costo en cruce de río",
+                "ruta": "./ejercicios/5.3.2.16.js",
+                "puntos": 14,
+                "orden": 16
+              },
+              {
+                "id": "5.3.2.17.js",
+                "titulo": "Pirámide 3D, volumen y optimización de ortoedro",
+                "ruta": "./ejercicios/5.3.2.17.js",
+                "puntos": 13,
+                "orden": 17
+              },
+              {
+                "id": "5.3.2.18.js",
+                "titulo": "Optimización de área superficial de cápsula con derivadas",
+                "ruta": "./ejercicios/5.3.2.18.js",
+                "puntos": 14,
+                "orden": 18
+              },
+              {
+                "id": "5.3.2.19.js",
+                "titulo": "Optimización de área superficial de cápsula con derivadas",
+                "ruta": "./ejercicios/5.3.2.19.js",
+                "puntos": 14,
+                "orden": 19
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "nombre": "5.4. Cálculo integral",
+        "secciones": [
+          {
+            "id": 1,
+            "nombre": "5.4.1. Antiderivadas de funciones de potencia",
+            "ejercicios": [
+              {
+                "id": "5.4.1.1.js",
+                "titulo": "Desplazamiento integrando función velocidad polinómica",
+                "ruta": "./ejercicios/5.4.1.1.js",
+                "puntos": 8,
+                "orden": 1
+              },
+              {
+                "id": "5.4.1.2.js",
+                "titulo": "Cinemática polinómica: aceleración, velocidad y distancia",
+                "ruta": "./ejercicios/5.4.1.2.js",
+                "puntos": 14,
+                "orden": 2
+              },
+              {
+                "id": "5.4.1.3.js",
+                "titulo": "Derivada e integral indefinida de función potencia",
+                "ruta": "./ejercicios/5.4.1.3.js",
+                "puntos": 6,
+                "orden": 3
+              },
+              {
+                "id": "5.4.1.4.js",
+                "titulo": "Antiderivada lineal y constante de integración",
+                "ruta": "./ejercicios/5.4.1.4.js",
+                "puntos": 6,
+                "orden": 4
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "nombre": "5.4.2. Integral definida",
+            "ejercicios": [
+              {
+                "id": "5.4.2.1.js",
+                "titulo": "Desplazamiento con integral definida de velocidad",
+                "ruta": "./ejercicios/5.4.2.1.js",
+                "puntos": 7,
+                "orden": 1
+              },
+              {
+                "id": "5.4.2.2.js",
+                "titulo": "Función a trozos e integrales de potencias",
+                "ruta": "./ejercicios/5.4.2.2.js",
+                "puntos": 14,
+                "orden": 2
+              },
+              {
+                "id": "5.4.2.3.js",
+                "titulo": "Cinemática con calculadora: distancia máxima y desplazamiento",
+                "ruta": "./ejercicios/5.4.2.3.js",
+                "puntos": 6,
+                "orden": 3
+              },
+              {
+                "id": "5.4.2.4.js",
+                "titulo": "Cinemática con calculadora: velocidad, aceleración y distancia",
+                "ruta": "./ejercicios/5.4.2.4.js",
+                "puntos": 15,
+                "orden": 4
+              },
+              {
+                "id": "5.4.2.5.js",
+                "titulo": "Cinemática con función exponencial usando calculadora",
+                "ruta": "./ejercicios/5.4.2.5.js",
+                "puntos": 7,
+                "orden": 5
+              },
+              {
+                "id": "5.4.2.6.js",
+                "titulo": "Gráfica de velocidad potencial y distancia por integral",
+                "ruta": "./ejercicios/5.4.2.6.js",
+                "puntos": 7,
+                "orden": 6
+              },
+              {
+                "id": "5.4.2.7.js",
+                "titulo": "Transformación cuadrática y distancia por integral",
+                "ruta": "./ejercicios/5.4.2.7.js",
+                "puntos": 7,
+                "orden": 7
+              },
+              {
+                "id": "5.4.2.8.js",
+                "titulo": "Cinemática polinómica: aceleración y desplazamiento",
+                "ruta": "./ejercicios/5.4.2.8.js",
+                "puntos": 6,
+                "orden": 8
+              },
+              {
+                "id": "5.4.2.9.js",
+                "titulo": "Cinemática con calculadora: reposo, aceleración y distancia",
+                "ruta": "./ejercicios/5.4.2.9.js",
+                "puntos": 7,
+                "orden": 9
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "nombre": "5.4.3. Área bajo la curva",
+            "ejercicios": [
+              {
+                "id": "5.4.3.1.js",
+                "titulo": "Altura máxima, regla del trapecio e integral en un túnel",
+                "ruta": "./ejercicios/5.4.3.1.js",
+                "puntos": 13,
+                "orden": 1
+              },
+              {
+                "id": "5.4.3.2.js",
+                "titulo": "Cinemática polinómica: velocidad, desplazamiento y distancia",
+                "ruta": "./ejercicios/5.4.3.2.js",
+                "puntos": 15,
+                "orden": 2
+              },
+              {
+                "id": "5.4.3.3.js",
+                "titulo": "Vértice de parábola y área encerrada entre dos curvas",
+                "ruta": "./ejercicios/5.4.3.3.js",
+                "puntos": 7,
+                "orden": 3
+              },
+              {
+                "id": "5.4.3.4.js",
+                "titulo": "Gráficas coseno y cuadrática, y área con calculadora",
+                "ruta": "./ejercicios/5.4.3.4.js",
+                "puntos": 15,
+                "orden": 4
+              },
+              {
+                "id": "5.4.3.5.js",
+                "titulo": "Parábola, transformaciones y área entre curvas",
+                "ruta": "./ejercicios/5.4.3.5.js",
+                "puntos": 15,
+                "orden": 5
+              },
+              {
+                "id": "5.4.3.6.js",
+                "titulo": "Máximo local, raíz y área bajo curva con calculadora",
+                "ruta": "./ejercicios/5.4.3.6.js",
+                "puntos": 6,
+                "orden": 6
               }
             ]
           }
@@ -234,6 +3695,20 @@
                 "ruta": "./ejercicios/5.5.1.1.js",
                 "puntos": 8,
                 "orden": 1
+              },
+              {
+                "id": "5.5.1.2.js",
+                "titulo": "Regla del trapecio, integral y error en aspa de hélice",
+                "ruta": "./ejercicios/5.5.1.2.js",
+                "puntos": 12,
+                "orden": 2
+              },
+              {
+                "id": "5.5.1.3.js",
+                "titulo": "Regla del trapecio, integral y error en ala de avión",
+                "ruta": "./ejercicios/5.5.1.3.js",
+                "puntos": 12,
+                "orden": 3
               }
             ]
           }

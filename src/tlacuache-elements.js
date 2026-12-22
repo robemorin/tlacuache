@@ -2,6 +2,10 @@
 // tlacuache-elements.js
 import * as tlacu from './tlacuache-modulo.mjs'
 
+if(!customElements.get('tlacuache-terminado')) {
+  customElements.define('tlacuache-terminado', class extends HTMLElement {});
+}
+
 export class tlacuache_cuartil extends HTMLElement {
     constructor() {
       super();
@@ -15,6 +19,7 @@ export class tlacuache_cuartil extends HTMLElement {
       this.color="black"
     }
     connectedCallback() {
+      if(this.querySelector('tlacuache-terminado') || this._terminado) return;
       if(this.Q==null){
         this.innerHTML=`<div><fieldset>
   <legend>tlacuache-cuartil:</legend>
@@ -89,7 +94,8 @@ return
               <line x1="${minSpace}" y1="${alto+minSpace}" x2="${ancho+minSpace}" y2="${alto+minSpace}" stroke="black" stroke-width="3" />
               ${whiskers}
               <text font-size="${0.09*alto}" text-anchor="middle" alignment-baseline="text-top"  x="${0.5*this.dim[1]}" y="${this.dim[0]-0.2*minSpace}" >${this.xlabel}</text>
-            </svg>`
+            </svg><tlacuache-terminado style="display:none;"></tlacuache-terminado>`
+   this._terminado = true
     }
   
     disconnectedCallback() {
@@ -144,6 +150,7 @@ class tlacuache_distNormal extends HTMLElement
 
     }
     connectedCallback() {
+      if(this.querySelector('tlacuache-terminado') || this._terminado) return;
       if(this.mean==null){
         this.innerHTML=`<div><fieldset>
           <legend>tlacuache-distribucion normal:</legend>
@@ -193,7 +200,8 @@ class tlacuache_distNormal extends HTMLElement
         <polyline points="${curva}"  style="fill:none;stroke:black;stroke-width:2" />
         <line x1="${minSpace.x}" x2="${minSpace.x+ancho}" y1="${minSpace.y+alto}" y2="${minSpace.y+alto}" stroke="black" stroke-width="2.5"/>
         ${stuffAfter}
-        </svg>`
+        </svg><tlacuache-terminado style="display:none;"></tlacuache-terminado>`
+      this._terminado = true
     }
     static get observedAttributes() {
       return ['mean','s','xmax','xmin','dim','xlabel', 'show_s','xtick','type'];
@@ -238,80 +246,207 @@ class tlacuache_Milimetrado extends HTMLElement
       super();
       // element created
       this.size = null
+      this.width = null
+      this.height = null
       this.cuadricula = [10,20]
+      this.rows = null
+      this.cols = null
       this.n = 5
       this.color = 'RGB(64, 64, 64)'
       this.stroke = .7
       this.stroke2 = .2
       this.bcolor= 'GhostWhite';
-
     }
-    connectedCallback() {
-      if(this.size==null){
-        this.innerHTML=`<div><fieldset>
-        
-          <legend>tlacuache-milimetrado:</legend>
-          <b>Sintaxis:</b><br><br>
-          <table>
-          <tr><td>size:</td></tr>
-          <tr><td></td><td>pixeles en y, pixeles en x</td></tr>
-          <tr><td>cuadricula:<br>
-          <tr><td></td><td>cuadros primarios en <i>x</i> y <i>y</i></td></tr>
-          <tr><td>n:<br>
-          <tr><td></td><td>número de subdivisiones secundarias</td></tr>
-          <tr><td>stroke:<br>
-          <tr><td></td><td>grosor línea principal</td></tr>
-          <tr><td>stroke2:<br>
-          <tr><td></td><td>grosor línea secundaria</td></tr>
-          <tr><td>color:<br>
-          <tr><td></td><td>color mallado</td></tr>
-          </table>
-          <br>
-          
 
-          <b>Ejemplos:</b><br/><br/>
-          &lt;tlacuache-milimetrado size="400,800" /&gt;<br/>
-          &lt;tlacuache-milimetrado size="300,720" cuadricula="5,12"  n="2" color = 'RGB(200, 64, 64)'
-  stroke = ".7" stroke2 = ".2"/&gt;
-          
-        </fieldset></div>`
+    _parseNumberPair(str) {
+      if(!str) return null
+      try {
+        const trimmed = str.trim()
+        if(trimmed.startsWith('[') && trimmed.endsWith(']')) {
+          return JSON.parse(trimmed)
+        }
+        if(trimmed.includes(',')) {
+          return trimmed.split(',').map(s => Number(s.trim()))
+        }
+        return eval(`[${trimmed}]`)
+      } catch(e) {
+        return null
+      }
+    }
+
+    connectedCallback() {
+      if(this.querySelector('tlacuache-terminado') || this._terminado) return;
+
+      // Resolver cuadricula con cols y rows
+      if(this.rows != null && this.cols != null) {
+        this.cuadricula = [this.rows, this.cols]
+      } else if(this.rows != null) {
+        this.cuadricula = [this.rows, this.cuadricula[1]]
+      } else if(this.cols != null) {
+        this.cuadricula = [this.cuadricula[0], this.cols]
+      }
+
+      const rowsCount = this.cuadricula[0]
+      const colsCount = this.cuadricula[1]
+
+      // Resolver width y height:
+      // Si solo se define uno, el otro se calcula automáticamente para que las celdas sean estrictamente cuadradas:
+      if(this.width != null && this.height == null && this.size == null) {
+        const step = this.width / colsCount
+        this.height = step * rowsCount
+        this.size = [this.height, this.width]
+      } else if(this.height != null && this.width == null && this.size == null) {
+        const step = this.height / rowsCount
+        this.width = step * colsCount
+        this.size = [this.height, this.width]
+      } else if(this.width != null && this.height != null) {
+        this.size = [this.height, this.width]
+      } else if(this.size != null) {
+        if(Array.isArray(this.size) && this.size.length >= 2) {
+          this.height = this.size[0]
+          this.width = this.size[1]
+        }
+      }
+
+      if(this.size==null){
+        this.innerHTML=`<div>
+  <fieldset style="font-family: sans-serif; border: 2px solid #444; padding: 15px; background-color: #f9f9f9; border-radius: 5px;">
+    <legend style="font-weight: bold; font-size: 1.2em; padding: 0 5px;">&lt;tlacuache-milimetrado&gt;</legend>
+
+    <p style="margin-top:0">Genera una cuadrícula de papel milimétrico con cuadrículas estrictamente cuadradas. Puedes declarar solo <code>width</code> o solo <code>height</code> y el otro se calcula de forma automática.</p>
+
+    <strong>Atributos Principales:</strong>
+    <table border="1" cellpadding="5" style="border-collapse: collapse; width: 100%; background: white; font-size: 0.9em; margin: 5px 0 15px 0;">
+      <tr style="background:#eee;">
+        <th style="text-align:left">Atributo</th>
+        <th style="text-align:left">Descripción y Ejemplo</th>
+      </tr>
+      <tr>
+        <td><b>width / height</b><br>(Alias: <code>size</code>)</td>
+        <td>Dimensiones en pixeles. Si declaras solo uno, el otro se calcula automáticamente.<br>Ej: <code>width="600"</code> o <code>height="400"</code></td>
+      </tr>
+      <tr>
+        <td><b>cols / rows</b><br>(Alias: <code>cuadricula</code> / <code>grid</code>)</td>
+        <td>Número de divisiones principales horizontales y verticales.<br>Ej: <code>cols="20" rows="10"</code> o <code>grid="10,20"</code></td>
+      </tr>
+      <tr>
+        <td><b>subdivisions</b><br>(Alias: <code>n</code>)</td>
+        <td>Cantidad de subdivisiones menores por cada cuadro mayor. Default: <code>5</code>.<br>Ej: <code>subdivisions="5"</code></td>
+      </tr>
+      <tr>
+        <td><b>color</b> / <b>stroke</b></td>
+        <td>Color de las líneas del mallado (nombres CSS o Hex). Default: <code>'RGB(64, 64, 64)'</code>.<br>Ej: <code>color="#2563eb"</code> o <code>color="crimson"</code></td>
+      </tr>
+      <tr>
+        <td><b>background</b><br>(Alias: <code>bcolor</code>)</td>
+        <td>Color de fondo del papel. Default: <code>'GhostWhite'</code>.<br>Ej: <code>background="#f8fafc"</code></td>
+      </tr>
+      <tr>
+        <td><b>stroke-width</b> / <b>sub-stroke-width</b><br>(Alias: <code>stroke</code> / <code>stroke2</code>)</td>
+        <td>Grosor de línea principal (Default: <code>0.7</code>) y secundaria (Default: <code>0.2</code>).<br>Ej: <code>stroke-width="1" sub-stroke-width="0.3"</code></td>
+      </tr>
+    </table>
+
+    <strong>Ejemplos de Uso:</strong>
+    <pre style="background: #333; color: #fff; padding: 10px; border-radius: 4px; overflow-x: auto; font-size: 0.85em;">
+&lt;!-- Cálculo automático: solo declaras width y el alto se ajusta a la proporción cuadrada --&gt;
+&lt;tlacuache-milimetrado width="600" cols="15" rows="10" subdivisions="5" color="#2563eb"&gt;
+&lt;/tlacuache-milimetrado&gt;
+
+&lt;!-- Ambos declarados: la cuadrícula se centra con celdas cuadradas máximas --&gt;
+&lt;tlacuache-milimetrado width="800" height="500" cols="20" rows="10"&gt;
+&lt;/tlacuache-milimetrado&gt;</pre>
+  </fieldset>
+</div>`
         return
       }
-      let step = Math.min(this.size[0]/this.cuadricula[0],this.size[1]/this.cuadricula[1])
+
+      // Tamaño de celda cuadrado estricto (máximo posible dentro del área disponible)
+      let step = Math.min(this.size[0]/rowsCount, this.size[1]/colsCount)
+      const gridW = step * colsCount
+      const gridH = step * rowsCount
+
+      // Centrar la cuadrícula dentro del contenedor SVG si sobra espacio (letterbox/pillarbox)
+      const offsetX = this.stroke + (this.size[1] - gridW) / 2
+      const offsetY = this.stroke + (this.size[0] - gridH) / 2
+
       let c = ''
-      for (let k=0;k<=this.cuadricula[0];++k) c += `<line style="stroke-width:${this.stroke};stroke:${this.color}" x1="0" x2="${step*this.cuadricula[1]}" y1="${step*k}" y2="${step*k}"/>`
-      for (let k=0;k<=this.cuadricula[1];++k) c += `<line style="stroke-width:${this.stroke};stroke:${this.color}" y1="0" y2="${step*this.cuadricula[0]}" x1="${step*k}" x2="${step*k}"/>`
-      step /= this.n
-      for (let k=0;k<=this.n*this.cuadricula[0];++k) c += `<line style="stroke-width:${this.stroke2};stroke:${this.color}" x1="0" x2="${this.n*step*this.cuadricula[1]}" y1="${step*k}" y2="${step*k}"/>`
-      for (let k=0;k<=this.n*this.cuadricula[1];++k) c += `<line style="stroke-width:${this.stroke2};stroke:${this.color}" y1="0" y2="${this.n*step*this.cuadricula[0]}" x1="${step*k}" x2="${step*k}"/>`
+      for (let k=0;k<=rowsCount;++k) c += `<line style="stroke-width:${this.stroke};stroke:${this.color}" x1="0" x2="${gridW}" y1="${step*k}" y2="${step*k}"/>`
+      for (let k=0;k<=colsCount;++k) c += `<line style="stroke-width:${this.stroke};stroke:${this.color}" y1="0" y2="${gridH}" x1="${step*k}" x2="${step*k}"/>`
+      
+      const subStep = step / this.n
+      const totalSubRows = this.n * rowsCount
+      const totalSubCols = this.n * colsCount
+
+      for (let k=0;k<=totalSubRows;++k) c += `<line style="stroke-width:${this.stroke2};stroke:${this.color}" x1="0" x2="${gridW}" y1="${subStep*k}" y2="${subStep*k}"/>`
+      for (let k=0;k<=totalSubCols;++k) c += `<line style="stroke-width:${this.stroke2};stroke:${this.color}" y1="0" y2="${gridH}" x1="${subStep*k}" x2="${subStep*k}"/>`
       
       this.innerHTML=`<svg height="${this.size[0]+2*this.stroke}" width="${this.size[1]+2*this.stroke}" style="background-color:${this.bcolor}">
-      <g transform="scale(1, 1) translate(${this.stroke},${this.stroke})">${c}</g>
-      </svg>`
+      <g transform="scale(1, 1) translate(${offsetX},${offsetY})">${c}</g>
+      </svg><tlacuache-terminado style="display:none;"></tlacuache-terminado>`
+      this._terminado = true
     }
   
     static get observedAttributes() {
-      return ['size','cuadricula','n','color'];
+      return [
+        'size', 'width', 'height',
+        'cuadricula', 'grid', 'cols', 'rows',
+        'n', 'subdivisions',
+        'color',
+        'stroke', 'stroke-width',
+        'stroke2', 'sub-stroke-width',
+        'background', 'bcolor'
+      ];
     }
   
     attributeChangedCallback(name, oldValue, newValue) {
-      
       switch(name){
+        case 'width':
+          this.width = Number(newValue)
+          if(this.height != null) this.size = [this.height, this.width]
+          break
+        case 'height':
+          this.height = Number(newValue)
+          if(this.width != null) this.size = [this.height, this.width]
+          break
         case 'size':
-            this.size = eval(`[${newValue}]`)
-            break
+          this.size = this._parseNumberPair(newValue) || eval(`[${newValue}]`)
+          if(Array.isArray(this.size) && this.size.length >= 2) {
+            this.height = this.size[0]
+            this.width = this.size[1]
+          }
+          break
+        case 'cols':
+          this.cols = Number(newValue)
+          if(this.rows != null) this.cuadricula = [this.rows, this.cols]
+          break
+        case 'rows':
+          this.rows = Number(newValue)
+          if(this.cols != null) this.cuadricula = [this.rows, this.cols]
+          break
+        case 'grid':
         case 'cuadricula':
-            this.cuadricula = eval(`[${newValue}]`)
-            break
+          this.cuadricula = this._parseNumberPair(newValue) || eval(`[${newValue}]`)
+          break
+        case 'subdivisions':
         case 'n':
-            this.n = eval(`${newValue}`)
-            break
+          this.n = eval(`${newValue}`)
+          break
+        case 'stroke-width':
         case 'stroke':
-            this.stroke = eval(`${newValue}`)
-            break
+          this.stroke = eval(`${newValue}`)
+          break
+        case 'sub-stroke-width':
+        case 'stroke2':
+          this.stroke2 = eval(`${newValue}`)
+          break
         case 'color':
-            this.color = newValue
-            break
+          this.color = newValue
+          break
+        case 'background':
+        case 'bcolor':
+          this.bcolor = newValue
+          break
       }
     }
 }
@@ -329,6 +464,7 @@ class tlacuache_renglon extends HTMLElement
 
     }
     connectedCallback() {
+      if(this.querySelector('tlacuache-terminado') || this._terminado) return;
       if(this.n==null){
         this.innerHTML=`<div><fieldset>
         
@@ -363,8 +499,9 @@ class tlacuache_renglon extends HTMLElement
       for (let k=0;k<this.n;++k){
         tabla += `<tr><td width="10%"></td><td style="border-bottom:1px solid ${this.color};"></td><td width="10%"></td></tr>`
       }
-      tabla += `</table>`
+      tabla += `</table><tlacuache-terminado style="display:none;"></tlacuache-terminado>`
       this.innerHTML=tabla
+      this._terminado = true
     }
   
     static get observedAttributes() {
@@ -859,9 +996,6 @@ class tlacuache_ejes extends HTMLElement
     }
 }
 customElements.define('tlacuache-ejes',tlacuache_ejes)
-if(!customElements.get('tlacuache-terminado')) {
-  customElements.define('tlacuache-terminado', class extends HTMLElement {});
-}
 
 class tlacuache_histograma extends HTMLElement {
   constructor() {
@@ -874,6 +1008,7 @@ class tlacuache_histograma extends HTMLElement {
     this.lineWidth=1
   }
   connectedCallback(){
+    if(this.querySelector('tlacuache-terminado') || this._terminado) return;
     function barra(mc,step,h,lcolor,color,lw){
       const x = [mc-0.5*step,mc+0.5*step,mc+0.5*step,mc-0.5*step,mc-0.5*step]
       const y = [0,0,h,h,0]
@@ -960,6 +1095,8 @@ class tlacuache_histograma extends HTMLElement {
       contenido += barra(this.mc+k*this.paso,this.paso,this.f[k],this.linecolor,this.color,this.lineWidth)
     }
     svg.innerHTML +=contenido
+    this.appendChild(document.createElement('tlacuache-terminado'))
+    this._terminado = true
   }
   static get observedAttributes() {
     return ['inicio','paso','frecuencias','fill','stroke','lineWidth'];
@@ -1055,6 +1192,7 @@ class tlacuache_plot extends HTMLElement {
   }
 
   connectedCallback(){
+    if(this.querySelector('tlacuache-terminado') || this._terminado) return;
     // Si no tiene función 'f'/'fn', ni pares de puntos 'points', ni 'x' e 'y', mostramos la ayuda interactiva
     if(this.f == null && this.points == null && (this.x == null || this.y == null)) {
       this.innerHTML = `<div>
@@ -1225,6 +1363,8 @@ class tlacuache_plot extends HTMLElement {
       contenido += coor2f(parsedFn,this.n,this.color,this.lineWidth*escala*0.5,this.mark,this.strokeStyle,this.fill)
     }
     svg.innerHTML +=contenido
+    this.appendChild(document.createElement('tlacuache-terminado'))
+    this._terminado = true
   }
 
   static get observedAttributes() {
@@ -1299,6 +1439,7 @@ class tlacuache_venn extends HTMLElement {
     this.sets=["A","B","C"]
   }
   connectedCallback() {
+    if(this.querySelector('tlacuache-terminado') || this._terminado) return;
     if(this.width==null){
       this.innerHTML=`<div>
   <fieldset style="font-family: sans-serif; border: 2px solid #444; padding: 15px; background-color: #f9f9f9; border-radius: 5px;">
@@ -1465,7 +1606,8 @@ class tlacuache_venn extends HTMLElement {
         else if(this.S8.includes("$$")) S +=`<foreignObject x="${ancho*(0.5-.15/2)}" y="${alto*.7}" width="${ancho*.15}" height="${ancho*.20}" >    <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Times; font-size:${this.S8.includes('\\frac')?ancho*0.045:ancho*0.09};text-align: rigth;width: fit-content;">${this.S8}</div></foreignObject>`
       }
     }
-    this.innerHTML = S + `</svg>`
+    this.innerHTML = S + `</svg><tlacuache-terminado style="display:none;"></tlacuache-terminado>`
+    this._terminado = true
   }
 
   disconnectedCallback() {
@@ -1531,6 +1673,7 @@ class tlacuache_poligonoFA extends HTMLElement {
     this.lineWidth=1
   }
   connectedCallback(){
+    if(this.querySelector('tlacuache-terminado') || this._terminado) return;
     function coor2P(xs,ys,size,color,lw,n=100){
       let x = eval(`[${xs}]`)
       let y = eval(`[${ys}]`)
@@ -1564,6 +1707,8 @@ class tlacuache_poligonoFA extends HTMLElement {
     let contenido = coor2P(this.x,this.y,escala,this.color,this.lineWidth*escala*0.5)
     
     svg.innerHTML +=contenido
+    this.appendChild(document.createElement('tlacuache-terminado'))
+    this._terminado = true
   }
   static get observedAttributes() {
     return ['x','y','color','n','lineWidth']

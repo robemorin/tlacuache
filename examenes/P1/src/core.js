@@ -139,42 +139,63 @@ async function cargarTemario() {
 function renderizarMenu(datos, contenedor) {
     contenedor.innerHTML = '';
 
+    const activarAcordeon = (detalle, selectorHermanos) => {
+        detalle.addEventListener('toggle', () => {
+            if (!detalle.open) return;
+            const padre = detalle.parentElement;
+            if (!padre) return;
+            padre.querySelectorAll(`:scope > ${selectorHermanos}[open]`).forEach(otro => {
+                if (otro !== detalle) otro.open = false;
+            });
+        });
+    };
+
     datos.forEach(tema => {
+        const totalTema = tema.subtemas.reduce((acc, s) =>
+            acc + s.secciones.reduce((a2, sec) => a2 + sec.ejercicios.length, 0), 0);
+
         // NIVEL 1: TEMA (Details Principal)
         const detalleTema = document.createElement('details');
-        detalleTema.open = false; // Temas abiertos por defecto
+        detalleTema.open = false;
         detalleTema.className = 'nivel-tema';
+        activarAcordeon(detalleTema, 'details.nivel-tema');
+
         const resumenTema = document.createElement('summary');
-        resumenTema.textContent = tema.nombre;
+        resumenTema.innerHTML = `<span class="summary-titulo">${tema.nombre}</span><span class="badge-count">${totalTema}</span>`;
         detalleTema.appendChild(resumenTema);
 
         const listaSubtemas = document.createElement('div');
         listaSubtemas.className = 'contenedor-subtemas';
 
         tema.subtemas.forEach(sub => {
+            const totalSub = sub.secciones.reduce((acc, sec) => acc + sec.ejercicios.length, 0);
+
             // NIVEL 2: SUBTEMA (Details Anidado)
-            // Usamos details aquí para colapsar subtemas si hay muchos
             const detalleSub = document.createElement('details');
             detalleSub.open = false;
             detalleSub.className = 'nivel-subtema';
+            activarAcordeon(detalleSub, 'details.nivel-subtema');
 
             const resumenSub = document.createElement('summary');
-            resumenSub.textContent = sub.nombre;
-            // Estilo diferenciado para subtema
-            resumenSub.style.fontSize = "0.95rem";
-            resumenSub.style.color = "#444";
-
+            resumenSub.innerHTML = `<span class="summary-titulo">${sub.nombre}</span><span class="badge-count">${totalSub}</span>`;
             detalleSub.appendChild(resumenSub);
 
             const listaSecciones = document.createElement('div');
             listaSecciones.className = 'contenedor-secciones';
 
             sub.secciones.forEach(sec => {
-                // NIVEL 3: SECCIÓN (Fieldset)
-                const fieldset = document.createElement('fieldset');
-                const legend = document.createElement('legend');
-                legend.textContent = sec.nombre;
-                fieldset.appendChild(legend);
+                // NIVEL 3: SECCIÓN (Details Anidado - colapsable)
+                const detalleSec = document.createElement('details');
+                detalleSec.open = false;
+                detalleSec.className = 'nivel-seccion';
+                activarAcordeon(detalleSec, 'details.nivel-seccion');
+
+                const resumenSec = document.createElement('summary');
+                resumenSec.innerHTML = `<span class="summary-titulo">${sec.nombre}</span><span class="badge-count">${sec.ejercicios.length}</span>`;
+                detalleSec.appendChild(resumenSec);
+
+                const listaEjercicios = document.createElement('div');
+                listaEjercicios.className = 'contenedor-ejercicios';
 
                 sec.ejercicios.forEach(ej => {
                     // NIVEL 4: EJERCICIO (Input)
@@ -197,10 +218,11 @@ function renderizarMenu(datos, contenedor) {
                                data-puntos="${ej.puntos}">
                         <span>${ej.titulo}</span>
                     `;
-                    fieldset.appendChild(label);
+                    listaEjercicios.appendChild(label);
                 });
 
-                listaSecciones.appendChild(fieldset);
+                detalleSec.appendChild(listaEjercicios);
+                listaSecciones.appendChild(detalleSec);
             });
 
             detalleSub.appendChild(listaSecciones);
@@ -266,9 +288,16 @@ window.generarExamen = async function () {
 
             // Formato del puntaje (Ej: [6 puntos])
             const labelPuntos = `[Puntos del ejercicio ${input.dataset.puntos}]`;
+            const nombreArchivo = ruta.split('/').pop();
+            const tituloEj = (modulo.metadata && modulo.metadata.titulo) ? modulo.metadata.titulo : '';
+            const trazaEj = (modulo.metadata && modulo.metadata.traza) ? ` &nbsp;|&nbsp; <code>${modulo.metadata.traza}</code>` : '';
 
             htmlPreguntas += `
                 <article class="pregunta-wrapper">
+                    <div class="no-print" style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:4px; padding:4px 10px; margin-bottom:8px; font-family:Arial,sans-serif; font-size:0.78rem; color:#334155; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                        <span><strong>${tituloEj}</strong></span>
+                        <span><code>${nombreArchivo}</code>${trazaEj}</span>
+                    </div>
                     <aside class="info-pregunta">
                         ${labelPuntos}
                     </aside>
