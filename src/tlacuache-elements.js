@@ -1829,6 +1829,312 @@ export class tlacuache_tabla extends HTMLElement
 
 
   
+class tlacuache_arbol extends HTMLElement {
+  constructor() {
+    super();
+    this.width = 500;
+    this.height = 300;
+    this.size = null;
+    this.data = null;
+    this.fontSize = 16;
+    this.color = 'black';
+    this.ramaColor = null;
+    this.nodoColor = null;
+    this.hojaColor = null;
+    this.strokeWidth = 1.5;
+    this.bcolor = 'GhostWhite';
+  }
+
+  _parseNumberPair(str) {
+    if (!str) return null;
+    try {
+      const trimmed = str.trim();
+      if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+        return JSON.parse(trimmed);
+      }
+      if (trimmed.includes(',')) {
+        return trimmed.split(',').map(s => Number(s.trim()));
+      }
+      return eval(`[${trimmed}]`);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  _parseFraction(text) {
+    if (typeof text !== 'string') return null;
+    const trimmed = text.trim();
+    // Soporta \frac{a}{b}
+    const latexMatch = trimmed.match(/^\\frac\{([^}]+)\}\{([^}]+)\}$/);
+    if (latexMatch) {
+      return { num: latexMatch[1].trim(), den: latexMatch[2].trim() };
+    }
+    // Soporta a/b simple
+    const slashMatch = trimmed.match(/^([^\s/]+)\s*\/\s*([^\s/]+)$/);
+    if (slashMatch) {
+      return { num: slashMatch[1].trim(), den: slashMatch[2].trim() };
+    }
+    return null;
+  }
+
+  _escapeXml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  connectedCallback() {
+    if (this.querySelector('tlacuache-terminado') || this._terminado) return;
+
+    if (this.size != null && Array.isArray(this.size) && this.size.length >= 2) {
+      this.height = this.size[0];
+      this.width = this.size[1];
+    }
+
+    if (this.data == null) {
+      this.innerHTML = `<div>
+  <fieldset style="font-family: sans-serif; border: 2px solid #444; padding: 15px; background-color: #f9f9f9; border-radius: 5px;">
+    <legend style="font-weight: bold; font-size: 1.2em; padding: 0 5px;">&lt;tlacuache-arbol&gt;</legend>
+    <p style="margin-top:0">Dibuja un diagrama de árbol horizontal (de izquierda a derecha) a partir de una estructura JSON.</p>
+    <strong>Atributos Principales:</strong>
+    <table border="1" cellpadding="5" style="border-collapse: collapse; width: 100%; background: white; font-size: 0.9em; margin: 5px 0 15px 0;">
+      <tr style="background:#eee;">
+        <th style="text-align:left">Atributo</th>
+        <th style="text-align:left">Descripción y Ejemplo</th>
+      </tr>
+      <tr>
+        <td><b>data</b></td>
+        <td>(Requerido) Árbol en formato JSON. Cada nodo acepta <code>label</code>, <code>rama</code>, <code>color</code>, <code>ramaColor</code>, <code>lineColor</code>, <code>fontSize</code>, <code>fontWeight</code> y <code>children</code>.</td>
+      </tr>
+      <tr>
+        <td><b>width / height</b> (o <b>size</b>)</td>
+        <td>Dimensiones en pixeles. Default: <code>width="500" height="300"</code>.</td>
+      </tr>
+      <tr>
+        <td><b>color / rama-color / nodo-color / hoja-color</b></td>
+        <td>Colores globales para líneas, texto de ramas, nodos internos y hojas.</td>
+      </tr>
+      <tr>
+        <td><b>font-size / stroke-width / background</b></td>
+        <td>Tamaño de texto (Default: <code>16</code>), grosor de rama (Default: <code>1.5</code>) y color de fondo (Default: <code>GhostWhite</code>).</td>
+      </tr>
+    </table>
+    <strong>Ejemplo de Uso:</strong>
+    <pre style="background: #333; color: #fff; padding: 10px; border-radius: 4px; overflow-x: auto; font-size: 0.85em;">
+&lt;tlacuache-arbol width="500" height="260" data='{
+  "label": "",
+  "children": [
+    {
+      "rama": "0.6", "label": "A",
+      "children": [
+        { "rama": "0.5", "label": "B" },
+        { "rama": "0.5", "label": "B&#39;" }
+      ]
+    },
+    {
+      "rama": "0.4", "label": "A&#39;",
+      "children": [
+        { "rama": "0.3", "label": "B" },
+        { "rama": "0.7", "label": "B&#39;" }
+      ]
+    }
+  ]
+}'&gt;&lt;/tlacuache-arbol&gt;</pre>
+  </fieldset>
+</div>`;
+      return;
+    }
+
+    // Construir árbol interno con métricas
+    let maxDepth = 0;
+    let leafCount = 0;
+
+    const buildNode = (raw, depth) => {
+      if (depth > maxDepth) maxDepth = depth;
+      const childrenRaw = Array.isArray(raw.children) ? raw.children : [];
+      const isLeaf = childrenRaw.length === 0;
+      const node = {
+        label: raw.label != null ? String(raw.label) : '',
+        rama: raw.rama != null ? String(raw.rama) : '',
+        color: raw.color || null,
+        ramaColor: raw.ramaColor || null,
+        lineColor: raw.lineColor || null,
+        fontSize: raw.fontSize != null ? Number(raw.fontSize) : this.fontSize,
+        fontWeight: raw.fontWeight || 'normal',
+        depth,
+        isLeaf,
+        children: [],
+        x: 0,
+        y: 0
+      };
+      if (isLeaf) {
+        leafCount++;
+      } else {
+        node.children = childrenRaw.map(c => buildNode(c, depth + 1));
+      }
+      return node;
+    };
+
+    const root = buildNode(this.data, 0);
+
+    // Calcular márgenes y coordenadas
+    const padY = Math.max(28, this.fontSize * 1.8);
+    const padLeft = root.label ? Math.max(36, root.label.length * this.fontSize * 0.6 + 16) : 20;
+    const padRight = Math.max(50, this.fontSize * 3.5);
+    const stepX = maxDepth > 0 ? (this.width - padLeft - padRight) / maxDepth : 0;
+    const stepY = leafCount > 1 ? (this.height - 2 * padY) / (leafCount - 1) : 0;
+
+    let leafIndex = 0;
+    const assignCoords = (node) => {
+      node.x = padLeft + node.depth * stepX;
+      if (node.isLeaf) {
+        node.y = leafCount === 1 ? this.height / 2 : padY + leafIndex * stepY;
+        leafIndex++;
+      } else {
+        node.children.forEach(assignCoords);
+        const firstY = node.children[0].y;
+        const lastY = node.children[node.children.length - 1].y;
+        node.y = (firstY + lastY) / 2;
+      }
+    };
+    assignCoords(root);
+
+    const bgFill = (this.bcolor && this.bcolor !== 'none' && this.bcolor !== 'transparent') ? this.bcolor : 'white';
+    let linesSvg = '';
+    let branchLabelsSvg = '';
+    let nodesSvg = '';
+
+    const estimateHalfWidth = (text, fSize) => {
+      if (!text) return 0;
+      return Math.max(fSize * 0.45, text.length * fSize * 0.34);
+    };
+
+    const renderTree = (node) => {
+      // Dibujar nodo actual
+      if (node.label) {
+        const defaultColor = node.isLeaf ? (this.hojaColor || this.color) : (this.nodoColor || this.color);
+        const textColor = node.color || defaultColor;
+        const anchor = node.isLeaf ? 'start' : 'middle';
+        nodesSvg += `<text x="${node.x}" y="${node.y}" text-anchor="${anchor}" dominant-baseline="central" font-size="${node.fontSize}" font-weight="${node.fontWeight}" fill="${textColor}" font-family="sans-serif">${this._escapeXml(node.label)}</text>`;
+      }
+
+      // Dibujar ramas hacia los hijos
+      const parentOffset = node.label ? estimateHalfWidth(node.label, node.fontSize) + 6 : 0;
+
+      for (const child of node.children) {
+        const childOffset = child.label
+          ? (child.isLeaf ? 6 : estimateHalfWidth(child.label, child.fontSize) + 6)
+          : 0;
+
+        const x1 = node.x + parentOffset;
+        const y1 = node.y;
+        const x2 = child.x - childOffset;
+        const y2 = child.y;
+
+        const lineColor = child.lineColor || this.color;
+        linesSvg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${lineColor}" stroke-width="${this.strokeWidth}" />`;
+
+        // Texto de la rama con middle-anchor
+        if (child.rama) {
+          const mx = (x1 + x2) / 2;
+          const my = (y1 + y2) / 2;
+          const rColor = child.ramaColor || this.ramaColor || this.color;
+          const rSize = Math.max(11, child.fontSize * 0.85);
+          const frac = this._parseFraction(child.rama);
+
+          if (frac) {
+            const fSize = Math.max(10, rSize * 0.85);
+            const maxChars = Math.max(frac.num.length, frac.den.length);
+            const barHalf = Math.max(8, maxChars * fSize * 0.36 + 3);
+            const boxW = barHalf * 2 + 6;
+            const boxH = fSize * 2.3 + 4;
+            branchLabelsSvg += `<rect x="${mx - boxW / 2}" y="${my - boxH / 2}" width="${boxW}" height="${boxH}" rx="3" fill="${bgFill}" />`;
+            branchLabelsSvg += `<text x="${mx}" y="${my - 2.5}" text-anchor="middle" dominant-baseline="auto" font-size="${fSize}" fill="${rColor}" font-family="sans-serif">${this._escapeXml(frac.num)}</text>`;
+            branchLabelsSvg += `<line x1="${mx - barHalf}" y1="${my}" x2="${mx + barHalf}" y2="${my}" stroke="${rColor}" stroke-width="1" />`;
+            branchLabelsSvg += `<text x="${mx}" y="${my + 3}" text-anchor="middle" dominant-baseline="hanging" font-size="${fSize}" fill="${rColor}" font-family="sans-serif">${this._escapeXml(frac.den)}</text>`;
+          } else {
+            const boxW = Math.max(20, child.rama.length * rSize * 0.62 + 8);
+            const boxH = rSize * 1.25;
+            branchLabelsSvg += `<rect x="${mx - boxW / 2}" y="${my - boxH / 2}" width="${boxW}" height="${boxH}" rx="3" fill="${bgFill}" />`;
+            branchLabelsSvg += `<text x="${mx}" y="${my}" text-anchor="middle" dominant-baseline="central" font-size="${rSize}" fill="${rColor}" font-family="sans-serif">${this._escapeXml(child.rama)}</text>`;
+          }
+        }
+
+        renderTree(child);
+      }
+    };
+
+    renderTree(root);
+
+    this.innerHTML = `<svg width="${this.width}" height="${this.height}" style="background-color: ${this.bcolor}" xmlns="http://www.w3.org/2000/svg">
+      ${linesSvg}
+      ${branchLabelsSvg}
+      ${nodesSvg}
+    </svg><tlacuache-terminado style="display:none;"></tlacuache-terminado>`;
+    this._terminado = true;
+  }
+
+  static get observedAttributes() {
+    return [
+      'width', 'height', 'size', 'data',
+      'font-size', 'color', 'rama-color', 'nodo-color', 'hoja-color',
+      'stroke-width', 'background', 'bcolor'
+    ];
+  }
+
+  attributeChangedCallback(name, oldValue, newValue) {
+    switch (name) {
+      case 'width':
+        this.width = Number(newValue);
+        break;
+      case 'height':
+        this.height = Number(newValue);
+        break;
+      case 'size':
+        this.size = this._parseNumberPair(newValue);
+        if (Array.isArray(this.size) && this.size.length >= 2) {
+          this.height = this.size[0];
+          this.width = this.size[1];
+        }
+        break;
+      case 'data':
+        try {
+          this.data = JSON.parse(newValue);
+        } catch (e) {
+          console.error('Error al parsear JSON en <tlacuache-arbol>:', e);
+          this.data = null;
+        }
+        break;
+      case 'font-size':
+        this.fontSize = Number(newValue);
+        break;
+      case 'color':
+        this.color = newValue;
+        break;
+      case 'rama-color':
+        this.ramaColor = newValue;
+        break;
+      case 'nodo-color':
+        this.nodoColor = newValue;
+        break;
+      case 'hoja-color':
+        this.hojaColor = newValue;
+        break;
+      case 'stroke-width':
+        this.strokeWidth = Number(newValue);
+        break;
+      case 'background':
+      case 'bcolor':
+        this.bcolor = newValue;
+        break;
+    }
+  }
+}
+customElements.define('tlacuache-arbol', tlacuache_arbol);
+
+
 function processMath(element) {
   if (window.MathJax) {
     MathJax.typesetPromise([element]).catch((err) => {
