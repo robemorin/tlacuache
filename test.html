@@ -72,7 +72,31 @@
 </head>
 
 <body>
+<script type="module">
+    import * as tlacu from './src/tlacuache-modulo.mjs';
+     const ex12 = tlacu.stat['1varStat']([3, 12, 8, 15, 7]);
+    console.log('Ejemplo 12 (datos sueltos):', ex12);
 
+    // 2. Ejemplo 13 del libro (p. 341): datos agrupados (marcas de clase y frecuencias)
+    // Esperado TI-84: n = 80, mean = 59.75, sumX = 4780, sumX2 = 308200, sigma ≈ 16.8059, sx ≈ 16.9119
+    const marcas = [4.5, 14.5, 24.5, 34.5, 44.5, 54.5, 64.5, 74.5, 84.5, 94.5];
+    const frec   = [1, 1, 2, 4, 11, 16, 24, 13, 6, 2];
+    const ex13 = tlacu.stat['1varStat'](marcas, frec);
+    console.log('Ejemplo 13 (datos agrupados):', ex13);
+
+    // 3. Ejemplo 9 del libro (p. 327): detección de outliers
+    // Esperado: min = 1, max = 16, outliers = [1, 16]
+    const ex9 = tlacu.stat['1varStat']([3, 7, 8, 8, 5, 9, 10, 12, 14, 7, 1, 3, 8, 16, 8, 6, 9, 10, 13, 7]);
+    console.log('Ejemplo 9 (outliers):', {
+      q1: ex9.q1, median: ex9.median, q3: ex9.q3, iqr: ex9.iqr,
+      lowerFence: ex9.lowerFence, upperFence: ex9.upperFence, outliers: ex9.outliers
+    });
+
+    // 4. Prueba del bug corregido (k = 0) en medTendenciaCentral
+    // Esperado: median = 1, mode = [1]
+    const pruebaK0 = tlacu.stat.medTendenciaCentral([1, 2, 3], [10, 2, 1]);
+    console.log('medTendenciaCentral (k=0):', pruebaK0);
+</script>
 
  <tlacuache-cuartil q="[27,68,80,94,100],[50,91,95,100,100]" lim="0,105" d="10" dd="2" color="blue" dim="280,600" xlabel='eje x' ></tlacuache-cuartil>
     <script type="module">

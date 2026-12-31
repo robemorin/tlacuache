@@ -1,4 +1,15 @@
 // tlacuache-modulo.js
+/*
+ * NOTA DE USO — Estadística 1-Var y 2-Var (convención de dos capas):
+ * - Funciones de DATOS (devuelven un objeto con los resultados numéricos):
+ *     tlacu.stat['1varStat'](x, frecuencia = [])
+ *     tlacu.stat['2varStat'](x, y)
+ * - Funciones de PANTALLA (devuelven la tabla HTML estilo calculadora TI-84):
+ *     tlacu.stat.calc_1varStat(x, frecuencia = [])
+ *     tlacu.stat.calc_2varStat(x, y)
+ * Compatibilidad: el código existente que llama a `calc_2varStat(x, y)` sigue
+ * funcionando exactamente igual sin necesidad de cambios.
+ */
 import jStat from "https://cdn.jsdelivr.net/npm/jstat@latest/+esm";
 
 export const pregunta = {
@@ -266,31 +277,46 @@ export const stat = {
         const spearmanCorrelation = 1 - (6 * dSquared) / (n * (n * n - 1));
         return spearmanCorrelation;
     },
-    calc_2varStat(x, y) {
-        /*Emula la función 2 Var Stats de la calculadora*/
-        /*var x=[-21,-17,-15,-14,-13]
-        var y=[0,1,2,4,5]*/
-
-        var n = x.length
-        var xm = this.mean(x)
-        var ym = this.mean(y)
-        var Sumx = 0
-        var Sumy = 0
-        var Sumx2 = 0
-        var Sumy2 = 0
-        var Sumxy = 0
-        var Sx = 0
-        var Sy = 0;
-        for (var k = 0; k < n; ++k) {
-            Sumx += x[k]
-            Sumy += y[k]
-            Sumx2 += x[k] * x[k]
-            Sumy2 += y[k] * y[k]
-            Sumxy += x[k] * y[k]
-            Sx += Math.pow(x[k] - xm, 2)
-            Sy += Math.pow(y[k] - ym, 2)
+    // DATOS: Devuelve objeto numérico equivalente a 2-Var Stats de la TI-84
+    '2varStat'(x, y) {
+        if (!Array.isArray(x) || !Array.isArray(y) || x.length === 0 || x.length !== y.length) {
+            console.error("error 2varStat: se requieren dos arreglos x, y no vacíos de igual longitud");
+            return null;
         }
-
+        const n = x.length;
+        const meanX = this.mean(x);
+        const meanY = this.mean(y);
+        let sumX = 0, sumY = 0, sumX2 = 0, sumY2 = 0, sumXY = 0, SxSq = 0, SySq = 0;
+        for (let k = 0; k < n; ++k) {
+            sumX += x[k];
+            sumY += y[k];
+            sumX2 += x[k] * x[k];
+            sumY2 += y[k] * y[k];
+            sumXY += x[k] * y[k];
+            SxSq += Math.pow(x[k] - meanX, 2);
+            SySq += Math.pow(y[k] - meanY, 2);
+        }
+        const varPopX = SxSq / n;
+        const varPopY = SySq / n;
+        const varSampleX = n > 1 ? SxSq / (n - 1) : NaN;
+        const varSampleY = n > 1 ? SySq / (n - 1) : NaN;
+        return {
+            n,
+            meanX, sumX, sumX2,
+            sx: n > 1 ? Math.sqrt(varSampleX) : NaN,
+            sigmaX: Math.sqrt(varPopX),
+            varPopX, varSampleX,
+            meanY, sumY, sumY2,
+            sy: n > 1 ? Math.sqrt(varSampleY) : NaN,
+            sigmaY: Math.sqrt(varPopY),
+            varPopY, varSampleY,
+            sumXY
+        };
+    },
+    // PANTALLA (HTML): Emula la pantalla 2-Var Stats de la calculadora TI-84
+    calc_2varStat(x, y) {
+        const d = this['2varStat'](x, y);
+        if (!d) return '';
         const S = `<div class="calculadora-container">
         <center>
         <table class="calculadora">
@@ -300,24 +326,122 @@ export const stat = {
             </tr>
         </thead>
         <tbody>
-            <tr><td>$\\overline x = ${Sumx / n}$</td></tr>
-            <tr><td>$\\sum x = ${Sumx}$</td></tr>
-            <tr><td>$\\sum x^2 = ${Sumx2}$</td></tr>
-            <tr><td>$S_x = ${Math.sqrt(Sx / (n - 1))}$</td></tr>
-            <tr><td>$\\sigma_x = ${Math.sqrt(Sx / n)}$</td></tr>
-            <tr><td>$n = ${n}$</td></tr>
-            <tr><td>$\\overline y = ${Sumy / n}$</td></tr>
-            <tr><td>$\\sum y = ${Sumy}$</td></tr>
-            <tr><td>$\\sum y^2 = ${Sumy2}$</td></tr>
-            <tr><td>$S_y = ${Math.sqrt(Sy / (n - 1))}$</td></tr>
-            <tr><td>$\\sigma_y = ${Math.sqrt(Sy / n)}$</td></tr>
-            <tr><td>$\\sum xy = ${Sumxy}$</td></tr>
+            <tr><td>$\\overline x = ${d.meanX}$</td></tr>
+            <tr><td>$\\sum x = ${d.sumX}$</td></tr>
+            <tr><td>$\\sum x^2 = ${d.sumX2}$</td></tr>
+            <tr><td>$S_x = ${d.sx}$</td></tr>
+            <tr><td>$\\sigma_x = ${d.sigmaX}$</td></tr>
+            <tr><td>$n = ${d.n}$</td></tr>
+            <tr><td>$\\overline y = ${d.meanY}$</td></tr>
+            <tr><td>$\\sum y = ${d.sumY}$</td></tr>
+            <tr><td>$\\sum y^2 = ${d.sumY2}$</td></tr>
+            <tr><td>$S_y = ${d.sy}$</td></tr>
+            <tr><td>$\\sigma_y = ${d.sigmaY}$</td></tr>
+            <tr><td>$\\sum xy = ${d.sumXY}$</td></tr>
         </tbody>
         </table></center>
     </div>
     <div class="fin"></div>
     `;
         return S
+    },
+    // PANTALLA (HTML): Emula la pantalla 1-Var Stats de la calculadora TI-84
+    calc_1varStat(x, frecuencia = []) {
+        const d = this['1varStat'](x, frecuencia);
+        if (!d) return '';
+        return `<div class="calculadora-container">
+        <center>
+        <table class="calculadora">
+        <thead>
+            <tr>
+            <th class="calculadora-header" style='background-color:#333;color:white'><strong>1 Var Stats</strong></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>$\\overline x = ${d.mean}$</td></tr>
+            <tr><td>$\\sum x = ${d.sumX}$</td></tr>
+            <tr><td>$\\sum x^2 = ${d.sumX2}$</td></tr>
+            <tr><td>$S_x = ${d.sx}$</td></tr>
+            <tr><td>$\\sigma_x = ${d.sigma}$</td></tr>
+            <tr><td>$n = ${d.n}$</td></tr>
+            <tr><td>$\\text{min}X = ${d.min}$</td></tr>
+            <tr><td>$Q_1 = ${d.q1}$</td></tr>
+            <tr><td>$\\text{Med} = ${d.median}$</td></tr>
+            <tr><td>$Q_3 = ${d.q3}$</td></tr>
+            <tr><td>$\\text{max}X = ${d.max}$</td></tr>
+        </tbody>
+        </table></center>
+    </div>
+    <div class="fin"></div>
+    `;
+    },
+    // DATOS: Devuelve objeto numérico equivalente a 1-Var Stats de la TI-84
+    '1varStat'(x, frecuencia = []) {
+        if (!Array.isArray(x) || x.length === 0) {
+            console.error("error 1varStat: se requiere un arreglo x no vacío");
+            return null;
+        }
+        const usaFreq = Array.isArray(frecuencia) && frecuencia.length === x.length;
+        let n = 0;
+        let sumX = 0;
+        let sumX2 = 0;
+
+        if (usaFreq) {
+            for (let k = 0; k < x.length; ++k) {
+                const f = frecuencia[k];
+                n += f;
+                sumX += x[k] * f;
+                sumX2 += x[k] * x[k] * f;
+            }
+        } else {
+            n = x.length;
+            for (let k = 0; k < n; ++k) {
+                sumX += x[k];
+                sumX2 += x[k] * x[k];
+            }
+        }
+
+        const mean = sumX / n;
+        let sumSqDev = 0;
+        if (usaFreq) {
+            for (let k = 0; k < x.length; ++k) {
+                sumSqDev += frecuencia[k] * Math.pow(x[k] - mean, 2);
+            }
+        } else {
+            for (let k = 0; k < n; ++k) {
+                sumSqDev += Math.pow(x[k] - mean, 2);
+            }
+        }
+
+        const varPop = sumSqDev / n;
+        const sigma = Math.sqrt(varPop);
+        const varSample = n > 1 ? sumSqDev / (n - 1) : NaN;
+        const sx = n > 1 ? Math.sqrt(varSample) : NaN;
+
+        // Expandir datos para cuartiles consistentes con stat.Cuartiles
+        let expanded = [];
+        if (usaFreq) {
+            for (let k = 0; k < x.length; ++k) {
+                for (let j = 0; j < frecuencia[k]; ++j) expanded.push(x[k]);
+            }
+        } else {
+            expanded = [...x];
+        }
+
+        const [min, q1, median, q3, max] = this.Cuartiles(expanded);
+        const range = max - min;
+        const iqr = q3 - q1;
+        const lowerFence = q1 - 1.5 * iqr;
+        const upperFence = q3 + 1.5 * iqr;
+        const outliers = expanded.filter(v => v < lowerFence || v > upperFence);
+        const [, , mode] = this.medTendenciaCentral(x, usaFreq ? frecuencia : []);
+
+        return {
+            n, mean, sumX, sumX2,
+            sx, sigma, varPop, varSample,
+            min, q1, median, q3, max,
+            range, iqr, lowerFence, upperFence, outliers, mode
+        };
     },
     medTendenciaCentral(x, frecuencia = []) {
         //Calcular la media, mediana y moda
@@ -336,11 +460,20 @@ export const stat = {
             if (n % 2 == 0) {
                 let pos1 = n / 2
                 let pos2 = n / 2 + 1
-                for (let k = 0; k < cumFreq.length; ++k) if (cumFreq[k] >= pos1 && cumFreq[k - 1] < pos1) median = x[k]
-                for (let k = 0; k < cumFreq.length; ++k) if (cumFreq[k] >= pos2 && cumFreq[k - 1] < pos2) median = (median + x[k]) / 2
+                for (let k = 0; k < cumFreq.length; ++k) {
+                    const prev = k === 0 ? 0 : cumFreq[k - 1]
+                    if (cumFreq[k] >= pos1 && prev < pos1) median = x[k]
+                }
+                for (let k = 0; k < cumFreq.length; ++k) {
+                    const prev = k === 0 ? 0 : cumFreq[k - 1]
+                    if (cumFreq[k] >= pos2 && prev < pos2) median = (median + x[k]) / 2
+                }
             } else {
                 let pos = (n + 1) / 2
-                for (let k = 0; k < cumFreq.length; ++k) if (cumFreq[k] >= pos && cumFreq[k - 1] < pos) median = x[k]
+                for (let k = 0; k < cumFreq.length; ++k) {
+                    const prev = k === 0 ? 0 : cumFreq[k - 1]
+                    if (cumFreq[k] >= pos && prev < pos) median = x[k]
+                }
             }
             //Moda
             let maxFreq = Math.max(...frecuencia)
