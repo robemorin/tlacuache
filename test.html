@@ -96,7 +96,42 @@
     // Esperado: median = 1, mode = [1]
     const pruebaK0 = tlacu.stat.medTendenciaCentral([1, 2, 3], [10, 2, 1]);
     console.log('medTendenciaCentral (k=0):', pruebaK0);
+
+    // 5. Batería de pruebas 1varStatTesting (cuartiles TI-84)
+    const testResults = tlacu.stat['1varStatTesting']();
+    const tbody = document.getElementById('stat-testing-body');
+    if (tbody) {
+      tbody.innerHTML = testResults.map(r => `
+        <tr class="${r.estado === 'PASS' ? 'table-success' : 'table-danger'}">
+          <td><strong>${r.nombre}</strong></td>
+          <td><code>x = [${r.rawX.join(', ')}]</code>${r.rawFrec.length ? `<br><code>f = [${r.rawFrec.join(', ')}]</code>` : ''}</td>
+          <td>${r.n}</td>
+          <td><code>[${r.esperado.min}, ${r.esperado.q1}, ${r.esperado.median}, ${r.esperado.q3}, ${r.esperado.max}]</code></td>
+          <td><code>[${r.obtenido.min}, ${r.obtenido.q1}, ${r.obtenido.median}, ${r.obtenido.q3}, ${r.obtenido.max}]</code></td>
+          <td>${r.obtenido.iqr}</td>
+          <td><strong>${r.estado}</strong></td>
+        </tr>
+      `).join('');
+    }
 </script>
+
+<div class="container my-4">
+  <h4>1varStatTesting — Comprobación manual de cuartiles (TI-84)</h4>
+  <table class="table table-bordered table-sm align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>Caso</th>
+        <th>Datos raw</th>
+        <th>n</th>
+        <th>Esperado [min, Q1, Med, Q3, max]</th>
+        <th>Obtenido [min, Q1, Med, Q3, max]</th>
+        <th>IQR</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody id="stat-testing-body"></tbody>
+  </table>
+</div>
 
  <tlacuache-cuartil q="[27,68,80,94,100],[50,91,95,100,100]" lim="0,105" d="10" dd="2" color="blue" dim="280,600" xlabel='eje x' ></tlacuache-cuartil>
     <script type="module">

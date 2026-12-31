@@ -443,6 +443,106 @@ export const stat = {
             range, iqr, lowerFence, upperFence, outliers, mode
         };
     },
+    '1varStatTesting'() {
+        const tol = 1e-9;
+        const eq = (a, b) => Math.abs(a - b) < tol;
+        const casos = [
+            {
+                nombre: 'n % 4 === 0 (par, n=8)',
+                x: [2, 4, 6, 8, 10, 12, 14, 16],
+                frec: [],
+                esperado: { min: 2, q1: 5, median: 9, q3: 13, max: 16 }
+            },
+            {
+                nombre: 'n % 4 === 1 (impar, n=5, ex12)',
+                x: [3, 12, 8, 15, 7],
+                frec: [],
+                esperado: { min: 3, q1: 5, median: 8, q3: 13.5, max: 15 }
+            },
+            {
+                nombre: 'n % 4 === 2 (par, n=6 - caso bug)',
+                x: [1, 2, 3, 4, 5, 6],
+                frec: [],
+                esperado: { min: 1, q1: 2, median: 3.5, q3: 5, max: 6 }
+            },
+            {
+                nombre: 'n % 4 === 2 (par desordenado, n=10)',
+                x: [19, 3, 11, 7, 15, 5, 13, 9, 17, 1],
+                frec: [],
+                esperado: { min: 1, q1: 5, median: 10, q3: 15, max: 19 }
+            },
+            {
+                nombre: 'n % 4 === 3 (impar, n=7)',
+                x: [3, 5, 7, 8, 11, 13, 15],
+                frec: [],
+                esperado: { min: 3, q1: 5, median: 8, q3: 13, max: 15 }
+            },
+            {
+                nombre: 'Outliers (ex9, n=20)',
+                x: [3, 7, 8, 8, 5, 9, 10, 12, 14, 7, 1, 3, 8, 16, 8, 6, 9, 10, 13, 7],
+                frec: [],
+                esperado: { min: 1, q1: 6.5, median: 8, q3: 10, max: 16 }
+            },
+            {
+                nombre: 'Datos agrupados (ex13, n=80)',
+                x: [4.5, 14.5, 24.5, 34.5, 44.5, 54.5, 64.5, 74.5, 84.5, 94.5],
+                frec: [1, 1, 2, 4, 11, 16, 24, 13, 6, 2],
+                esperado: { min: 4.5, q1: 54.5, median: 64.5, q3: 74.5, max: 94.5 }
+            },
+            {
+                nombre: 'Caso borde (n=2)',
+                x: [10, 20],
+                frec: [],
+                esperado: { min: 10, q1: 10, median: 15, q3: 20, max: 20 }
+            },
+            {
+                nombre: 'Caso borde (n=3)',
+                x: [10, 20, 30],
+                frec: [],
+                esperado: { min: 10, q1: 10, median: 20, q3: 30, max: 30 }
+            }
+        ];
+
+        const resultados = casos.map(c => {
+            const res = this['1varStat'](c.x, c.frec);
+            const ok = eq(res.min, c.esperado.min)
+                && eq(res.q1, c.esperado.q1)
+                && eq(res.median, c.esperado.median)
+                && eq(res.q3, c.esperado.q3)
+                && eq(res.max, c.esperado.max);
+            return {
+                nombre: c.nombre,
+                rawX: c.x,
+                rawFrec: c.frec,
+                n: res.n,
+                esperado: c.esperado,
+                obtenido: {
+                    min: res.min,
+                    q1: res.q1,
+                    median: res.median,
+                    q3: res.q3,
+                    max: res.max,
+                    iqr: res.iqr
+                },
+                estado: ok ? 'PASS' : 'FAIL'
+            };
+        });
+
+        const passed = resultados.filter(r => r.estado === 'PASS').length;
+        console.log(`1varStatTesting: ${passed}/${resultados.length} pruebas pasaron`);
+        console.table(resultados.map(r => ({
+            Caso: r.nombre,
+            n: r.n,
+            'Q1 esp': r.esperado.q1,
+            'Q1 obt': r.obtenido.q1,
+            'Med esp': r.esperado.median,
+            'Med obt': r.obtenido.median,
+            'Q3 esp': r.esperado.q3,
+            'Q3 obt': r.obtenido.q3,
+            Estado: r.estado
+        })));
+        return resultados;
+    },
     medTendenciaCentral(x, frecuencia = []) {
         //Calcular la media, mediana y moda
         if (frecuencia.length == x.length) {
@@ -577,18 +677,21 @@ export const stat = {
     Cuartiles(data) {
         const sorted = [...data].sort((a, b) => a - b);
         const n = sorted.length;
-        const q2_pos = (n + 1) / 2;
-        const q1_pos = (n + 1) / 4;
-        const q3_pos = 3 * (n + 1) / 4;
-        const getQuartile = (index) => {
-            const pos = Math.floor(index);
-            if (index === pos) {
-                return sorted[pos - 1];
-            } else {
-                return (sorted[pos - 1] + sorted[pos]) / 2;
-            }
+        if (n === 0) return [NaN, NaN, NaN, NaN, NaN];
+        if (n === 1) return [sorted[0], sorted[0], sorted[0], sorted[0], sorted[0]];
+
+        const mediana = (arr) => {
+            const m = Math.floor(arr.length / 2);
+            return arr.length % 2 === 0
+                ? (arr[m - 1] + arr[m]) / 2
+                : arr[m];
         };
-        return [sorted[0], getQuartile(q1_pos), getQuartile(q2_pos), getQuartile(q3_pos), sorted[n - 1]];
+
+        const mid = Math.floor(n / 2);
+        const lower = sorted.slice(0, mid);
+        const upper = n % 2 === 0 ? sorted.slice(mid) : sorted.slice(mid + 1);
+
+        return [sorted[0], mediana(lower), mediana(sorted), mediana(upper), sorted[n - 1]];
     },
     two_sampTTest(arg1, arg2, arg3, arg4 = false, S2_, n2_, H1_, pooled_ = false) {
         /*
