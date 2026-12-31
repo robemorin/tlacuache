@@ -97,26 +97,97 @@
     const pruebaK0 = tlacu.stat.medTendenciaCentral([1, 2, 3], [10, 2, 1]);
     console.log('medTendenciaCentral (k=0):', pruebaK0);
 
-    // 5. Batería de pruebas 1varStatTesting (cuartiles TI-84)
-    const testResults = tlacu.stat['1varStatTesting']();
+    // 5. Pruebas de cuartiles (TI-84) en test.html
+    const casosCuartiles = [
+      {
+        nombre: 'Caso usuario (n=14, n % 4 === 2)',
+        x: [46, 63, 31, 63, 50, 61, 54, 58, 46, 41, 31, 59, 41, 34],
+        frec: [],
+        esperado: { min: 31, q1: 41, median: 48, q3: 59, max: 63 }
+      },
+      {
+        nombre: 'n % 4 === 0 (par, n=8)',
+        x: [2, 4, 6, 8, 10, 12, 14, 16],
+        frec: [],
+        esperado: { min: 2, q1: 5, median: 9, q3: 13, max: 16 }
+      },
+      {
+        nombre: 'n % 4 === 1 (impar, n=5, ex12)',
+        x: [3, 12, 8, 15, 7],
+        frec: [],
+        esperado: { min: 3, q1: 5, median: 8, q3: 13.5, max: 15 }
+      },
+      {
+        nombre: 'n % 4 === 2 (par, n=6)',
+        x: [1, 2, 3, 4, 5, 6],
+        frec: [],
+        esperado: { min: 1, q1: 2, median: 3.5, q3: 5, max: 6 }
+      },
+      {
+        nombre: 'n % 4 === 2 (par desordenado, n=10)',
+        x: [19, 3, 11, 7, 15, 5, 13, 9, 17, 1],
+        frec: [],
+        esperado: { min: 1, q1: 5, median: 10, q3: 15, max: 19 }
+      },
+      {
+        nombre: 'n % 4 === 3 (impar, n=7)',
+        x: [3, 5, 7, 8, 11, 13, 15],
+        frec: [],
+        esperado: { min: 3, q1: 5, median: 8, q3: 13, max: 15 }
+      },
+      {
+        nombre: 'Outliers (ex9, n=20)',
+        x: [3, 7, 8, 8, 5, 9, 10, 12, 14, 7, 1, 3, 8, 16, 8, 6, 9, 10, 13, 7],
+        frec: [],
+        esperado: { min: 1, q1: 6.5, median: 8, q3: 10, max: 16 }
+      },
+      {
+        nombre: 'Datos agrupados (ex13, n=80)',
+        x: [4.5, 14.5, 24.5, 34.5, 44.5, 54.5, 64.5, 74.5, 84.5, 94.5],
+        frec: [1, 1, 2, 4, 11, 16, 24, 13, 6, 2],
+        esperado: { min: 4.5, q1: 54.5, median: 64.5, q3: 74.5, max: 94.5 }
+      },
+      {
+        nombre: 'Caso borde (n=2)',
+        x: [10, 20],
+        frec: [],
+        esperado: { min: 10, q1: 10, median: 15, q3: 20, max: 20 }
+      },
+      {
+        nombre: 'Caso borde (n=3)',
+        x: [10, 20, 30],
+        frec: [],
+        esperado: { min: 10, q1: 10, median: 20, q3: 30, max: 30 }
+      }
+    ];
+
+    const eq = (a, b) => Math.abs(a - b) < 1e-9;
     const tbody = document.getElementById('stat-testing-body');
     if (tbody) {
-      tbody.innerHTML = testResults.map(r => `
-        <tr class="${r.estado === 'PASS' ? 'table-success' : 'table-danger'}">
-          <td><strong>${r.nombre}</strong></td>
-          <td><code>x = [${r.rawX.join(', ')}]</code>${r.rawFrec.length ? `<br><code>f = [${r.rawFrec.join(', ')}]</code>` : ''}</td>
-          <td>${r.n}</td>
-          <td><code>[${r.esperado.min}, ${r.esperado.q1}, ${r.esperado.median}, ${r.esperado.q3}, ${r.esperado.max}]</code></td>
-          <td><code>[${r.obtenido.min}, ${r.obtenido.q1}, ${r.obtenido.median}, ${r.obtenido.q3}, ${r.obtenido.max}]</code></td>
-          <td>${r.obtenido.iqr}</td>
-          <td><strong>${r.estado}</strong></td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = casosCuartiles.map(c => {
+        const res = tlacu.stat['1varStat'](c.x, c.frec);
+        const ok = eq(res.min, c.esperado.min)
+          && eq(res.q1, c.esperado.q1)
+          && eq(res.median, c.esperado.median)
+          && eq(res.q3, c.esperado.q3)
+          && eq(res.max, c.esperado.max);
+        return `
+          <tr class="${ok ? 'table-success' : 'table-danger'}">
+            <td><strong>${c.nombre}</strong></td>
+            <td><code>x = [${c.x.join(', ')}]</code>${c.frec.length ? `<br><code>f = [${c.frec.join(', ')}]</code>` : ''}</td>
+            <td>${res.n}</td>
+            <td><code>[${c.esperado.min}, ${c.esperado.q1}, ${c.esperado.median}, ${c.esperado.q3}, ${c.esperado.max}]</code></td>
+            <td><code>[${res.min}, ${res.q1}, ${res.median}, ${res.q3}, ${res.max}]</code></td>
+            <td>${res.iqr}</td>
+            <td><strong>${ok ? 'PASS' : 'FAIL'}</strong></td>
+          </tr>
+        `;
+      }).join('');
     }
 </script>
 
 <div class="container my-4">
-  <h4>1varStatTesting — Comprobación manual de cuartiles (TI-84)</h4>
+  <h4>Pruebas de cuartiles (1varStat — TI-84)</h4>
   <table class="table table-bordered table-sm align-middle">
     <thead class="table-dark">
       <tr>
@@ -226,6 +297,43 @@
 
      <!-- Ayuda automática -->
      <tlacuache-arbol></tlacuache-arbol>
+
+     <!-- Pruebas de histograma con 0 y números negativos -->
+     <div class="container my-4">
+       <h4>Pruebas de histograma (eje Y automático a la derecha cuando incluye 0 o negativos)</h4>
+       <tlacuache-ejes size="[300,450]" xlim="[-15,15]" ylim="[0,14]" dx="5" dy="2" xlabel="Valores" ylabel="Frecuencia" grid="major">
+         <tlacuache-histograma
+           inicio="-10"
+           paso="5"
+           frecuencias="4, 9, 12, 7, 3"
+           fill="LightSteelBlue"
+           stroke="MidnightBlue"
+           lineWidth="1.5">
+         </tlacuache-histograma>
+       </tlacuache-ejes>
+
+       <tlacuache-ejes size="[300,450]" xlim="[-5,20]" ylim="[0,14]" dx="5" dy="2" xlabel="Valores (barra incluye 0)" ylabel="Frecuencia" grid="major">
+         <tlacuache-histograma
+           inicio="0"
+           paso="5"
+           frecuencias="6, 11, 8, 4"
+           fill="LightCyan"
+           stroke="DimGray"
+           lineWidth="1.5">
+         </tlacuache-histograma>
+       </tlacuache-ejes>
+
+       <tlacuache-ejes size="[300,450]" xlim="[5,30]" ylim="[0,15]" dx="5" dy="2" xlabel="Valores positivos (normal)" ylabel="Frecuencia" grid="major">
+         <tlacuache-histograma
+           inicio="10"
+           paso="5"
+           frecuencias="5, 12, 8, 3"
+           fill="LightSteelBlue"
+           stroke="MidnightBlue"
+           lineWidth="1.5">
+         </tlacuache-histograma>
+       </tlacuache-ejes>
+     </div>
 </body>
 
 </html>

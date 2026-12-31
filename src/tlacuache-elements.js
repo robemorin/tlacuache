@@ -721,8 +721,32 @@ class tlacuache_ejes extends HTMLElement
       let subSVGsize=[sizeFont[1],minSpace[1],(this.size[0]-2)-minSpace[0]-sizeFont[1],(this.size[1]-2)-minSpace[1]-0.05*dummy2]      
       let Origen=[0,0], labels=``
 
+      // Detectar si hay un <tlacuache-histograma> hijo cuyas barras incluyan 0 o números negativos
+      let histYAxisRight = false
+      const histogramas = this.querySelectorAll('tlacuache-histograma')
+      if(histogramas.length > 0 && this.xlim[0] < 0 && this.xlim[1] >= 0){
+        for(const h of histogramas){
+          const inicioAttr = h.getAttribute('inicio')
+          const pasoAttr = h.getAttribute('paso')
+          if(inicioAttr !== null && pasoAttr !== null){
+            try{
+              const mc = eval(inicioAttr)
+              const paso = eval(pasoAttr)
+              if(typeof mc === 'number' && typeof paso === 'number' && !Number.isNaN(mc) && !Number.isNaN(paso) && (mc - 0.5*paso) < 0){
+                histYAxisRight = true
+                break
+              }
+            }catch(e){}
+          }
+        }
+      }
+
       //console.log(`x lim: ${this.xlim}`) posicion subsvg eje x
-      if(this.xlim[0]>0){
+      if(histYAxisRight){
+        subSVGsize[1]=0.05*dummy2
+        subSVGsize[3]=(this.size[1]-2)-minSpace[1]-0.05*dummy2
+        Origen[0]=subSVGsize[1]+subSVGsize[3]
+      }else if(this.xlim[0]>0){
         subSVGsize[1]=2*minSpace[1]
         subSVGsize[3]=(this.size[1]-2)-2*minSpace[1]
         Origen[0]=minSpace[1]+2
@@ -759,7 +783,9 @@ class tlacuache_ejes extends HTMLElement
         subSVGsize[3] = newW
         subSVGsize[2] = newH
         // Recalcular el origen con las nuevas dimensiones y offsets
-        if(this.xlim[0] <= 0 && this.xlim[1] >= 0) {
+        if(histYAxisRight) {
+          Origen[0] = subSVGsize[1] + subSVGsize[3]
+        } else if(this.xlim[0] <= 0 && this.xlim[1] >= 0) {
           Origen[0] = coor2px(this.xlim, [0, subSVGsize[3]])[1] + subSVGsize[1]
         }
         if(this.ylim[0] <= 0 && this.ylim[1] >= 0) {
@@ -773,7 +799,9 @@ class tlacuache_ejes extends HTMLElement
       this.setAttribute('l_y',Ly)
       //Calculamos los ejes principales
       let ejexP, ejeyP
-      if(this.xlim[0]>0){
+      if(histYAxisRight){
+        ejexP = `${subSVGsize[1]},${Origen[1]} ${Origen[0]},${Origen[1]}`
+      }else if(this.xlim[0]>0){
         ejexP = `${minSpace[1]},${Origen[1]}
                  ${7*minSpace[1]/6},${Origen[1]} 
                  ${8*minSpace[1]/6},${Origen[1]-minSpace[1]/6}  
@@ -818,15 +846,19 @@ class tlacuache_ejes extends HTMLElement
         if(showMajorGrid){
           labels += `<line x1="${Lx[0]*this.xtick[k]+Lx[1]+subSVGsize[1]}" x2="${Lx[0]*this.xtick[k]+Lx[1]+subSVGsize[1]}" y1="0" y2="${this.size[0]-minSpace[0]}"   style="fill:none;stroke-width:.5;stroke:dimgray"/>`
         }
-        labels +=(Math.abs(this.xtick[k])<1e-15)?'': `<text x="${Lx[0]*this.xtick[k]+Lx[1]+subSVGsize[1]}" y="${Origen[1]+0.15*minSpace[0]}" text-anchor="middle" alignment-baseline="hanging" font-size="${sizeFont[1]}">${(this.dpx==false)?this.xtick[k]:this.xtick[k].toPrecision(this.dpx)}</text>
+        labels +=(!histYAxisRight && Math.abs(this.xtick[k])<1e-15)?'': `<text x="${Lx[0]*this.xtick[k]+Lx[1]+subSVGsize[1]}" y="${Origen[1]+0.15*minSpace[0]}" text-anchor="middle" alignment-baseline="hanging" font-size="${sizeFont[1]}">${(this.dpx==false)?this.xtick[k]:this.xtick[k].toPrecision(this.dpx)}</text>
         <line x1="${Lx[0]*this.xtick[k]+Lx[1]+subSVGsize[1]}" x2="${Lx[0]*this.xtick[k]+Lx[1]+subSVGsize[1]}" y1="${Origen[1]+0.15*minSpace[0]}" y2="${Origen[1]-0.15*minSpace[0]}"   style="fill:none;stroke-width:1.5;stroke:black"/>`
       } 
       //ytick
+      const yGridX1 = histYAxisRight ? subSVGsize[1] : minSpace[1]
+      const yGridX2 = histYAxisRight ? Origen[0] : this.size[1]
+      const yTextX = histYAxisRight ? (Origen[0]+0.15*minSpace[1]) : (Origen[0]-0.15*minSpace[1])
+      const yTextAnchor = histYAxisRight ? 'start' : 'end'
       for(let k=0;k<this.ytick.length;++k){
         if(showMajorGrid){
-          labels += `<line x1="${minSpace[1]}" x2="${this.size[1]}" y1="${Ly[0]*this.ytick[k]+Ly[1]+subSVGsize[0]}" y2="${Ly[0]*this.ytick[k]+Ly[1]+subSVGsize[0]}"   style="fill:none;stroke-width:.5;stroke:dimgray"/>`
+          labels += `<line x1="${yGridX1}" x2="${yGridX2}" y1="${Ly[0]*this.ytick[k]+Ly[1]+subSVGsize[0]}" y2="${Ly[0]*this.ytick[k]+Ly[1]+subSVGsize[0]}"   style="fill:none;stroke-width:.5;stroke:dimgray"/>`
         }
-        labels +=(Math.abs(this.ytick[k])<1e-15)?'': `<text x="${Origen[0]-0.15*minSpace[1]}" y="${Ly[0]*this.ytick[k]+Ly[1]+subSVGsize[0]}" text-anchor="end" alignment-baseline="middle" font-size="${sizeFont[1]}">${(this.dpy==false)?this.ytick[k]:this.ytick[k].toPrecision(this.dpy)}</text>
+        labels +=(Math.abs(this.ytick[k])<1e-15)?'': `<text x="${yTextX}" y="${Ly[0]*this.ytick[k]+Ly[1]+subSVGsize[0]}" text-anchor="${yTextAnchor}" alignment-baseline="middle" font-size="${sizeFont[1]}">${(this.dpy==false)?this.ytick[k]:this.ytick[k].toPrecision(this.dpy)}</text>
         <line x1="${Origen[0]-0.15*minSpace[0]}" x2="${Origen[0]+0.15*minSpace[0]}" y1="${Ly[0]*this.ytick[k]+Ly[1]+subSVGsize[0]}" y2="${Ly[0]*this.ytick[k]+Ly[1]+subSVGsize[0]}"   style="fill:none;stroke-width:1.5;stroke:black"/>`
       }
       //---Inicio Malla secundaria
@@ -840,7 +872,7 @@ class tlacuache_ejes extends HTMLElement
       if(this.ddy!=null){
         for(let k=0;k<this.ddy.length;++k){
           if(showMinorGrid || this.grid === true || this.grid === 'both' || this.grid === 'true'){
-            labels += `<line x1="${minSpace[1]}" x2="${this.size[1]}" y1="${Ly[0]*this.ddy[k]+Ly[1]+subSVGsize[0]}" y2="${Ly[0]*this.ddy[k]+Ly[1]+subSVGsize[0]}"   style="fill:none;stroke-width:.2;stroke:dimgray"/>`
+            labels += `<line x1="${yGridX1}" x2="${yGridX2}" y1="${Ly[0]*this.ddy[k]+Ly[1]+subSVGsize[0]}" y2="${Ly[0]*this.ddy[k]+Ly[1]+subSVGsize[0]}"   style="fill:none;stroke-width:.2;stroke:dimgray"/>`
           }
         } 
       }
@@ -856,13 +888,18 @@ class tlacuache_ejes extends HTMLElement
                 `
       //Fin temporal
       if(this.xlabel != null){
-        Safter += `<text x="${this.size[1]/2+minSpace[1]}" y="${this.size[0]-sizeFont[0]*.3}" text-anchor="middle" font-size="${sizeFont[0]}">${this.xlabel}</text>`
+        const xLabelPos = histYAxisRight ? (subSVGsize[1]+subSVGsize[3]/2) : (this.size[1]/2+minSpace[1])
+        Safter += `<text x="${xLabelPos}" y="${this.size[0]-sizeFont[0]*.3}" text-anchor="middle" font-size="${sizeFont[0]}">${this.xlabel}</text>`
       }
       // Siempre incluimos el contenedor <svg> hijo para que componentes como <tlacuache-plot> se puedan acoplar
       Safter += `<svg y="${subSVGsize[0]}" x="${subSVGsize[1]}" height="${subSVGsize[2]}" width="${subSVGsize[3]}"></svg>`
 
       if(this.ylabel != null){
-        Safter += `<g transform="matrix(0 -1 1 0 0 ${this.size[0]/2-minSpace[0]})"><text x="0" y="0" text-anchor="middle" alignment-baseline="hanging" font-size="${sizeFont[0]}">${this.ylabel}</text></g>`
+        if(histYAxisRight){
+          Safter += `<g transform="matrix(0 -1 1 0 ${this.size[1]*1.02 - sizeFont[0]*0.3} ${subSVGsize[0]+subSVGsize[2]/2})"><text x="0" y="0" text-anchor="middle" alignment-baseline="alphabetic" font-size="${sizeFont[0]}">${this.ylabel}</text></g>`
+        }else{
+          Safter += `<g transform="matrix(0 -1 1 0 0 ${this.size[0]/2-minSpace[0]})"><text x="0" y="0" text-anchor="middle" alignment-baseline="hanging" font-size="${sizeFont[0]}">${this.ylabel}</text></g>`
+        }
       }
       
       this.innerHTML += `<svg width="${this.size[1]*1.02}" height="${this.size[0]}" style="background-color: ${this.bcolor}" xmlns="http://www.w3.org/2000/svg">${Sbefore} ${Safter}</svg><tlacuache-terminado style="display:none;"></tlacuache-terminado>`
